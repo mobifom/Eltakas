@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model name="" userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1811" systemVersion="12C60" minimumToolsVersion="Xcode 4.3" macOSVersion="Automatic" iOSVersion="Automatic">
+    <entity name="City" representedClassName="City" syncable="YES">
+        <attribute name="countryName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="latitude" optional="YES" attributeType="Float" defaultValueString="0">
+            <userInfo/>
+        </attribute>
+        <attribute name="longitude" optional="YES" attributeType="Float" defaultValueString="0">
+            <userInfo/>
+        </attribute>
+        <attribute name="name" attributeType="String" indexed="YES">
+            <userInfo/>
+        </attribute>
+        <attribute name="weoid" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="temperature" optional="YES" minCount="1" maxCount="1" deletionRule="Nullify" destinationEntity="Temperature" syncable="YES"/>
+    </entity>
+    <entity name="DayTemperature" representedClassName="DayTemperature" syncable="YES">
+        <attribute name="code" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="day" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="high" optional="YES" attributeType="Integer 16" defaultValueString="0" syncable="YES"/>
+        <attribute name="low" optional="YES" attributeType="Integer 16" defaultValueString="0" syncable="YES"/>
+    </entity>
+    <entity name="Preferences" representedClassName="Preferences" syncable="YES">
+        <relationship name="city" optional="YES" minCount="1" maxCount="1" deletionRule="Nullify" destinationEntity="City" syncable="YES"/>
+        <relationship name="temperature" optional="YES" minCount="1" maxCount="1" deletionRule="Nullify" destinationEntity="Temperature" syncable="YES"/>
+    </entity>
+    <entity name="Temperature" representedClassName="Temperature" syncable="YES">
+        <attribute name="code" optional="YES" attributeType="Integer 16" defaultValueString="0">
+            <userInfo/>
+        </attribute>
+        <attribute name="curTemp" optional="YES" attributeType="Integer 16" defaultValueString="0">
+            <userInfo/>
+        </attribute>
+        <attribute name="dayNight" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="humidity" optional="YES" attributeType="String" defaultValueString="0">
+            <userInfo/>
+        </attribute>
+        <attribute name="pressure" optional="YES" attributeType="String">
+            <userInfo/>
+        </attribute>
+        <attribute name="sunRise" optional="YES" attributeType="String">
+            <userInfo/>
+        </attribute>
+        <attribute name="sunSet" optional="YES" attributeType="String">
+            <userInfo/>
+        </attribute>
+        <attribute name="updateTime" optional="YES" attributeType="String">
+            <userInfo/>
+        </attribute>
+        <attribute name="visibility" optional="YES" attributeType="String">
+            <userInfo/>
+        </attribute>
+        <attribute name="windDir" optional="YES" attributeType="String">
+            <userInfo/>
+        </attribute>
+        <attribute name="windSpeed" optional="YES" attributeType="String">
+            <userInfo/>
+        </attribute>
+        <relationship name="city" optional="YES" minCount="1" maxCount="1" deletionRule="No Action" destinationEntity="City" indexed="YES">
+            <userInfo/>
+        </relationship>
+        <relationship name="day1" optional="YES" minCount="1" maxCount="1" deletionRule="No Action" destinationEntity="DayTemperature" syncable="YES"/>
+        <relationship name="day2" optional="YES" minCount="1" maxCount="1" deletionRule="No Action" destinationEntity="DayTemperature" syncable="YES"/>
+        <relationship name="day3" optional="YES" minCount="1" maxCount="1" deletionRule="No Action" destinationEntity="DayTemperature" syncable="YES"/>
+        <relationship name="day4" optional="YES" minCount="1" maxCount="1" deletionRule="No Action" destinationEntity="DayTemperature" syncable="YES"/>
+        <relationship name="day5" optional="YES" minCount="1" maxCount="1" deletionRule="No Action" destinationEntity="DayTemperature" syncable="YES"/>
+    </entity>
+    <elements>
+        <element name="City" positionX="160" positionY="192" width="128" height="135"/>
+        <element name="DayTemperature" positionX="160" positionY="192" width="128" height="105"/>
+        <element name="Preferences" positionX="160" positionY="192" width="128" height="75"/>
+        <element name="Temperature" positionX="160" positionY="192" width="128" height="300"/>
+    </elements>
+</model>

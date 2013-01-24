@@ -1,0 +1,1815 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6807C5DF1648D60F00A5B089 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 6807C5DC1648D60F00A5B089 /* Default-568h@2x.png */; };
+		6807C5E01648D60F00A5B089 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 6807C5DD1648D60F00A5B089 /* Default.png */; };
+		6807C5E11648D60F00A5B089 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 6807C5DE1648D60F00A5B089 /* Default@2x.png */; };
+		681BA947160D005C005FD110 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BA946160D005C005FD110 /* UIKit.framework */; };
+		681BA949160D005C005FD110 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BA948160D005C005FD110 /* Foundation.framework */; };
+		681BA94B160D005C005FD110 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BA94A160D005C005FD110 /* CoreGraphics.framework */; };
+		681BA94D160D005C005FD110 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BA94C160D005C005FD110 /* CoreData.framework */; };
+		681BA953160D005C005FD110 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 681BA951160D005C005FD110 /* InfoPlist.strings */; };
+		681BA955160D005C005FD110 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA954160D005C005FD110 /* main.m */; };
+		681BA959160D005C005FD110 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA958160D005C005FD110 /* AppDelegate.m */; };
+		681BAA16160D0084005FD110 /* CustomTabBarItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA979160D0084005FD110 /* CustomTabBarItem.m */; };
+		681BAA17160D0084005FD110 /* Facebook.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA97C160D0084005FD110 /* Facebook.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA18160D0084005FD110 /* FBDialog.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 681BA97E160D0084005FD110 /* FBDialog.bundle */; };
+		681BAA19160D0084005FD110 /* FBDialog.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA980160D0084005FD110 /* FBDialog.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA1A160D0084005FD110 /* FBImageView.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA982160D0084005FD110 /* FBImageView.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA1B160D0084005FD110 /* FBLoginDialog.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA984160D0084005FD110 /* FBLoginDialog.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA1C160D0084005FD110 /* FBFeedPost.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA987160D0084005FD110 /* FBFeedPost.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA1D160D0084005FD110 /* FBRequestWrapper.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA989160D0084005FD110 /* FBRequestWrapper.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA1E160D0084005FD110 /* IFNNotificationDisplay.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA98B160D0084005FD110 /* IFNNotificationDisplay.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA1F160D0084005FD110 /* PostLinkViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA98D160D0084005FD110 /* PostLinkViewController.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA20160D0084005FD110 /* PostLinkViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 681BA98E160D0084005FD110 /* PostLinkViewController.xib */; };
+		681BAA21160D0084005FD110 /* PostPhotoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA990160D0084005FD110 /* PostPhotoViewController.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA22160D0084005FD110 /* PostPhotoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 681BA991160D0084005FD110 /* PostPhotoViewController.xib */; };
+		681BAA23160D0084005FD110 /* StatusViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA993160D0084005FD110 /* StatusViewController.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA24160D0084005FD110 /* StatusViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 681BA994160D0084005FD110 /* StatusViewController.xib */; };
+		681BAA25160D0084005FD110 /* FBRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA996160D0084005FD110 /* FBRequest.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA26160D0084005FD110 /* NSString+HTML.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA998160D0084005FD110 /* NSString+HTML.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA28160D0084005FD110 /* iRate.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA99D160D0084005FD110 /* iRate.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA29160D0084005FD110 /* JSONKit.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9A1160D0084005FD110 /* JSONKit.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA2A160D0084005FD110 /* NSData+Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9A3160D0084005FD110 /* NSData+Base64.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA2B160D0084005FD110 /* NSObject+SBJSON.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9A5160D0084005FD110 /* NSObject+SBJSON.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA2C160D0084005FD110 /* NSString+SBJSON.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9A7160D0084005FD110 /* NSString+SBJSON.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA2D160D0084005FD110 /* SBJSON.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9A9160D0084005FD110 /* SBJSON.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA2E160D0084005FD110 /* SBJsonBase.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9AB160D0084005FD110 /* SBJsonBase.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA2F160D0084005FD110 /* SBJsonParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9AD160D0084005FD110 /* SBJsonParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA30160D0084005FD110 /* SBJsonWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9AF160D0084005FD110 /* SBJsonWriter.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA31160D0084005FD110 /* SFHFKeychainUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B1160D0084005FD110 /* SFHFKeychainUtils.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA32160D0084005FD110 /* LocationGetter.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B3160D0084005FD110 /* LocationGetter.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA33160D0084005FD110 /* MKSKProduct.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B6160D0084005FD110 /* MKSKProduct.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA34160D0084005FD110 /* MKSKSubscriptionProduct.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B8160D0084005FD110 /* MKSKSubscriptionProduct.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA35160D0084005FD110 /* MKStoreKitConfigs.plist in Resources */ = {isa = PBXBuildFile; fileRef = 681BA9BA160D0084005FD110 /* MKStoreKitConfigs.plist */; };
+		681BAA36160D0084005FD110 /* MKStoreManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9BC160D0084005FD110 /* MKStoreManager.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA37160D0084005FD110 /* MKStoreObserver.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9BE160D0084005FD110 /* MKStoreObserver.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA38160D0084005FD110 /* CDataScanner.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9C1160D0084005FD110 /* CDataScanner.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA39160D0084005FD110 /* CDataScanner_Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9C4160D0084005FD110 /* CDataScanner_Extensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA3A160D0084005FD110 /* NSCharacterSet_Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9C6160D0084005FD110 /* NSCharacterSet_Extensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA3B160D0084005FD110 /* NSDictionary_JSONExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9C8160D0084005FD110 /* NSDictionary_JSONExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA3C160D0084005FD110 /* NSScanner_Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9CA160D0084005FD110 /* NSScanner_Extensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA3D160D0084005FD110 /* CJSONDataSerializer.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9CD160D0084005FD110 /* CJSONDataSerializer.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA3E160D0084005FD110 /* CJSONDeserializer.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9CF160D0084005FD110 /* CJSONDeserializer.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA3F160D0084005FD110 /* CJSONScanner.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9D1160D0084005FD110 /* CJSONScanner.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA40160D0084005FD110 /* CJSONSerializer.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9D3160D0084005FD110 /* CJSONSerializer.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA41160D0084005FD110 /* CSerializedJSONData.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9D5160D0084005FD110 /* CSerializedJSONData.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA42160D0084005FD110 /* MGTwitterEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9EA160D0084005FD110 /* MGTwitterEngine.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA43160D0084005FD110 /* MGTwitterHTTPURLConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9EE160D0084005FD110 /* MGTwitterHTTPURLConnection.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA44160D0084005FD110 /* MGTwitterLibXMLParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9F0160D0084005FD110 /* MGTwitterLibXMLParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA45160D0084005FD110 /* MGTwitterMessagesLibXMLParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9F2160D0084005FD110 /* MGTwitterMessagesLibXMLParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA46160D0084005FD110 /* MGTwitterMessagesParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9F4160D0084005FD110 /* MGTwitterMessagesParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA47160D0084005FD110 /* MGTwitterMiscLibXMLParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9F6160D0084005FD110 /* MGTwitterMiscLibXMLParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA48160D0084005FD110 /* MGTwitterMiscParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9F8160D0084005FD110 /* MGTwitterMiscParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA49160D0084005FD110 /* MGTwitterStatusesLibXMLParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9FC160D0084005FD110 /* MGTwitterStatusesLibXMLParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA4A160D0084005FD110 /* MGTwitterStatusesParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9FE160D0084005FD110 /* MGTwitterStatusesParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA4B160D0084005FD110 /* MGTwitterUsersLibXMLParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA00160D0084005FD110 /* MGTwitterUsersLibXMLParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA4C160D0084005FD110 /* MGTwitterUsersParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA02160D0084005FD110 /* MGTwitterUsersParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA4D160D0084005FD110 /* MGTwitterXMLParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA04160D0084005FD110 /* MGTwitterXMLParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA4E160D0084005FD110 /* NSData+Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA06160D0084005FD110 /* NSData+Base64.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA4F160D0084005FD110 /* NSString+UUID.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA08160D0084005FD110 /* NSString+UUID.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA50160D0084005FD110 /* libOAuth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA0A160D0084005FD110 /* libOAuth.a */; settings = {ATTRIBUTES = (Weak, ); }; };
+		681BAA51160D0085005FD110 /* SA_OAuthTwitterController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA0C160D0084005FD110 /* SA_OAuthTwitterController.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA52160D0085005FD110 /* SA_OAuthTwitterEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA0E160D0084005FD110 /* SA_OAuthTwitterEngine.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA53160D0085005FD110 /* AutoScrollLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA11160D0084005FD110 /* AutoScrollLabel.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		681BAA69160D0344005FD110 /* Twitter.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA68160D0344005FD110 /* Twitter.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		681BAA6B160D035E005FD110 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA6A160D035E005FD110 /* AddressBook.framework */; };
+		681BAA6D160D0368005FD110 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA6C160D0368005FD110 /* MapKit.framework */; };
+		681BAA6F160D03CF005FD110 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA6E160D03CF005FD110 /* CoreLocation.framework */; };
+		681BAA71160D0762005FD110 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA70160D0762005FD110 /* SystemConfiguration.framework */; };
+		681BAA73160D076E005FD110 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA72160D076E005FD110 /* MessageUI.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		681BAA75160D077B005FD110 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA74160D077B005FD110 /* Security.framework */; };
+		681BAA77160D0780005FD110 /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA76160D0780005FD110 /* iAd.framework */; };
+		681BAA79160D0786005FD110 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA78160D0786005FD110 /* AVFoundation.framework */; };
+		681BAA7B160D0791005FD110 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA7A160D0791005FD110 /* AudioToolbox.framework */; };
+		681BAA7D160D0799005FD110 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA7C160D0799005FD110 /* QuartzCore.framework */; };
+		681BAA7F160D07A8005FD110 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA7E160D07A8005FD110 /* libz.dylib */; };
+		681BAA83160D08DE005FD110 /* TemperatureController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA81160D08DE005FD110 /* TemperatureController.m */; };
+		681BAA84160D08DE005FD110 /* TemperatureController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 681BAA82160D08DE005FD110 /* TemperatureController.xib */; };
+		681BAA87160D0B14005FD110 /* WeatherLocationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA86160D0B14005FD110 /* WeatherLocationController.m */; };
+		681BAA8A160D32A3005FD110 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA89160D32A3005FD110 /* MediaPlayer.framework */; };
+		681BAA8C160D3349005FD110 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681BAA8B160D3349005FD110 /* StoreKit.framework */; };
+		683BE10D16389539001FC70E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 683BE10C16389539001FC70E /* Localizable.strings */; };
+		683F9549161B075D00E4A8F9 /* homepage_5days.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F94B7161B075C00E4A8F9 /* homepage_5days.png */; };
+		683F954A161B075D00E4A8F9 /* back-button.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F94B8161B075C00E4A8F9 /* back-button.png */; };
+		683F95B9161B075D00E4A8F9 /* empty_hpmepage.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F952E161B075C00E4A8F9 /* empty_hpmepage.png */; };
+		683F95BA161B075D00E4A8F9 /* homepage_today.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F952F161B075C00E4A8F9 /* homepage_today.png */; };
+		683F95BB161B075D00E4A8F9 /* even.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F9531161B075C00E4A8F9 /* even.png */; };
+		683F95BC161B075D00E4A8F9 /* odd.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F9532161B075C00E4A8F9 /* odd.png */; };
+		683F95BD161B075D00E4A8F9 /* search-back.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 683F9533161B075C00E4A8F9 /* search-back.jpg */; };
+		683F95BE161B075D00E4A8F9 /* Start-Page.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 683F9534161B075C00E4A8F9 /* Start-Page.jpg */; };
+		683F95BF161B075D00E4A8F9 /* about-active.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F9536161B075C00E4A8F9 /* about-active.png */; };
+		683F95C0161B075D00E4A8F9 /* about.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F9537161B075C00E4A8F9 /* about.png */; };
+		683F95C1161B075D00E4A8F9 /* favorite-active.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F9538161B075C00E4A8F9 /* favorite-active.png */; };
+		683F95C2161B075D00E4A8F9 /* favorite.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F9539161B075C00E4A8F9 /* favorite.png */; };
+		683F95C3161B075D00E4A8F9 /* search-active.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F953A161B075C00E4A8F9 /* search-active.png */; };
+		683F95C4161B075D00E4A8F9 /* search.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F953B161B075C00E4A8F9 /* search.png */; };
+		683F95C5161B075D00E4A8F9 /* seprator.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F953C161B075C00E4A8F9 /* seprator.png */; };
+		683F95C6161B075D00E4A8F9 /* temprature-active.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F953D161B075C00E4A8F9 /* temprature-active.png */; };
+		683F95C7161B075D00E4A8F9 /* temprature.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F953E161B075C00E4A8F9 /* temprature.png */; };
+		683F95D1161B083500E4A8F9 /* btn_5days_active.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F95CF161B083500E4A8F9 /* btn_5days_active.png */; };
+		683F95D2161B083500E4A8F9 /* btn_5days_inactive.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F95D0161B083500E4A8F9 /* btn_5days_inactive.png */; };
+		683F95D5161B084500E4A8F9 /* btn_today_active.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F95D3161B084500E4A8F9 /* btn_today_active.png */; };
+		683F95D6161B084500E4A8F9 /* btn_today_inactive.png in Resources */ = {isa = PBXBuildFile; fileRef = 683F95D4161B084500E4A8F9 /* btn_today_inactive.png */; };
+		6842CD57161B3F80007E5289 /* small1.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD14161B3F80007E5289 /* small1.png */; };
+		6842CD58161B3F80007E5289 /* small10.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD15161B3F80007E5289 /* small10.png */; };
+		6842CD59161B3F80007E5289 /* small11.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD16161B3F80007E5289 /* small11.png */; };
+		6842CD5A161B3F80007E5289 /* small12.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD17161B3F80007E5289 /* small12.png */; };
+		6842CD5B161B3F80007E5289 /* small13.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD18161B3F80007E5289 /* small13.png */; };
+		6842CD5C161B3F80007E5289 /* small14.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD19161B3F80007E5289 /* small14.png */; };
+		6842CD5D161B3F80007E5289 /* small15.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD1A161B3F80007E5289 /* small15.png */; };
+		6842CD5E161B3F80007E5289 /* small16.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD1B161B3F80007E5289 /* small16.png */; };
+		6842CD5F161B3F80007E5289 /* small17.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD1C161B3F80007E5289 /* small17.png */; };
+		6842CD60161B3F80007E5289 /* small18.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD1D161B3F80007E5289 /* small18.png */; };
+		6842CD61161B3F80007E5289 /* small19.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD1E161B3F80007E5289 /* small19.png */; };
+		6842CD62161B3F80007E5289 /* small2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD1F161B3F80007E5289 /* small2.png */; };
+		6842CD63161B3F80007E5289 /* small20.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD20161B3F80007E5289 /* small20.png */; };
+		6842CD64161B3F80007E5289 /* small21.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD21161B3F80007E5289 /* small21.png */; };
+		6842CD65161B3F80007E5289 /* small22.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD22161B3F80007E5289 /* small22.png */; };
+		6842CD66161B3F80007E5289 /* small23.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD23161B3F80007E5289 /* small23.png */; };
+		6842CD67161B3F80007E5289 /* small24.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD24161B3F80007E5289 /* small24.png */; };
+		6842CD68161B3F80007E5289 /* small25.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD25161B3F80007E5289 /* small25.png */; };
+		6842CD69161B3F80007E5289 /* small26.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD26161B3F80007E5289 /* small26.png */; };
+		6842CD6A161B3F80007E5289 /* small27.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD27161B3F80007E5289 /* small27.png */; };
+		6842CD6B161B3F80007E5289 /* small28.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD28161B3F80007E5289 /* small28.png */; };
+		6842CD6C161B3F80007E5289 /* small29.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD29161B3F80007E5289 /* small29.png */; };
+		6842CD6D161B3F80007E5289 /* small3.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD2A161B3F80007E5289 /* small3.png */; };
+		6842CD6E161B3F80007E5289 /* small30.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD2B161B3F80007E5289 /* small30.png */; };
+		6842CD6F161B3F80007E5289 /* small31.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD2C161B3F80007E5289 /* small31.png */; };
+		6842CD70161B3F80007E5289 /* small32.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD2D161B3F80007E5289 /* small32.png */; };
+		6842CD71161B3F80007E5289 /* small33.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD2E161B3F80007E5289 /* small33.png */; };
+		6842CD72161B3F80007E5289 /* small4.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD2F161B3F80007E5289 /* small4.png */; };
+		6842CD73161B3F80007E5289 /* small5.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD30161B3F80007E5289 /* small5.png */; };
+		6842CD74161B3F80007E5289 /* small6.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD31161B3F80007E5289 /* small6.png */; };
+		6842CD75161B3F80007E5289 /* small7.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD32161B3F80007E5289 /* small7.png */; };
+		6842CD76161B3F80007E5289 /* small8.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD33161B3F80007E5289 /* small8.png */; };
+		6842CD77161B3F80007E5289 /* small9.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD34161B3F80007E5289 /* small9.png */; };
+		6842CD78161B3F80007E5289 /* large1.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD36161B3F80007E5289 /* large1.png */; };
+		6842CD79161B3F80007E5289 /* large10.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD37161B3F80007E5289 /* large10.png */; };
+		6842CD7A161B3F80007E5289 /* large11.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD38161B3F80007E5289 /* large11.png */; };
+		6842CD7B161B3F80007E5289 /* large12.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD39161B3F80007E5289 /* large12.png */; };
+		6842CD7C161B3F80007E5289 /* large13.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD3A161B3F80007E5289 /* large13.png */; };
+		6842CD7D161B3F80007E5289 /* large14.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD3B161B3F80007E5289 /* large14.png */; };
+		6842CD7E161B3F80007E5289 /* large15.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD3C161B3F80007E5289 /* large15.png */; };
+		6842CD7F161B3F80007E5289 /* large16.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD3D161B3F80007E5289 /* large16.png */; };
+		6842CD80161B3F80007E5289 /* large17.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD3E161B3F80007E5289 /* large17.png */; };
+		6842CD81161B3F80007E5289 /* large18.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD3F161B3F80007E5289 /* large18.png */; };
+		6842CD82161B3F80007E5289 /* large19.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD40161B3F80007E5289 /* large19.png */; };
+		6842CD83161B3F80007E5289 /* large2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD41161B3F80007E5289 /* large2.png */; };
+		6842CD84161B3F80007E5289 /* large20.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD42161B3F80007E5289 /* large20.png */; };
+		6842CD85161B3F80007E5289 /* large21.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD43161B3F80007E5289 /* large21.png */; };
+		6842CD86161B3F80007E5289 /* large22.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD44161B3F80007E5289 /* large22.png */; };
+		6842CD87161B3F80007E5289 /* large23.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD45161B3F80007E5289 /* large23.png */; };
+		6842CD88161B3F80007E5289 /* large24.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD46161B3F80007E5289 /* large24.png */; };
+		6842CD89161B3F80007E5289 /* large25.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD47161B3F80007E5289 /* large25.png */; };
+		6842CD8A161B3F80007E5289 /* large26.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD48161B3F80007E5289 /* large26.png */; };
+		6842CD8B161B3F80007E5289 /* large27.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD49161B3F80007E5289 /* large27.png */; };
+		6842CD8C161B3F80007E5289 /* large28.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD4A161B3F80007E5289 /* large28.png */; };
+		6842CD8D161B3F80007E5289 /* large29.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD4B161B3F80007E5289 /* large29.png */; };
+		6842CD8E161B3F80007E5289 /* large3.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD4C161B3F80007E5289 /* large3.png */; };
+		6842CD8F161B3F80007E5289 /* large30.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD4D161B3F80007E5289 /* large30.png */; };
+		6842CD90161B3F80007E5289 /* large31.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD4E161B3F80007E5289 /* large31.png */; };
+		6842CD91161B3F80007E5289 /* large32.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD4F161B3F80007E5289 /* large32.png */; };
+		6842CD92161B3F80007E5289 /* large33.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD50161B3F80007E5289 /* large33.png */; };
+		6842CD93161B3F80007E5289 /* large4.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD51161B3F80007E5289 /* large4.png */; };
+		6842CD94161B3F80007E5289 /* large5.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD52161B3F80007E5289 /* large5.png */; };
+		6842CD95161B3F80007E5289 /* large6.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD53161B3F80007E5289 /* large6.png */; };
+		6842CD96161B3F80007E5289 /* large7.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD54161B3F80007E5289 /* large7.png */; };
+		6842CD97161B3F80007E5289 /* large8.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD55161B3F80007E5289 /* large8.png */; };
+		6842CD98161B3F80007E5289 /* large9.png in Resources */ = {isa = PBXBuildFile; fileRef = 6842CD56161B3F80007E5289 /* large9.png */; };
+		6848C763160FC2EB000051F8 /* DBManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 6848C762160FC2EB000051F8 /* DBManager.m */; };
+		6848C773160FDD3F000051F8 /* Global.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA65160D0257005FD110 /* Global.m */; };
+		6848C774160FDD64000051F8 /* IphoneContainerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA63160D0232005FD110 /* IphoneContainerController.m */; };
+		6848C775160FDDBB000051F8 /* CustomUITabBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA5A160D0228005FD110 /* CustomUITabBarController.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		6848C776160FDDF7000051F8 /* Reachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA5E160D0228005FD110 /* Reachability.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684C99381655149B004A8882 /* City.m in Sources */ = {isa = PBXBuildFile; fileRef = 684C99371655149B004A8882 /* City.m */; };
+		684C993B1655149B004A8882 /* Temperature.m in Sources */ = {isa = PBXBuildFile; fileRef = 684C993A1655149B004A8882 /* Temperature.m */; };
+		684C993E1655149B004A8882 /* Preferences.m in Sources */ = {isa = PBXBuildFile; fileRef = 684C993D1655149B004A8882 /* Preferences.m */; };
+		684C99411655149B004A8882 /* DayTemperature.m in Sources */ = {isa = PBXBuildFile; fileRef = 684C99401655149B004A8882 /* DayTemperature.m */; };
+		684C9943165519F7004A8882 /* NewEltakas.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = 684C9942165519F7004A8882 /* NewEltakas.sqlite */; };
+		684C994A16558AEF004A8882 /* libFlurry.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 684C994916558AEF004A8882 /* libFlurry.a */; };
+		684F3A46160DC2C5004B6D03 /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 684F3A45160DC2C5004B6D03 /* libxml2.dylib */; };
+		684F3A47160DE1C9004B6D03 /* CXMLDocument_CreationExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A42160DB8D8004B6D03 /* CXMLDocument_CreationExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A48160DE1C9004B6D03 /* CXMLNode_CreationExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A44160DB8D8004B6D03 /* CXMLNode_CreationExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A49160DE1C9004B6D03 /* CTidy.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A3F160DB8C3004B6D03 /* CTidy.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A4A160DE1C9004B6D03 /* CXMLDocument_PrivateExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A2D160DB86D004B6D03 /* CXMLDocument_PrivateExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A4B160DE1C9004B6D03 /* CXMLDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A2F160DB86D004B6D03 /* CXMLDocument.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A4C160DE1C9004B6D03 /* CXMLElement_CreationExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A31160DB86D004B6D03 /* CXMLElement_CreationExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A4D160DE1C9004B6D03 /* CXMLElement_ElementTreeExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A33160DB86D004B6D03 /* CXMLElement_ElementTreeExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A4E160DE1C9004B6D03 /* CXMLElement.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A35160DB86D004B6D03 /* CXMLElement.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A4F160DE1C9004B6D03 /* CXMLNode_PrivateExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A37160DB86D004B6D03 /* CXMLNode_PrivateExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A50160DE1C9004B6D03 /* CXMLNode_XPathExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A39160DB86D004B6D03 /* CXMLNode_XPathExtensions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		684F3A51160DE1C9004B6D03 /* CXMLNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 684F3A3B160DB86D004B6D03 /* CXMLNode.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		685C25B71613B63F00E49683 /* PreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 685C25B51613B63F00E49683 /* PreferencesViewController.m */; };
+		685C25B81613B63F00E49683 /* PreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 685C25B61613B63F00E49683 /* PreferencesViewController.xib */; };
+		687701D9163B496000F6C114 /* small0.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701D8163B496000F6C114 /* small0.png */; };
+		687701DC163B496800F6C114 /* large0.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701DB163B496800F6C114 /* large0.png */; };
+		687701E4163B52A400F6C114 /* 1.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701DD163B52A400F6C114 /* 1.png */; };
+		687701E5163B52A400F6C114 /* 2.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701DE163B52A400F6C114 /* 2.png */; };
+		687701E6163B52A400F6C114 /* 3.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701DF163B52A400F6C114 /* 3.png */; };
+		687701E7163B52A400F6C114 /* 4.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701E0163B52A400F6C114 /* 4.png */; };
+		687701E8163B52A400F6C114 /* 5.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701E1163B52A400F6C114 /* 5.png */; };
+		687701E9163B52A400F6C114 /* 6.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701E2163B52A400F6C114 /* 6.png */; };
+		687701EA163B52A400F6C114 /* 7.png in Resources */ = {isa = PBXBuildFile; fileRef = 687701E3163B52A400F6C114 /* 7.png */; };
+		687F9278161B9E2C00EBE516 /* libAdapterIAd.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 687F9266161B9E2C00EBE516 /* libAdapterIAd.a */; };
+		687F9279161B9E2C00EBE516 /* libAdapterMillennial.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 687F9268161B9E2C00EBE516 /* libAdapterMillennial.a */; };
+		687F927A161B9E2C00EBE516 /* libGoogleAdMobAds.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 687F9273161B9E2C00EBE516 /* libGoogleAdMobAds.a */; };
+		687F927B161B9E2C00EBE516 /* libMMSDK_4.6.0.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 687F9276161B9E2C00EBE516 /* libMMSDK_4.6.0.a */; };
+		688116B0161E1DAC0033F4CD /* AboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 688116AE161E1DAC0033F4CD /* AboutViewController.m */; };
+		688116B1161E1DAC0033F4CD /* AboutViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 688116AF161E1DAC0033F4CD /* AboutViewController.xib */; };
+		688116BE161E2FB30033F4CD /* facebook.png in Resources */ = {isa = PBXBuildFile; fileRef = 688116B8161E2FB30033F4CD /* facebook.png */; };
+		688116BF161E2FB30033F4CD /* mail.png in Resources */ = {isa = PBXBuildFile; fileRef = 688116B9161E2FB30033F4CD /* mail.png */; };
+		688116C2161E2FB30033F4CD /* sms.png in Resources */ = {isa = PBXBuildFile; fileRef = 688116BC161E2FB30033F4CD /* sms.png */; };
+		688116C3161E2FB30033F4CD /* twitter.png in Resources */ = {isa = PBXBuildFile; fileRef = 688116BD161E2FB30033F4CD /* twitter.png */; };
+		688116C5161E30030033F4CD /* aboutPage.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 688116C4161E30030033F4CD /* aboutPage.jpg */; };
+		689549D1163C9EDB004097AE /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 689549CD163C9EDB004097AE /* Icon.png */; };
+		689549D2163C9EDB004097AE /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 689549CE163C9EDB004097AE /* Icon@2x.png */; };
+		68A78F95164B00DF0058D3D3 /* XmlParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 68A78F94164B00DF0058D3D3 /* XmlParser.m */; };
+		68A78F9A164B10EC0058D3D3 /* offline-support.png in Resources */ = {isa = PBXBuildFile; fileRef = 68A78F97164B10EC0058D3D3 /* offline-support.png */; };
+		68A78F9B164B10EC0058D3D3 /* recover.png in Resources */ = {isa = PBXBuildFile; fileRef = 68A78F98164B10EC0058D3D3 /* recover.png */; };
+		68A78F9C164B10EC0058D3D3 /* remove-adds.png in Resources */ = {isa = PBXBuildFile; fileRef = 68A78F99164B10EC0058D3D3 /* remove-adds.png */; };
+		68B5FAA71616F4A00008E10C /* UIViewController+WeatherAddition.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BAA5C160D0228005FD110 /* UIViewController+WeatherAddition.m */; };
+		68B5FAAA1616F5180008E10C /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 68B5FAA91616F5180008E10C /* MBProgressHUD.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		68C40A331613477E004E2190 /* NewWeather.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 68C40A311613477E004E2190 /* NewWeather.xcdatamodeld */; };
+		68C4BFFB1612745400B2E532 /* SearchCityViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 68C4BFF91612745400B2E532 /* SearchCityViewController.m */; };
+		68C4BFFC1612745400B2E532 /* SearchCityViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 68C4BFFA1612745400B2E532 /* SearchCityViewController.xib */; };
+		68F2505F1642A3B30052B98C /* loading-icon-active.png in Resources */ = {isa = PBXBuildFile; fileRef = 68F2505D1642A3B30052B98C /* loading-icon-active.png */; };
+		68F250601642A3B30052B98C /* loading-icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 68F2505E1642A3B30052B98C /* loading-icon.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		6807C5DC1648D60F00A5B089 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = SOURCE_ROOT; };
+		6807C5DD1648D60F00A5B089 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = SOURCE_ROOT; };
+		6807C5DE1648D60F00A5B089 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = SOURCE_ROOT; };
+		681BA942160D005C005FD110 /* TheNewEltakas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TheNewEltakas.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		681BA946160D005C005FD110 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		681BA948160D005C005FD110 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		681BA94A160D005C005FD110 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		681BA94C160D005C005FD110 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		681BA950160D005C005FD110 /* TheNewEltakas-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "TheNewEltakas-Info.plist"; sourceTree = "<group>"; };
+		681BA952160D005C005FD110 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		681BA954160D005C005FD110 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		681BA956160D005C005FD110 /* TheNewEltakas-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TheNewEltakas-Prefix.pch"; sourceTree = "<group>"; };
+		681BA957160D005C005FD110 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		681BA958160D005C005FD110 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		681BA978160D0084005FD110 /* CustomTabBarItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomTabBarItem.h; sourceTree = "<group>"; };
+		681BA979160D0084005FD110 /* CustomTabBarItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomTabBarItem.m; sourceTree = "<group>"; };
+		681BA97B160D0084005FD110 /* Facebook.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Facebook.h; sourceTree = "<group>"; };
+		681BA97C160D0084005FD110 /* Facebook.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Facebook.m; sourceTree = "<group>"; };
+		681BA97D160D0084005FD110 /* FBConnect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBConnect.h; sourceTree = "<group>"; };
+		681BA97E160D0084005FD110 /* FBDialog.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = FBDialog.bundle; sourceTree = "<group>"; };
+		681BA97F160D0084005FD110 /* FBDialog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBDialog.h; sourceTree = "<group>"; };
+		681BA980160D0084005FD110 /* FBDialog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBDialog.m; sourceTree = "<group>"; };
+		681BA981160D0084005FD110 /* FBImageView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBImageView.h; sourceTree = "<group>"; };
+		681BA982160D0084005FD110 /* FBImageView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBImageView.m; sourceTree = "<group>"; };
+		681BA983160D0084005FD110 /* FBLoginDialog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBLoginDialog.h; sourceTree = "<group>"; };
+		681BA984160D0084005FD110 /* FBLoginDialog.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBLoginDialog.m; sourceTree = "<group>"; };
+		681BA986160D0084005FD110 /* FBFeedPost.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBFeedPost.h; sourceTree = "<group>"; };
+		681BA987160D0084005FD110 /* FBFeedPost.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBFeedPost.m; sourceTree = "<group>"; };
+		681BA988160D0084005FD110 /* FBRequestWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBRequestWrapper.h; sourceTree = "<group>"; };
+		681BA989160D0084005FD110 /* FBRequestWrapper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBRequestWrapper.m; sourceTree = "<group>"; };
+		681BA98A160D0084005FD110 /* IFNNotificationDisplay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IFNNotificationDisplay.h; sourceTree = "<group>"; };
+		681BA98B160D0084005FD110 /* IFNNotificationDisplay.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IFNNotificationDisplay.m; sourceTree = "<group>"; };
+		681BA98C160D0084005FD110 /* PostLinkViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PostLinkViewController.h; sourceTree = "<group>"; };
+		681BA98D160D0084005FD110 /* PostLinkViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PostLinkViewController.m; sourceTree = "<group>"; };
+		681BA98E160D0084005FD110 /* PostLinkViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PostLinkViewController.xib; sourceTree = "<group>"; };
+		681BA98F160D0084005FD110 /* PostPhotoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PostPhotoViewController.h; sourceTree = "<group>"; };
+		681BA990160D0084005FD110 /* PostPhotoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PostPhotoViewController.m; sourceTree = "<group>"; };
+		681BA991160D0084005FD110 /* PostPhotoViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PostPhotoViewController.xib; sourceTree = "<group>"; };
+		681BA992160D0084005FD110 /* StatusViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatusViewController.h; sourceTree = "<group>"; };
+		681BA993160D0084005FD110 /* StatusViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StatusViewController.m; sourceTree = "<group>"; };
+		681BA994160D0084005FD110 /* StatusViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = StatusViewController.xib; sourceTree = "<group>"; };
+		681BA995160D0084005FD110 /* FBRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FBRequest.h; sourceTree = "<group>"; };
+		681BA996160D0084005FD110 /* FBRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FBRequest.m; sourceTree = "<group>"; };
+		681BA997160D0084005FD110 /* NSString+HTML.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+HTML.h"; sourceTree = "<group>"; };
+		681BA998160D0084005FD110 /* NSString+HTML.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+HTML.m"; sourceTree = "<group>"; };
+		681BA99C160D0084005FD110 /* iRate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iRate.h; sourceTree = "<group>"; };
+		681BA99D160D0084005FD110 /* iRate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = iRate.m; sourceTree = "<group>"; };
+		681BA99F160D0084005FD110 /* JSON.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSON.h; sourceTree = "<group>"; };
+		681BA9A0160D0084005FD110 /* JSONKit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSONKit.h; sourceTree = "<group>"; };
+		681BA9A1160D0084005FD110 /* JSONKit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JSONKit.m; sourceTree = "<group>"; };
+		681BA9A2160D0084005FD110 /* NSData+Base64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSData+Base64.h"; sourceTree = "<group>"; };
+		681BA9A3160D0084005FD110 /* NSData+Base64.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSData+Base64.m"; sourceTree = "<group>"; };
+		681BA9A4160D0084005FD110 /* NSObject+SBJSON.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSObject+SBJSON.h"; sourceTree = "<group>"; };
+		681BA9A5160D0084005FD110 /* NSObject+SBJSON.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+SBJSON.m"; sourceTree = "<group>"; };
+		681BA9A6160D0084005FD110 /* NSString+SBJSON.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+SBJSON.h"; sourceTree = "<group>"; };
+		681BA9A7160D0084005FD110 /* NSString+SBJSON.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+SBJSON.m"; sourceTree = "<group>"; };
+		681BA9A8160D0084005FD110 /* SBJSON.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SBJSON.h; sourceTree = "<group>"; };
+		681BA9A9160D0084005FD110 /* SBJSON.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SBJSON.m; sourceTree = "<group>"; };
+		681BA9AA160D0084005FD110 /* SBJsonBase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SBJsonBase.h; sourceTree = "<group>"; };
+		681BA9AB160D0084005FD110 /* SBJsonBase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SBJsonBase.m; sourceTree = "<group>"; };
+		681BA9AC160D0084005FD110 /* SBJsonParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SBJsonParser.h; sourceTree = "<group>"; };
+		681BA9AD160D0084005FD110 /* SBJsonParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SBJsonParser.m; sourceTree = "<group>"; };
+		681BA9AE160D0084005FD110 /* SBJsonWriter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SBJsonWriter.h; sourceTree = "<group>"; };
+		681BA9AF160D0084005FD110 /* SBJsonWriter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SBJsonWriter.m; sourceTree = "<group>"; };
+		681BA9B0160D0084005FD110 /* SFHFKeychainUtils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SFHFKeychainUtils.h; sourceTree = "<group>"; };
+		681BA9B1160D0084005FD110 /* SFHFKeychainUtils.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SFHFKeychainUtils.m; sourceTree = "<group>"; };
+		681BA9B3160D0084005FD110 /* LocationGetter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocationGetter.m; sourceTree = "<group>"; };
+		681BA9B5160D0084005FD110 /* MKSKProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKSKProduct.h; sourceTree = "<group>"; };
+		681BA9B6160D0084005FD110 /* MKSKProduct.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MKSKProduct.m; sourceTree = "<group>"; };
+		681BA9B7160D0084005FD110 /* MKSKSubscriptionProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKSKSubscriptionProduct.h; sourceTree = "<group>"; };
+		681BA9B8160D0084005FD110 /* MKSKSubscriptionProduct.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MKSKSubscriptionProduct.m; sourceTree = "<group>"; };
+		681BA9B9160D0084005FD110 /* MKStoreKitConfigs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKStoreKitConfigs.h; sourceTree = "<group>"; };
+		681BA9BA160D0084005FD110 /* MKStoreKitConfigs.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = MKStoreKitConfigs.plist; sourceTree = "<group>"; };
+		681BA9BB160D0084005FD110 /* MKStoreManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKStoreManager.h; sourceTree = "<group>"; };
+		681BA9BC160D0084005FD110 /* MKStoreManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MKStoreManager.m; sourceTree = "<group>"; };
+		681BA9BD160D0084005FD110 /* MKStoreObserver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKStoreObserver.h; sourceTree = "<group>"; };
+		681BA9BE160D0084005FD110 /* MKStoreObserver.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MKStoreObserver.m; sourceTree = "<group>"; };
+		681BA9C0160D0084005FD110 /* CDataScanner.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CDataScanner.h; sourceTree = "<group>"; };
+		681BA9C1160D0084005FD110 /* CDataScanner.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CDataScanner.m; sourceTree = "<group>"; };
+		681BA9C3160D0084005FD110 /* CDataScanner_Extensions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CDataScanner_Extensions.h; sourceTree = "<group>"; };
+		681BA9C4160D0084005FD110 /* CDataScanner_Extensions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CDataScanner_Extensions.m; sourceTree = "<group>"; };
+		681BA9C5160D0084005FD110 /* NSCharacterSet_Extensions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NSCharacterSet_Extensions.h; sourceTree = "<group>"; };
+		681BA9C6160D0084005FD110 /* NSCharacterSet_Extensions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSCharacterSet_Extensions.m; sourceTree = "<group>"; };
+		681BA9C7160D0084005FD110 /* NSDictionary_JSONExtensions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NSDictionary_JSONExtensions.h; sourceTree = "<group>"; };
+		681BA9C8160D0084005FD110 /* NSDictionary_JSONExtensions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSDictionary_JSONExtensions.m; sourceTree = "<group>"; };
+		681BA9C9160D0084005FD110 /* NSScanner_Extensions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NSScanner_Extensions.h; sourceTree = "<group>"; };
+		681BA9CA160D0084005FD110 /* NSScanner_Extensions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSScanner_Extensions.m; sourceTree = "<group>"; };
+		681BA9CC160D0084005FD110 /* CJSONDataSerializer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CJSONDataSerializer.h; sourceTree = "<group>"; };
+		681BA9CD160D0084005FD110 /* CJSONDataSerializer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CJSONDataSerializer.m; sourceTree = "<group>"; };
+		681BA9CE160D0084005FD110 /* CJSONDeserializer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CJSONDeserializer.h; sourceTree = "<group>"; };
+		681BA9CF160D0084005FD110 /* CJSONDeserializer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CJSONDeserializer.m; sourceTree = "<group>"; };
+		681BA9D0160D0084005FD110 /* CJSONScanner.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CJSONScanner.h; sourceTree = "<group>"; };
+		681BA9D1160D0084005FD110 /* CJSONScanner.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CJSONScanner.m; sourceTree = "<group>"; };
+		681BA9D2160D0084005FD110 /* CJSONSerializer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CJSONSerializer.h; sourceTree = "<group>"; };
+		681BA9D3160D0084005FD110 /* CJSONSerializer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CJSONSerializer.m; sourceTree = "<group>"; };
+		681BA9D4160D0084005FD110 /* CSerializedJSONData.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CSerializedJSONData.h; sourceTree = "<group>"; };
+		681BA9D5160D0084005FD110 /* CSerializedJSONData.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CSerializedJSONData.m; sourceTree = "<group>"; };
+		681BA9D9160D0084005FD110 /* NSMutableURLRequest+Parameters.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSMutableURLRequest+Parameters.h"; sourceTree = "<group>"; };
+		681BA9DA160D0084005FD110 /* NSString+URLEncoding.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+URLEncoding.h"; sourceTree = "<group>"; };
+		681BA9DB160D0084005FD110 /* NSURL+Base.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSURL+Base.h"; sourceTree = "<group>"; };
+		681BA9DC160D0084005FD110 /* OAAsynchronousDataFetcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAAsynchronousDataFetcher.h; sourceTree = "<group>"; };
+		681BA9DD160D0084005FD110 /* OAConsumer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAConsumer.h; sourceTree = "<group>"; };
+		681BA9DE160D0084005FD110 /* OADataFetcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OADataFetcher.h; sourceTree = "<group>"; };
+		681BA9DF160D0084005FD110 /* OAHMAC_SHA1SignatureProvider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAHMAC_SHA1SignatureProvider.h; sourceTree = "<group>"; };
+		681BA9E0160D0084005FD110 /* OAMutableURLRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAMutableURLRequest.h; sourceTree = "<group>"; };
+		681BA9E1160D0084005FD110 /* OAPlaintextSignatureProvider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAPlaintextSignatureProvider.h; sourceTree = "<group>"; };
+		681BA9E2160D0084005FD110 /* OARequestParameter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OARequestParameter.h; sourceTree = "<group>"; };
+		681BA9E3160D0084005FD110 /* OAServiceTicket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAServiceTicket.h; sourceTree = "<group>"; };
+		681BA9E4160D0084005FD110 /* OASignatureProviding.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OASignatureProviding.h; sourceTree = "<group>"; };
+		681BA9E5160D0084005FD110 /* OAToken.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAToken.h; sourceTree = "<group>"; };
+		681BA9E6160D0084005FD110 /* OAToken_KeychainExtensions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAToken_KeychainExtensions.h; sourceTree = "<group>"; };
+		681BA9E7160D0084005FD110 /* OAuthConsumer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OAuthConsumer.h; sourceTree = "<group>"; };
+		681BA9E9160D0084005FD110 /* MGTwitterEngine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterEngine.h; sourceTree = "<group>"; };
+		681BA9EA160D0084005FD110 /* MGTwitterEngine.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterEngine.m; sourceTree = "<group>"; };
+		681BA9EB160D0084005FD110 /* MGTwitterEngineDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterEngineDelegate.h; sourceTree = "<group>"; };
+		681BA9EC160D0084005FD110 /* MGTwitterEngineGlobalHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterEngineGlobalHeader.h; sourceTree = "<group>"; };
+		681BA9ED160D0084005FD110 /* MGTwitterHTTPURLConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterHTTPURLConnection.h; sourceTree = "<group>"; };
+		681BA9EE160D0084005FD110 /* MGTwitterHTTPURLConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterHTTPURLConnection.m; sourceTree = "<group>"; };
+		681BA9EF160D0084005FD110 /* MGTwitterLibXMLParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterLibXMLParser.h; sourceTree = "<group>"; };
+		681BA9F0160D0084005FD110 /* MGTwitterLibXMLParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterLibXMLParser.m; sourceTree = "<group>"; };
+		681BA9F1160D0084005FD110 /* MGTwitterMessagesLibXMLParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterMessagesLibXMLParser.h; sourceTree = "<group>"; };
+		681BA9F2160D0084005FD110 /* MGTwitterMessagesLibXMLParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterMessagesLibXMLParser.m; sourceTree = "<group>"; };
+		681BA9F3160D0084005FD110 /* MGTwitterMessagesParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterMessagesParser.h; sourceTree = "<group>"; };
+		681BA9F4160D0084005FD110 /* MGTwitterMessagesParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterMessagesParser.m; sourceTree = "<group>"; };
+		681BA9F5160D0084005FD110 /* MGTwitterMiscLibXMLParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterMiscLibXMLParser.h; sourceTree = "<group>"; };
+		681BA9F6160D0084005FD110 /* MGTwitterMiscLibXMLParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterMiscLibXMLParser.m; sourceTree = "<group>"; };
+		681BA9F7160D0084005FD110 /* MGTwitterMiscParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterMiscParser.h; sourceTree = "<group>"; };
+		681BA9F8160D0084005FD110 /* MGTwitterMiscParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterMiscParser.m; sourceTree = "<group>"; };
+		681BA9F9160D0084005FD110 /* MGTwitterParserDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterParserDelegate.h; sourceTree = "<group>"; };
+		681BA9FA160D0084005FD110 /* MGTwitterRequestTypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterRequestTypes.h; sourceTree = "<group>"; };
+		681BA9FB160D0084005FD110 /* MGTwitterStatusesLibXMLParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterStatusesLibXMLParser.h; sourceTree = "<group>"; };
+		681BA9FC160D0084005FD110 /* MGTwitterStatusesLibXMLParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterStatusesLibXMLParser.m; sourceTree = "<group>"; };
+		681BA9FD160D0084005FD110 /* MGTwitterStatusesParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterStatusesParser.h; sourceTree = "<group>"; };
+		681BA9FE160D0084005FD110 /* MGTwitterStatusesParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterStatusesParser.m; sourceTree = "<group>"; };
+		681BA9FF160D0084005FD110 /* MGTwitterUsersLibXMLParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterUsersLibXMLParser.h; sourceTree = "<group>"; };
+		681BAA00160D0084005FD110 /* MGTwitterUsersLibXMLParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterUsersLibXMLParser.m; sourceTree = "<group>"; };
+		681BAA01160D0084005FD110 /* MGTwitterUsersParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterUsersParser.h; sourceTree = "<group>"; };
+		681BAA02160D0084005FD110 /* MGTwitterUsersParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterUsersParser.m; sourceTree = "<group>"; };
+		681BAA03160D0084005FD110 /* MGTwitterXMLParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MGTwitterXMLParser.h; sourceTree = "<group>"; };
+		681BAA04160D0084005FD110 /* MGTwitterXMLParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MGTwitterXMLParser.m; sourceTree = "<group>"; };
+		681BAA05160D0084005FD110 /* NSData+Base64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSData+Base64.h"; sourceTree = "<group>"; };
+		681BAA06160D0084005FD110 /* NSData+Base64.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSData+Base64.m"; sourceTree = "<group>"; };
+		681BAA07160D0084005FD110 /* NSString+UUID.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+UUID.h"; sourceTree = "<group>"; };
+		681BAA08160D0084005FD110 /* NSString+UUID.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+UUID.m"; sourceTree = "<group>"; };
+		681BAA0A160D0084005FD110 /* libOAuth.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libOAuth.a; sourceTree = "<group>"; };
+		681BAA0B160D0084005FD110 /* SA_OAuthTwitterController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SA_OAuthTwitterController.h; sourceTree = "<group>"; };
+		681BAA0C160D0084005FD110 /* SA_OAuthTwitterController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SA_OAuthTwitterController.m; sourceTree = "<group>"; };
+		681BAA0D160D0084005FD110 /* SA_OAuthTwitterEngine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SA_OAuthTwitterEngine.h; sourceTree = "<group>"; };
+		681BAA0E160D0084005FD110 /* SA_OAuthTwitterEngine.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SA_OAuthTwitterEngine.m; sourceTree = "<group>"; };
+		681BAA10160D0084005FD110 /* AutoScrollLabel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AutoScrollLabel.h; sourceTree = "<group>"; };
+		681BAA11160D0084005FD110 /* AutoScrollLabel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AutoScrollLabel.m; sourceTree = "<group>"; };
+		681BAA59160D0228005FD110 /* CustomUITabBarController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CustomUITabBarController.h; sourceTree = "<group>"; };
+		681BAA5A160D0228005FD110 /* CustomUITabBarController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CustomUITabBarController.m; sourceTree = "<group>"; };
+		681BAA5B160D0228005FD110 /* UIViewController+WeatherAddition.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIViewController+WeatherAddition.h"; sourceTree = "<group>"; };
+		681BAA5C160D0228005FD110 /* UIViewController+WeatherAddition.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+WeatherAddition.m"; sourceTree = "<group>"; };
+		681BAA5D160D0228005FD110 /* Reachability.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Reachability.h; path = ../Eltakas2.0.0/Reachability.h; sourceTree = "<group>"; };
+		681BAA5E160D0228005FD110 /* Reachability.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = Reachability.m; path = ../Eltakas2.0.0/Reachability.m; sourceTree = "<group>"; };
+		681BAA5F160D0228005FD110 /* LocationGetter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LocationGetter.h; path = ../Eltakas2.0.0/LocationGetter.h; sourceTree = "<group>"; };
+		681BAA60160D0228005FD110 /* TemperaturePreferencesHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TemperaturePreferencesHandler.h; sourceTree = "<group>"; };
+		681BAA61160D0228005FD110 /* TemperaturePreferencesHandler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TemperaturePreferencesHandler.m; sourceTree = "<group>"; };
+		681BAA62160D0232005FD110 /* IphoneContainerController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IphoneContainerController.h; sourceTree = "<group>"; };
+		681BAA63160D0232005FD110 /* IphoneContainerController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IphoneContainerController.m; sourceTree = "<group>"; };
+		681BAA64160D0257005FD110 /* Global.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Global.h; sourceTree = "<group>"; };
+		681BAA65160D0257005FD110 /* Global.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Global.m; sourceTree = "<group>"; };
+		681BAA68160D0344005FD110 /* Twitter.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Twitter.framework; path = System/Library/Frameworks/Twitter.framework; sourceTree = SDKROOT; };
+		681BAA6A160D035E005FD110 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
+		681BAA6C160D0368005FD110 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
+		681BAA6E160D03CF005FD110 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		681BAA70160D0762005FD110 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		681BAA72160D076E005FD110 /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
+		681BAA74160D077B005FD110 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		681BAA76160D0780005FD110 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
+		681BAA78160D0786005FD110 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		681BAA7A160D0791005FD110 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		681BAA7C160D0799005FD110 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		681BAA7E160D07A8005FD110 /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
+		681BAA80160D08DE005FD110 /* TemperatureController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TemperatureController.h; sourceTree = "<group>"; };
+		681BAA81160D08DE005FD110 /* TemperatureController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TemperatureController.m; sourceTree = "<group>"; };
+		681BAA82160D08DE005FD110 /* TemperatureController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = TemperatureController.xib; sourceTree = "<group>"; };
+		681BAA85160D0B14005FD110 /* WeatherLocationController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeatherLocationController.h; sourceTree = "<group>"; };
+		681BAA86160D0B14005FD110 /* WeatherLocationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeatherLocationController.m; sourceTree = "<group>"; };
+		681BAA89160D32A3005FD110 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
+		681BAA8B160D3349005FD110 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		683BE10C16389539001FC70E /* Localizable.strings */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = ../Localizable.strings; sourceTree = "<group>"; };
+		683F94B7161B075C00E4A8F9 /* homepage_5days.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = homepage_5days.png; sourceTree = "<group>"; };
+		683F94B8161B075C00E4A8F9 /* back-button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "back-button.png"; sourceTree = "<group>"; };
+		683F952E161B075C00E4A8F9 /* empty_hpmepage.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = empty_hpmepage.png; sourceTree = "<group>"; };
+		683F952F161B075C00E4A8F9 /* homepage_today.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = homepage_today.png; sourceTree = "<group>"; };
+		683F9531161B075C00E4A8F9 /* even.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = even.png; sourceTree = "<group>"; };
+		683F9532161B075C00E4A8F9 /* odd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = odd.png; sourceTree = "<group>"; };
+		683F9533161B075C00E4A8F9 /* search-back.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "search-back.jpg"; sourceTree = "<group>"; };
+		683F9534161B075C00E4A8F9 /* Start-Page.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "Start-Page.jpg"; sourceTree = "<group>"; };
+		683F9536161B075C00E4A8F9 /* about-active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "about-active.png"; sourceTree = "<group>"; };
+		683F9537161B075C00E4A8F9 /* about.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = about.png; sourceTree = "<group>"; };
+		683F9538161B075C00E4A8F9 /* favorite-active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "favorite-active.png"; sourceTree = "<group>"; };
+		683F9539161B075C00E4A8F9 /* favorite.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = favorite.png; sourceTree = "<group>"; };
+		683F953A161B075C00E4A8F9 /* search-active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "search-active.png"; sourceTree = "<group>"; };
+		683F953B161B075C00E4A8F9 /* search.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = search.png; sourceTree = "<group>"; };
+		683F953C161B075C00E4A8F9 /* seprator.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = seprator.png; sourceTree = "<group>"; };
+		683F953D161B075C00E4A8F9 /* temprature-active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "temprature-active.png"; sourceTree = "<group>"; };
+		683F953E161B075C00E4A8F9 /* temprature.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = temprature.png; sourceTree = "<group>"; };
+		683F95CF161B083500E4A8F9 /* btn_5days_active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = btn_5days_active.png; sourceTree = "<group>"; };
+		683F95D0161B083500E4A8F9 /* btn_5days_inactive.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = btn_5days_inactive.png; sourceTree = "<group>"; };
+		683F95D3161B084500E4A8F9 /* btn_today_active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = btn_today_active.png; sourceTree = "<group>"; };
+		683F95D4161B084500E4A8F9 /* btn_today_inactive.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = btn_today_inactive.png; sourceTree = "<group>"; };
+		6842CD14161B3F80007E5289 /* small1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small1.png; sourceTree = "<group>"; };
+		6842CD15161B3F80007E5289 /* small10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small10.png; sourceTree = "<group>"; };
+		6842CD16161B3F80007E5289 /* small11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small11.png; sourceTree = "<group>"; };
+		6842CD17161B3F80007E5289 /* small12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small12.png; sourceTree = "<group>"; };
+		6842CD18161B3F80007E5289 /* small13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small13.png; sourceTree = "<group>"; };
+		6842CD19161B3F80007E5289 /* small14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small14.png; sourceTree = "<group>"; };
+		6842CD1A161B3F80007E5289 /* small15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small15.png; sourceTree = "<group>"; };
+		6842CD1B161B3F80007E5289 /* small16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small16.png; sourceTree = "<group>"; };
+		6842CD1C161B3F80007E5289 /* small17.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small17.png; sourceTree = "<group>"; };
+		6842CD1D161B3F80007E5289 /* small18.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small18.png; sourceTree = "<group>"; };
+		6842CD1E161B3F80007E5289 /* small19.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small19.png; sourceTree = "<group>"; };
+		6842CD1F161B3F80007E5289 /* small2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small2.png; sourceTree = "<group>"; };
+		6842CD20161B3F80007E5289 /* small20.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small20.png; sourceTree = "<group>"; };
+		6842CD21161B3F80007E5289 /* small21.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small21.png; sourceTree = "<group>"; };
+		6842CD22161B3F80007E5289 /* small22.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small22.png; sourceTree = "<group>"; };
+		6842CD23161B3F80007E5289 /* small23.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small23.png; sourceTree = "<group>"; };
+		6842CD24161B3F80007E5289 /* small24.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small24.png; sourceTree = "<group>"; };
+		6842CD25161B3F80007E5289 /* small25.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small25.png; sourceTree = "<group>"; };
+		6842CD26161B3F80007E5289 /* small26.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small26.png; sourceTree = "<group>"; };
+		6842CD27161B3F80007E5289 /* small27.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small27.png; sourceTree = "<group>"; };
+		6842CD28161B3F80007E5289 /* small28.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small28.png; sourceTree = "<group>"; };
+		6842CD29161B3F80007E5289 /* small29.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small29.png; sourceTree = "<group>"; };
+		6842CD2A161B3F80007E5289 /* small3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small3.png; sourceTree = "<group>"; };
+		6842CD2B161B3F80007E5289 /* small30.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small30.png; sourceTree = "<group>"; };
+		6842CD2C161B3F80007E5289 /* small31.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small31.png; sourceTree = "<group>"; };
+		6842CD2D161B3F80007E5289 /* small32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small32.png; sourceTree = "<group>"; };
+		6842CD2E161B3F80007E5289 /* small33.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small33.png; sourceTree = "<group>"; };
+		6842CD2F161B3F80007E5289 /* small4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small4.png; sourceTree = "<group>"; };
+		6842CD30161B3F80007E5289 /* small5.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small5.png; sourceTree = "<group>"; };
+		6842CD31161B3F80007E5289 /* small6.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small6.png; sourceTree = "<group>"; };
+		6842CD32161B3F80007E5289 /* small7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small7.png; sourceTree = "<group>"; };
+		6842CD33161B3F80007E5289 /* small8.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small8.png; sourceTree = "<group>"; };
+		6842CD34161B3F80007E5289 /* small9.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small9.png; sourceTree = "<group>"; };
+		6842CD36161B3F80007E5289 /* large1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large1.png; sourceTree = "<group>"; };
+		6842CD37161B3F80007E5289 /* large10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large10.png; sourceTree = "<group>"; };
+		6842CD38161B3F80007E5289 /* large11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large11.png; sourceTree = "<group>"; };
+		6842CD39161B3F80007E5289 /* large12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large12.png; sourceTree = "<group>"; };
+		6842CD3A161B3F80007E5289 /* large13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large13.png; sourceTree = "<group>"; };
+		6842CD3B161B3F80007E5289 /* large14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large14.png; sourceTree = "<group>"; };
+		6842CD3C161B3F80007E5289 /* large15.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large15.png; sourceTree = "<group>"; };
+		6842CD3D161B3F80007E5289 /* large16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large16.png; sourceTree = "<group>"; };
+		6842CD3E161B3F80007E5289 /* large17.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large17.png; sourceTree = "<group>"; };
+		6842CD3F161B3F80007E5289 /* large18.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large18.png; sourceTree = "<group>"; };
+		6842CD40161B3F80007E5289 /* large19.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large19.png; sourceTree = "<group>"; };
+		6842CD41161B3F80007E5289 /* large2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large2.png; sourceTree = "<group>"; };
+		6842CD42161B3F80007E5289 /* large20.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large20.png; sourceTree = "<group>"; };
+		6842CD43161B3F80007E5289 /* large21.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large21.png; sourceTree = "<group>"; };
+		6842CD44161B3F80007E5289 /* large22.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large22.png; sourceTree = "<group>"; };
+		6842CD45161B3F80007E5289 /* large23.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large23.png; sourceTree = "<group>"; };
+		6842CD46161B3F80007E5289 /* large24.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large24.png; sourceTree = "<group>"; };
+		6842CD47161B3F80007E5289 /* large25.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large25.png; sourceTree = "<group>"; };
+		6842CD48161B3F80007E5289 /* large26.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large26.png; sourceTree = "<group>"; };
+		6842CD49161B3F80007E5289 /* large27.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large27.png; sourceTree = "<group>"; };
+		6842CD4A161B3F80007E5289 /* large28.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large28.png; sourceTree = "<group>"; };
+		6842CD4B161B3F80007E5289 /* large29.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large29.png; sourceTree = "<group>"; };
+		6842CD4C161B3F80007E5289 /* large3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large3.png; sourceTree = "<group>"; };
+		6842CD4D161B3F80007E5289 /* large30.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large30.png; sourceTree = "<group>"; };
+		6842CD4E161B3F80007E5289 /* large31.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large31.png; sourceTree = "<group>"; };
+		6842CD4F161B3F80007E5289 /* large32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large32.png; sourceTree = "<group>"; };
+		6842CD50161B3F80007E5289 /* large33.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large33.png; sourceTree = "<group>"; };
+		6842CD51161B3F80007E5289 /* large4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large4.png; sourceTree = "<group>"; };
+		6842CD52161B3F80007E5289 /* large5.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large5.png; sourceTree = "<group>"; };
+		6842CD53161B3F80007E5289 /* large6.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large6.png; sourceTree = "<group>"; };
+		6842CD54161B3F80007E5289 /* large7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large7.png; sourceTree = "<group>"; };
+		6842CD55161B3F80007E5289 /* large8.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large8.png; sourceTree = "<group>"; };
+		6842CD56161B3F80007E5289 /* large9.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large9.png; sourceTree = "<group>"; };
+		6848C761160FC2EB000051F8 /* DBManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DBManager.h; sourceTree = "<group>"; };
+		6848C762160FC2EB000051F8 /* DBManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DBManager.m; sourceTree = "<group>"; };
+		684C99361655149B004A8882 /* City.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = City.h; sourceTree = "<group>"; };
+		684C99371655149B004A8882 /* City.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = City.m; sourceTree = "<group>"; };
+		684C99391655149B004A8882 /* Temperature.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Temperature.h; sourceTree = "<group>"; };
+		684C993A1655149B004A8882 /* Temperature.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Temperature.m; sourceTree = "<group>"; };
+		684C993C1655149B004A8882 /* Preferences.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Preferences.h; sourceTree = "<group>"; };
+		684C993D1655149B004A8882 /* Preferences.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Preferences.m; sourceTree = "<group>"; };
+		684C993F1655149B004A8882 /* DayTemperature.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DayTemperature.h; sourceTree = "<group>"; };
+		684C99401655149B004A8882 /* DayTemperature.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DayTemperature.m; sourceTree = "<group>"; };
+		684C9942165519F7004A8882 /* NewEltakas.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = NewEltakas.sqlite; sourceTree = "<group>"; };
+		684C994816558AEF004A8882 /* Flurry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Flurry.h; sourceTree = "<group>"; };
+		684C994916558AEF004A8882 /* libFlurry.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libFlurry.a; sourceTree = "<group>"; };
+		684F3A2C160DB86D004B6D03 /* CXMLDocument_PrivateExtensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLDocument_PrivateExtensions.h; sourceTree = "<group>"; };
+		684F3A2D160DB86D004B6D03 /* CXMLDocument_PrivateExtensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLDocument_PrivateExtensions.m; sourceTree = "<group>"; };
+		684F3A2E160DB86D004B6D03 /* CXMLDocument.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLDocument.h; sourceTree = "<group>"; };
+		684F3A2F160DB86D004B6D03 /* CXMLDocument.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLDocument.m; sourceTree = "<group>"; };
+		684F3A30160DB86D004B6D03 /* CXMLElement_CreationExtensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLElement_CreationExtensions.h; sourceTree = "<group>"; };
+		684F3A31160DB86D004B6D03 /* CXMLElement_CreationExtensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLElement_CreationExtensions.m; sourceTree = "<group>"; };
+		684F3A32160DB86D004B6D03 /* CXMLElement_ElementTreeExtensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLElement_ElementTreeExtensions.h; sourceTree = "<group>"; };
+		684F3A33160DB86D004B6D03 /* CXMLElement_ElementTreeExtensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLElement_ElementTreeExtensions.m; sourceTree = "<group>"; };
+		684F3A34160DB86D004B6D03 /* CXMLElement.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLElement.h; sourceTree = "<group>"; };
+		684F3A35160DB86D004B6D03 /* CXMLElement.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLElement.m; sourceTree = "<group>"; };
+		684F3A36160DB86D004B6D03 /* CXMLNode_PrivateExtensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLNode_PrivateExtensions.h; sourceTree = "<group>"; };
+		684F3A37160DB86D004B6D03 /* CXMLNode_PrivateExtensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLNode_PrivateExtensions.m; sourceTree = "<group>"; };
+		684F3A38160DB86D004B6D03 /* CXMLNode_XPathExtensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLNode_XPathExtensions.h; sourceTree = "<group>"; };
+		684F3A39160DB86D004B6D03 /* CXMLNode_XPathExtensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLNode_XPathExtensions.m; sourceTree = "<group>"; };
+		684F3A3A160DB86D004B6D03 /* CXMLNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLNode.h; sourceTree = "<group>"; };
+		684F3A3B160DB86D004B6D03 /* CXMLNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLNode.m; sourceTree = "<group>"; };
+		684F3A3C160DB86D004B6D03 /* TouchXML.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TouchXML.h; sourceTree = "<group>"; };
+		684F3A3E160DB8C3004B6D03 /* CTidy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CTidy.h; sourceTree = "<group>"; };
+		684F3A3F160DB8C3004B6D03 /* CTidy.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CTidy.m; sourceTree = "<group>"; };
+		684F3A41160DB8D8004B6D03 /* CXMLDocument_CreationExtensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLDocument_CreationExtensions.h; sourceTree = "<group>"; };
+		684F3A42160DB8D8004B6D03 /* CXMLDocument_CreationExtensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLDocument_CreationExtensions.m; sourceTree = "<group>"; };
+		684F3A43160DB8D8004B6D03 /* CXMLNode_CreationExtensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CXMLNode_CreationExtensions.h; sourceTree = "<group>"; };
+		684F3A44160DB8D8004B6D03 /* CXMLNode_CreationExtensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CXMLNode_CreationExtensions.m; sourceTree = "<group>"; };
+		684F3A45160DC2C5004B6D03 /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
+		685C25B41613B63F00E49683 /* PreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PreferencesViewController.h; sourceTree = "<group>"; };
+		685C25B51613B63F00E49683 /* PreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PreferencesViewController.m; sourceTree = "<group>"; };
+		685C25B61613B63F00E49683 /* PreferencesViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PreferencesViewController.xib; sourceTree = "<group>"; };
+		687701D8163B496000F6C114 /* small0.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = small0.png; sourceTree = "<group>"; };
+		687701DB163B496800F6C114 /* large0.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = large0.png; sourceTree = "<group>"; };
+		687701DD163B52A400F6C114 /* 1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 1.png; sourceTree = "<group>"; };
+		687701DE163B52A400F6C114 /* 2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 2.png; sourceTree = "<group>"; };
+		687701DF163B52A400F6C114 /* 3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 3.png; sourceTree = "<group>"; };
+		687701E0163B52A400F6C114 /* 4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 4.png; sourceTree = "<group>"; };
+		687701E1163B52A400F6C114 /* 5.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 5.png; sourceTree = "<group>"; };
+		687701E2163B52A400F6C114 /* 6.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 6.png; sourceTree = "<group>"; };
+		687701E3163B52A400F6C114 /* 7.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 7.png; sourceTree = "<group>"; };
+		687F9266161B9E2C00EBE516 /* libAdapterIAd.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libAdapterIAd.a; sourceTree = "<group>"; };
+		687F9268161B9E2C00EBE516 /* libAdapterMillennial.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libAdapterMillennial.a; sourceTree = "<group>"; };
+		687F926A161B9E2C00EBE516 /* GADAdMobExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdMobExtras.h; sourceTree = "<group>"; };
+		687F926B161B9E2C00EBE516 /* GADAdNetworkExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdNetworkExtras.h; sourceTree = "<group>"; };
+		687F926C161B9E2C00EBE516 /* GADAdSize.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADAdSize.h; sourceTree = "<group>"; };
+		687F926D161B9E2C00EBE516 /* GADBannerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADBannerView.h; sourceTree = "<group>"; };
+		687F926E161B9E2C00EBE516 /* GADBannerViewDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADBannerViewDelegate.h; sourceTree = "<group>"; };
+		687F926F161B9E2C00EBE516 /* GADInterstitial.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADInterstitial.h; sourceTree = "<group>"; };
+		687F9270161B9E2C00EBE516 /* GADInterstitialDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADInterstitialDelegate.h; sourceTree = "<group>"; };
+		687F9271161B9E2C00EBE516 /* GADRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADRequest.h; sourceTree = "<group>"; };
+		687F9272161B9E2C00EBE516 /* GADRequestError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GADRequestError.h; sourceTree = "<group>"; };
+		687F9273161B9E2C00EBE516 /* libGoogleAdMobAds.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libGoogleAdMobAds.a; sourceTree = "<group>"; };
+		687F9276161B9E2C00EBE516 /* libMMSDK_4.6.0.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libMMSDK_4.6.0.a; sourceTree = "<group>"; };
+		687F9277161B9E2C00EBE516 /* MMAdView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MMAdView.h; sourceTree = "<group>"; };
+		688116AD161E1DAC0033F4CD /* AboutViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AboutViewController.h; sourceTree = "<group>"; };
+		688116AE161E1DAC0033F4CD /* AboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AboutViewController.m; sourceTree = "<group>"; };
+		688116AF161E1DAC0033F4CD /* AboutViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AboutViewController.xib; sourceTree = "<group>"; };
+		688116B8161E2FB30033F4CD /* facebook.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = facebook.png; sourceTree = "<group>"; };
+		688116B9161E2FB30033F4CD /* mail.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mail.png; sourceTree = "<group>"; };
+		688116BC161E2FB30033F4CD /* sms.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sms.png; sourceTree = "<group>"; };
+		688116BD161E2FB30033F4CD /* twitter.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = twitter.png; sourceTree = "<group>"; };
+		688116C4161E30030033F4CD /* aboutPage.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = aboutPage.jpg; sourceTree = "<group>"; };
+		689549CD163C9EDB004097AE /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		689549CE163C9EDB004097AE /* Icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon@2x.png"; sourceTree = "<group>"; };
+		68A78F93164B00DF0058D3D3 /* XmlParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XmlParser.h; sourceTree = "<group>"; };
+		68A78F94164B00DF0058D3D3 /* XmlParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XmlParser.m; sourceTree = "<group>"; };
+		68A78F97164B10EC0058D3D3 /* offline-support.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "offline-support.png"; sourceTree = "<group>"; };
+		68A78F98164B10EC0058D3D3 /* recover.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = recover.png; sourceTree = "<group>"; };
+		68A78F99164B10EC0058D3D3 /* remove-adds.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "remove-adds.png"; sourceTree = "<group>"; };
+		68B5FAA81616F5180008E10C /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MBProgressHUD.h; sourceTree = "<group>"; };
+		68B5FAA91616F5180008E10C /* MBProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MBProgressHUD.m; sourceTree = "<group>"; };
+		68C40A321613477E004E2190 /* NewWeather.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = NewWeather.xcdatamodel; sourceTree = "<group>"; };
+		68C4BFF81612745400B2E532 /* SearchCityViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchCityViewController.h; sourceTree = "<group>"; };
+		68C4BFF91612745400B2E532 /* SearchCityViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SearchCityViewController.m; sourceTree = "<group>"; };
+		68C4BFFA1612745400B2E532 /* SearchCityViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SearchCityViewController.xib; sourceTree = "<group>"; };
+		68F2505D1642A3B30052B98C /* loading-icon-active.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "loading-icon-active.png"; sourceTree = "<group>"; };
+		68F2505E1642A3B30052B98C /* loading-icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "loading-icon.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		681BA93F160D005C005FD110 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				684F3A46160DC2C5004B6D03 /* libxml2.dylib in Frameworks */,
+				681BAA8C160D3349005FD110 /* StoreKit.framework in Frameworks */,
+				681BAA8A160D32A3005FD110 /* MediaPlayer.framework in Frameworks */,
+				681BAA7F160D07A8005FD110 /* libz.dylib in Frameworks */,
+				681BAA7D160D0799005FD110 /* QuartzCore.framework in Frameworks */,
+				681BAA7B160D0791005FD110 /* AudioToolbox.framework in Frameworks */,
+				681BAA79160D0786005FD110 /* AVFoundation.framework in Frameworks */,
+				681BAA77160D0780005FD110 /* iAd.framework in Frameworks */,
+				681BAA75160D077B005FD110 /* Security.framework in Frameworks */,
+				681BAA73160D076E005FD110 /* MessageUI.framework in Frameworks */,
+				681BAA71160D0762005FD110 /* SystemConfiguration.framework in Frameworks */,
+				681BAA6F160D03CF005FD110 /* CoreLocation.framework in Frameworks */,
+				681BA94B160D005C005FD110 /* CoreGraphics.framework in Frameworks */,
+				681BAA6D160D0368005FD110 /* MapKit.framework in Frameworks */,
+				681BAA6B160D035E005FD110 /* AddressBook.framework in Frameworks */,
+				681BAA69160D0344005FD110 /* Twitter.framework in Frameworks */,
+				681BA947160D005C005FD110 /* UIKit.framework in Frameworks */,
+				681BA949160D005C005FD110 /* Foundation.framework in Frameworks */,
+				681BA94D160D005C005FD110 /* CoreData.framework in Frameworks */,
+				681BAA50160D0084005FD110 /* libOAuth.a in Frameworks */,
+				687F9278161B9E2C00EBE516 /* libAdapterIAd.a in Frameworks */,
+				687F9279161B9E2C00EBE516 /* libAdapterMillennial.a in Frameworks */,
+				687F927A161B9E2C00EBE516 /* libGoogleAdMobAds.a in Frameworks */,
+				687F927B161B9E2C00EBE516 /* libMMSDK_4.6.0.a in Frameworks */,
+				684C994A16558AEF004A8882 /* libFlurry.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		681BA937160D005C005FD110 = {
+			isa = PBXGroup;
+			children = (
+				685C24D01613B47F00E49683 /* images */,
+				681BA962160D0084005FD110 /* CommonLib */,
+				681BA94E160D005C005FD110 /* TheNewEltakas */,
+				681BA945160D005C005FD110 /* Frameworks */,
+				681BA943160D005C005FD110 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		681BA943160D005C005FD110 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				681BA942160D005C005FD110 /* TheNewEltakas.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		681BA945160D005C005FD110 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				684F3A45160DC2C5004B6D03 /* libxml2.dylib */,
+				681BAA8B160D3349005FD110 /* StoreKit.framework */,
+				681BAA89160D32A3005FD110 /* MediaPlayer.framework */,
+				681BAA7E160D07A8005FD110 /* libz.dylib */,
+				681BAA7C160D0799005FD110 /* QuartzCore.framework */,
+				681BAA7A160D0791005FD110 /* AudioToolbox.framework */,
+				681BAA78160D0786005FD110 /* AVFoundation.framework */,
+				681BAA76160D0780005FD110 /* iAd.framework */,
+				681BAA74160D077B005FD110 /* Security.framework */,
+				681BAA72160D076E005FD110 /* MessageUI.framework */,
+				681BAA70160D0762005FD110 /* SystemConfiguration.framework */,
+				681BAA6E160D03CF005FD110 /* CoreLocation.framework */,
+				681BAA6C160D0368005FD110 /* MapKit.framework */,
+				681BAA6A160D035E005FD110 /* AddressBook.framework */,
+				681BAA68160D0344005FD110 /* Twitter.framework */,
+				681BA946160D005C005FD110 /* UIKit.framework */,
+				681BA948160D005C005FD110 /* Foundation.framework */,
+				681BA94A160D005C005FD110 /* CoreGraphics.framework */,
+				681BA94C160D005C005FD110 /* CoreData.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		681BA94E160D005C005FD110 /* TheNewEltakas */ = {
+			isa = PBXGroup;
+			children = (
+				6848C760160FC2AD000051F8 /* CommonUI */,
+				681BAA58160D01D3005FD110 /* SearchCity */,
+				681BAA57160D01C8005FD110 /* Preferences */,
+				681BAA56160D01B0005FD110 /* Temperature */,
+				681BAA55160D0195005FD110 /* About */,
+				681BAA54160D018D005FD110 /* Common */,
+				681BA957160D005C005FD110 /* AppDelegate.h */,
+				681BA958160D005C005FD110 /* AppDelegate.m */,
+				681BA94F160D005C005FD110 /* Supporting Files */,
+			);
+			name = TheNewEltakas;
+			path = Eltakas2.0.0;
+			sourceTree = "<group>";
+		};
+		681BA94F160D005C005FD110 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				684C9942165519F7004A8882 /* NewEltakas.sqlite */,
+				6807C5DC1648D60F00A5B089 /* Default-568h@2x.png */,
+				6807C5DD1648D60F00A5B089 /* Default.png */,
+				6807C5DE1648D60F00A5B089 /* Default@2x.png */,
+				689549CD163C9EDB004097AE /* Icon.png */,
+				689549CE163C9EDB004097AE /* Icon@2x.png */,
+				683BE10C16389539001FC70E /* Localizable.strings */,
+				68C40A311613477E004E2190 /* NewWeather.xcdatamodeld */,
+				681BA950160D005C005FD110 /* TheNewEltakas-Info.plist */,
+				681BA951160D005C005FD110 /* InfoPlist.strings */,
+				681BA954160D005C005FD110 /* main.m */,
+				681BA956160D005C005FD110 /* TheNewEltakas-Prefix.pch */,
+				684C993F1655149B004A8882 /* DayTemperature.h */,
+				684C99401655149B004A8882 /* DayTemperature.m */,
+				684C993C1655149B004A8882 /* Preferences.h */,
+				684C993D1655149B004A8882 /* Preferences.m */,
+				684C99391655149B004A8882 /* Temperature.h */,
+				684C993A1655149B004A8882 /* Temperature.m */,
+				684C99361655149B004A8882 /* City.h */,
+				684C99371655149B004A8882 /* City.m */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		681BA962160D0084005FD110 /* CommonLib */ = {
+			isa = PBXGroup;
+			children = (
+				687F9263161B9E2C00EBE516 /* Admob */,
+				687F9274161B9E2C00EBE516 /* AdsLib */,
+				684F3A2A160DB854004B6D03 /* TouchXml */,
+				681BA978160D0084005FD110 /* CustomTabBarItem.h */,
+				681BA979160D0084005FD110 /* CustomTabBarItem.m */,
+				681BA97A160D0084005FD110 /* Facebook */,
+				681BA999160D0084005FD110 /* FlurryLib */,
+				681BA99C160D0084005FD110 /* iRate.h */,
+				681BA99D160D0084005FD110 /* iRate.m */,
+				681BA99E160D0084005FD110 /* JSON */,
+				681BA9B3160D0084005FD110 /* LocationGetter.m */,
+				681BAA5D160D0228005FD110 /* Reachability.h */,
+				681BAA5F160D0228005FD110 /* LocationGetter.h */,
+				681BAA5E160D0228005FD110 /* Reachability.m */,
+				681BA9B4160D0084005FD110 /* MKStorekit */,
+				681BA9BF160D0084005FD110 /* TouchJSON */,
+				681BA9D6160D0084005FD110 /* Twitter+OAuth */,
+				681BAA0F160D0084005FD110 /* UIComponent */,
+			);
+			path = CommonLib;
+			sourceTree = "<group>";
+		};
+		681BA97A160D0084005FD110 /* Facebook */ = {
+			isa = PBXGroup;
+			children = (
+				681BA97B160D0084005FD110 /* Facebook.h */,
+				681BA97C160D0084005FD110 /* Facebook.m */,
+				681BA97D160D0084005FD110 /* FBConnect.h */,
+				681BA97E160D0084005FD110 /* FBDialog.bundle */,
+				681BA97F160D0084005FD110 /* FBDialog.h */,
+				681BA980160D0084005FD110 /* FBDialog.m */,
+				681BA981160D0084005FD110 /* FBImageView.h */,
+				681BA982160D0084005FD110 /* FBImageView.m */,
+				681BA983160D0084005FD110 /* FBLoginDialog.h */,
+				681BA984160D0084005FD110 /* FBLoginDialog.m */,
+				681BA985160D0084005FD110 /* FBPost */,
+				681BA995160D0084005FD110 /* FBRequest.h */,
+				681BA996160D0084005FD110 /* FBRequest.m */,
+				681BA997160D0084005FD110 /* NSString+HTML.h */,
+				681BA998160D0084005FD110 /* NSString+HTML.m */,
+			);
+			path = Facebook;
+			sourceTree = "<group>";
+		};
+		681BA985160D0084005FD110 /* FBPost */ = {
+			isa = PBXGroup;
+			children = (
+				681BA986160D0084005FD110 /* FBFeedPost.h */,
+				681BA987160D0084005FD110 /* FBFeedPost.m */,
+				681BA988160D0084005FD110 /* FBRequestWrapper.h */,
+				681BA989160D0084005FD110 /* FBRequestWrapper.m */,
+				681BA98A160D0084005FD110 /* IFNNotificationDisplay.h */,
+				681BA98B160D0084005FD110 /* IFNNotificationDisplay.m */,
+				681BA98C160D0084005FD110 /* PostLinkViewController.h */,
+				681BA98D160D0084005FD110 /* PostLinkViewController.m */,
+				681BA98E160D0084005FD110 /* PostLinkViewController.xib */,
+				681BA98F160D0084005FD110 /* PostPhotoViewController.h */,
+				681BA990160D0084005FD110 /* PostPhotoViewController.m */,
+				681BA991160D0084005FD110 /* PostPhotoViewController.xib */,
+				681BA992160D0084005FD110 /* StatusViewController.h */,
+				681BA993160D0084005FD110 /* StatusViewController.m */,
+				681BA994160D0084005FD110 /* StatusViewController.xib */,
+			);
+			path = FBPost;
+			sourceTree = "<group>";
+		};
+		681BA999160D0084005FD110 /* FlurryLib */ = {
+			isa = PBXGroup;
+			children = (
+				684C994816558AEF004A8882 /* Flurry.h */,
+				684C994916558AEF004A8882 /* libFlurry.a */,
+			);
+			path = FlurryLib;
+			sourceTree = "<group>";
+		};
+		681BA99E160D0084005FD110 /* JSON */ = {
+			isa = PBXGroup;
+			children = (
+				681BA99F160D0084005FD110 /* JSON.h */,
+				681BA9A0160D0084005FD110 /* JSONKit.h */,
+				681BA9A1160D0084005FD110 /* JSONKit.m */,
+				681BA9A2160D0084005FD110 /* NSData+Base64.h */,
+				681BA9A3160D0084005FD110 /* NSData+Base64.m */,
+				681BA9A4160D0084005FD110 /* NSObject+SBJSON.h */,
+				681BA9A5160D0084005FD110 /* NSObject+SBJSON.m */,
+				681BA9A6160D0084005FD110 /* NSString+SBJSON.h */,
+				681BA9A7160D0084005FD110 /* NSString+SBJSON.m */,
+				681BA9A8160D0084005FD110 /* SBJSON.h */,
+				681BA9A9160D0084005FD110 /* SBJSON.m */,
+				681BA9AA160D0084005FD110 /* SBJsonBase.h */,
+				681BA9AB160D0084005FD110 /* SBJsonBase.m */,
+				681BA9AC160D0084005FD110 /* SBJsonParser.h */,
+				681BA9AD160D0084005FD110 /* SBJsonParser.m */,
+				681BA9AE160D0084005FD110 /* SBJsonWriter.h */,
+				681BA9AF160D0084005FD110 /* SBJsonWriter.m */,
+				681BA9B0160D0084005FD110 /* SFHFKeychainUtils.h */,
+				681BA9B1160D0084005FD110 /* SFHFKeychainUtils.m */,
+			);
+			path = JSON;
+			sourceTree = "<group>";
+		};
+		681BA9B4160D0084005FD110 /* MKStorekit */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9B5160D0084005FD110 /* MKSKProduct.h */,
+				681BA9B6160D0084005FD110 /* MKSKProduct.m */,
+				681BA9B7160D0084005FD110 /* MKSKSubscriptionProduct.h */,
+				681BA9B8160D0084005FD110 /* MKSKSubscriptionProduct.m */,
+				681BA9B9160D0084005FD110 /* MKStoreKitConfigs.h */,
+				681BA9BA160D0084005FD110 /* MKStoreKitConfigs.plist */,
+				681BA9BB160D0084005FD110 /* MKStoreManager.h */,
+				681BA9BC160D0084005FD110 /* MKStoreManager.m */,
+				681BA9BD160D0084005FD110 /* MKStoreObserver.h */,
+				681BA9BE160D0084005FD110 /* MKStoreObserver.m */,
+			);
+			path = MKStorekit;
+			sourceTree = "<group>";
+		};
+		681BA9BF160D0084005FD110 /* TouchJSON */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9C0160D0084005FD110 /* CDataScanner.h */,
+				681BA9C1160D0084005FD110 /* CDataScanner.m */,
+				681BA9C2160D0084005FD110 /* Extensions */,
+				681BA9CB160D0084005FD110 /* JSON */,
+			);
+			path = TouchJSON;
+			sourceTree = "<group>";
+		};
+		681BA9C2160D0084005FD110 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9C3160D0084005FD110 /* CDataScanner_Extensions.h */,
+				681BA9C4160D0084005FD110 /* CDataScanner_Extensions.m */,
+				681BA9C5160D0084005FD110 /* NSCharacterSet_Extensions.h */,
+				681BA9C6160D0084005FD110 /* NSCharacterSet_Extensions.m */,
+				681BA9C7160D0084005FD110 /* NSDictionary_JSONExtensions.h */,
+				681BA9C8160D0084005FD110 /* NSDictionary_JSONExtensions.m */,
+				681BA9C9160D0084005FD110 /* NSScanner_Extensions.h */,
+				681BA9CA160D0084005FD110 /* NSScanner_Extensions.m */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		681BA9CB160D0084005FD110 /* JSON */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9CC160D0084005FD110 /* CJSONDataSerializer.h */,
+				681BA9CD160D0084005FD110 /* CJSONDataSerializer.m */,
+				681BA9CE160D0084005FD110 /* CJSONDeserializer.h */,
+				681BA9CF160D0084005FD110 /* CJSONDeserializer.m */,
+				681BA9D0160D0084005FD110 /* CJSONScanner.h */,
+				681BA9D1160D0084005FD110 /* CJSONScanner.m */,
+				681BA9D2160D0084005FD110 /* CJSONSerializer.h */,
+				681BA9D3160D0084005FD110 /* CJSONSerializer.m */,
+				681BA9D4160D0084005FD110 /* CSerializedJSONData.h */,
+				681BA9D5160D0084005FD110 /* CSerializedJSONData.m */,
+			);
+			path = JSON;
+			sourceTree = "<group>";
+		};
+		681BA9D6160D0084005FD110 /* Twitter+OAuth */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9D7160D0084005FD110 /* Libraries & Headers */,
+				681BA9E8160D0084005FD110 /* MGTwitterEngine */,
+				681BAA09160D0084005FD110 /* SAOAuthTwitterEngine */,
+			);
+			path = "Twitter+OAuth";
+			sourceTree = "<group>";
+		};
+		681BA9D7160D0084005FD110 /* Libraries & Headers */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9D8160D0084005FD110 /* OAuthConsumer */,
+			);
+			path = "Libraries & Headers";
+			sourceTree = "<group>";
+		};
+		681BA9D8160D0084005FD110 /* OAuthConsumer */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9D9160D0084005FD110 /* NSMutableURLRequest+Parameters.h */,
+				681BA9DA160D0084005FD110 /* NSString+URLEncoding.h */,
+				681BA9DB160D0084005FD110 /* NSURL+Base.h */,
+				681BA9DC160D0084005FD110 /* OAAsynchronousDataFetcher.h */,
+				681BA9DD160D0084005FD110 /* OAConsumer.h */,
+				681BA9DE160D0084005FD110 /* OADataFetcher.h */,
+				681BA9DF160D0084005FD110 /* OAHMAC_SHA1SignatureProvider.h */,
+				681BA9E0160D0084005FD110 /* OAMutableURLRequest.h */,
+				681BA9E1160D0084005FD110 /* OAPlaintextSignatureProvider.h */,
+				681BA9E2160D0084005FD110 /* OARequestParameter.h */,
+				681BA9E3160D0084005FD110 /* OAServiceTicket.h */,
+				681BA9E4160D0084005FD110 /* OASignatureProviding.h */,
+				681BA9E5160D0084005FD110 /* OAToken.h */,
+				681BA9E6160D0084005FD110 /* OAToken_KeychainExtensions.h */,
+				681BA9E7160D0084005FD110 /* OAuthConsumer.h */,
+			);
+			path = OAuthConsumer;
+			sourceTree = "<group>";
+		};
+		681BA9E8160D0084005FD110 /* MGTwitterEngine */ = {
+			isa = PBXGroup;
+			children = (
+				681BA9E9160D0084005FD110 /* MGTwitterEngine.h */,
+				681BA9EA160D0084005FD110 /* MGTwitterEngine.m */,
+				681BA9EB160D0084005FD110 /* MGTwitterEngineDelegate.h */,
+				681BA9EC160D0084005FD110 /* MGTwitterEngineGlobalHeader.h */,
+				681BA9ED160D0084005FD110 /* MGTwitterHTTPURLConnection.h */,
+				681BA9EE160D0084005FD110 /* MGTwitterHTTPURLConnection.m */,
+				681BA9EF160D0084005FD110 /* MGTwitterLibXMLParser.h */,
+				681BA9F0160D0084005FD110 /* MGTwitterLibXMLParser.m */,
+				681BA9F1160D0084005FD110 /* MGTwitterMessagesLibXMLParser.h */,
+				681BA9F2160D0084005FD110 /* MGTwitterMessagesLibXMLParser.m */,
+				681BA9F3160D0084005FD110 /* MGTwitterMessagesParser.h */,
+				681BA9F4160D0084005FD110 /* MGTwitterMessagesParser.m */,
+				681BA9F5160D0084005FD110 /* MGTwitterMiscLibXMLParser.h */,
+				681BA9F6160D0084005FD110 /* MGTwitterMiscLibXMLParser.m */,
+				681BA9F7160D0084005FD110 /* MGTwitterMiscParser.h */,
+				681BA9F8160D0084005FD110 /* MGTwitterMiscParser.m */,
+				681BA9F9160D0084005FD110 /* MGTwitterParserDelegate.h */,
+				681BA9FA160D0084005FD110 /* MGTwitterRequestTypes.h */,
+				681BA9FB160D0084005FD110 /* MGTwitterStatusesLibXMLParser.h */,
+				681BA9FC160D0084005FD110 /* MGTwitterStatusesLibXMLParser.m */,
+				681BA9FD160D0084005FD110 /* MGTwitterStatusesParser.h */,
+				681BA9FE160D0084005FD110 /* MGTwitterStatusesParser.m */,
+				681BA9FF160D0084005FD110 /* MGTwitterUsersLibXMLParser.h */,
+				681BAA00160D0084005FD110 /* MGTwitterUsersLibXMLParser.m */,
+				681BAA01160D0084005FD110 /* MGTwitterUsersParser.h */,
+				681BAA02160D0084005FD110 /* MGTwitterUsersParser.m */,
+				681BAA03160D0084005FD110 /* MGTwitterXMLParser.h */,
+				681BAA04160D0084005FD110 /* MGTwitterXMLParser.m */,
+				681BAA05160D0084005FD110 /* NSData+Base64.h */,
+				681BAA06160D0084005FD110 /* NSData+Base64.m */,
+				681BAA07160D0084005FD110 /* NSString+UUID.h */,
+				681BAA08160D0084005FD110 /* NSString+UUID.m */,
+			);
+			path = MGTwitterEngine;
+			sourceTree = "<group>";
+		};
+		681BAA09160D0084005FD110 /* SAOAuthTwitterEngine */ = {
+			isa = PBXGroup;
+			children = (
+				681BAA0A160D0084005FD110 /* libOAuth.a */,
+				681BAA0B160D0084005FD110 /* SA_OAuthTwitterController.h */,
+				681BAA0C160D0084005FD110 /* SA_OAuthTwitterController.m */,
+				681BAA0D160D0084005FD110 /* SA_OAuthTwitterEngine.h */,
+				681BAA0E160D0084005FD110 /* SA_OAuthTwitterEngine.m */,
+			);
+			path = SAOAuthTwitterEngine;
+			sourceTree = "<group>";
+		};
+		681BAA0F160D0084005FD110 /* UIComponent */ = {
+			isa = PBXGroup;
+			children = (
+				68B5FAA81616F5180008E10C /* MBProgressHUD.h */,
+				68B5FAA91616F5180008E10C /* MBProgressHUD.m */,
+				681BAA10160D0084005FD110 /* AutoScrollLabel.h */,
+				681BAA11160D0084005FD110 /* AutoScrollLabel.m */,
+			);
+			path = UIComponent;
+			sourceTree = "<group>";
+		};
+		681BAA54160D018D005FD110 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				681BAA60160D0228005FD110 /* TemperaturePreferencesHandler.h */,
+				681BAA61160D0228005FD110 /* TemperaturePreferencesHandler.m */,
+				681BAA64160D0257005FD110 /* Global.h */,
+				681BAA65160D0257005FD110 /* Global.m */,
+				6848C761160FC2EB000051F8 /* DBManager.h */,
+				6848C762160FC2EB000051F8 /* DBManager.m */,
+			);
+			name = Common;
+			sourceTree = "<group>";
+		};
+		681BAA55160D0195005FD110 /* About */ = {
+			isa = PBXGroup;
+			children = (
+				688116AD161E1DAC0033F4CD /* AboutViewController.h */,
+				688116AE161E1DAC0033F4CD /* AboutViewController.m */,
+				688116AF161E1DAC0033F4CD /* AboutViewController.xib */,
+			);
+			name = About;
+			sourceTree = "<group>";
+		};
+		681BAA56160D01B0005FD110 /* Temperature */ = {
+			isa = PBXGroup;
+			children = (
+				681BAA80160D08DE005FD110 /* TemperatureController.h */,
+				681BAA81160D08DE005FD110 /* TemperatureController.m */,
+				681BAA82160D08DE005FD110 /* TemperatureController.xib */,
+				681BAA85160D0B14005FD110 /* WeatherLocationController.h */,
+				681BAA86160D0B14005FD110 /* WeatherLocationController.m */,
+				68A78F93164B00DF0058D3D3 /* XmlParser.h */,
+				68A78F94164B00DF0058D3D3 /* XmlParser.m */,
+			);
+			name = Temperature;
+			sourceTree = "<group>";
+		};
+		681BAA57160D01C8005FD110 /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				685C25B41613B63F00E49683 /* PreferencesViewController.h */,
+				685C25B51613B63F00E49683 /* PreferencesViewController.m */,
+				685C25B61613B63F00E49683 /* PreferencesViewController.xib */,
+			);
+			name = Preferences;
+			sourceTree = "<group>";
+		};
+		681BAA58160D01D3005FD110 /* SearchCity */ = {
+			isa = PBXGroup;
+			children = (
+				68C4BFF81612745400B2E532 /* SearchCityViewController.h */,
+				68C4BFF91612745400B2E532 /* SearchCityViewController.m */,
+				68C4BFFA1612745400B2E532 /* SearchCityViewController.xib */,
+			);
+			name = SearchCity;
+			sourceTree = "<group>";
+		};
+		683F94B4161B075C00E4A8F9 /* 5days-page */ = {
+			isa = PBXGroup;
+			children = (
+				683F95CF161B083500E4A8F9 /* btn_5days_active.png */,
+				683F95D0161B083500E4A8F9 /* btn_5days_inactive.png */,
+				683F94B7161B075C00E4A8F9 /* homepage_5days.png */,
+			);
+			path = "5days-page";
+			sourceTree = "<group>";
+		};
+		683F952B161B075C00E4A8F9 /* homepage */ = {
+			isa = PBXGroup;
+			children = (
+				68F2505D1642A3B30052B98C /* loading-icon-active.png */,
+				68F2505E1642A3B30052B98C /* loading-icon.png */,
+				683F95D3161B084500E4A8F9 /* btn_today_active.png */,
+				683F95D4161B084500E4A8F9 /* btn_today_inactive.png */,
+				683F952E161B075C00E4A8F9 /* empty_hpmepage.png */,
+				683F952F161B075C00E4A8F9 /* homepage_today.png */,
+			);
+			path = homepage;
+			sourceTree = "<group>";
+		};
+		683F9530161B075C00E4A8F9 /* searchPage */ = {
+			isa = PBXGroup;
+			children = (
+				683F9531161B075C00E4A8F9 /* even.png */,
+				683F9532161B075C00E4A8F9 /* odd.png */,
+				683F9533161B075C00E4A8F9 /* search-back.jpg */,
+			);
+			path = searchPage;
+			sourceTree = "<group>";
+		};
+		683F9535161B075C00E4A8F9 /* tabBar */ = {
+			isa = PBXGroup;
+			children = (
+				683F9536161B075C00E4A8F9 /* about-active.png */,
+				683F9537161B075C00E4A8F9 /* about.png */,
+				683F9538161B075C00E4A8F9 /* favorite-active.png */,
+				683F9539161B075C00E4A8F9 /* favorite.png */,
+				683F953A161B075C00E4A8F9 /* search-active.png */,
+				683F953B161B075C00E4A8F9 /* search.png */,
+				683F953C161B075C00E4A8F9 /* seprator.png */,
+				683F953D161B075C00E4A8F9 /* temprature-active.png */,
+				683F953E161B075C00E4A8F9 /* temprature.png */,
+			);
+			path = tabBar;
+			sourceTree = "<group>";
+		};
+		683F953F161B075C00E4A8F9 /* week_days */ = {
+			isa = PBXGroup;
+			children = (
+				687701DD163B52A400F6C114 /* 1.png */,
+				687701DE163B52A400F6C114 /* 2.png */,
+				687701DF163B52A400F6C114 /* 3.png */,
+				687701E0163B52A400F6C114 /* 4.png */,
+				687701E1163B52A400F6C114 /* 5.png */,
+				687701E2163B52A400F6C114 /* 6.png */,
+				687701E3163B52A400F6C114 /* 7.png */,
+			);
+			path = week_days;
+			sourceTree = "<group>";
+		};
+		6842CD12161B3F80007E5289 /* Condition_Icons */ = {
+			isa = PBXGroup;
+			children = (
+				6842CD13161B3F80007E5289 /* Days_Icons */,
+				6842CD35161B3F80007E5289 /* Today_Icons */,
+			);
+			path = Condition_Icons;
+			sourceTree = "<group>";
+		};
+		6842CD13161B3F80007E5289 /* Days_Icons */ = {
+			isa = PBXGroup;
+			children = (
+				687701D8163B496000F6C114 /* small0.png */,
+				6842CD14161B3F80007E5289 /* small1.png */,
+				6842CD15161B3F80007E5289 /* small10.png */,
+				6842CD16161B3F80007E5289 /* small11.png */,
+				6842CD17161B3F80007E5289 /* small12.png */,
+				6842CD18161B3F80007E5289 /* small13.png */,
+				6842CD19161B3F80007E5289 /* small14.png */,
+				6842CD1A161B3F80007E5289 /* small15.png */,
+				6842CD1B161B3F80007E5289 /* small16.png */,
+				6842CD1C161B3F80007E5289 /* small17.png */,
+				6842CD1D161B3F80007E5289 /* small18.png */,
+				6842CD1E161B3F80007E5289 /* small19.png */,
+				6842CD1F161B3F80007E5289 /* small2.png */,
+				6842CD20161B3F80007E5289 /* small20.png */,
+				6842CD21161B3F80007E5289 /* small21.png */,
+				6842CD22161B3F80007E5289 /* small22.png */,
+				6842CD23161B3F80007E5289 /* small23.png */,
+				6842CD24161B3F80007E5289 /* small24.png */,
+				6842CD25161B3F80007E5289 /* small25.png */,
+				6842CD26161B3F80007E5289 /* small26.png */,
+				6842CD27161B3F80007E5289 /* small27.png */,
+				6842CD28161B3F80007E5289 /* small28.png */,
+				6842CD29161B3F80007E5289 /* small29.png */,
+				6842CD2A161B3F80007E5289 /* small3.png */,
+				6842CD2B161B3F80007E5289 /* small30.png */,
+				6842CD2C161B3F80007E5289 /* small31.png */,
+				6842CD2D161B3F80007E5289 /* small32.png */,
+				6842CD2E161B3F80007E5289 /* small33.png */,
+				6842CD2F161B3F80007E5289 /* small4.png */,
+				6842CD30161B3F80007E5289 /* small5.png */,
+				6842CD31161B3F80007E5289 /* small6.png */,
+				6842CD32161B3F80007E5289 /* small7.png */,
+				6842CD33161B3F80007E5289 /* small8.png */,
+				6842CD34161B3F80007E5289 /* small9.png */,
+			);
+			path = Days_Icons;
+			sourceTree = "<group>";
+		};
+		6842CD35161B3F80007E5289 /* Today_Icons */ = {
+			isa = PBXGroup;
+			children = (
+				687701DB163B496800F6C114 /* large0.png */,
+				6842CD36161B3F80007E5289 /* large1.png */,
+				6842CD37161B3F80007E5289 /* large10.png */,
+				6842CD38161B3F80007E5289 /* large11.png */,
+				6842CD39161B3F80007E5289 /* large12.png */,
+				6842CD3A161B3F80007E5289 /* large13.png */,
+				6842CD3B161B3F80007E5289 /* large14.png */,
+				6842CD3C161B3F80007E5289 /* large15.png */,
+				6842CD3D161B3F80007E5289 /* large16.png */,
+				6842CD3E161B3F80007E5289 /* large17.png */,
+				6842CD3F161B3F80007E5289 /* large18.png */,
+				6842CD40161B3F80007E5289 /* large19.png */,
+				6842CD41161B3F80007E5289 /* large2.png */,
+				6842CD42161B3F80007E5289 /* large20.png */,
+				6842CD43161B3F80007E5289 /* large21.png */,
+				6842CD44161B3F80007E5289 /* large22.png */,
+				6842CD45161B3F80007E5289 /* large23.png */,
+				6842CD46161B3F80007E5289 /* large24.png */,
+				6842CD47161B3F80007E5289 /* large25.png */,
+				6842CD48161B3F80007E5289 /* large26.png */,
+				6842CD49161B3F80007E5289 /* large27.png */,
+				6842CD4A161B3F80007E5289 /* large28.png */,
+				6842CD4B161B3F80007E5289 /* large29.png */,
+				6842CD4C161B3F80007E5289 /* large3.png */,
+				6842CD4D161B3F80007E5289 /* large30.png */,
+				6842CD4E161B3F80007E5289 /* large31.png */,
+				6842CD4F161B3F80007E5289 /* large32.png */,
+				6842CD50161B3F80007E5289 /* large33.png */,
+				6842CD51161B3F80007E5289 /* large4.png */,
+				6842CD52161B3F80007E5289 /* large5.png */,
+				6842CD53161B3F80007E5289 /* large6.png */,
+				6842CD54161B3F80007E5289 /* large7.png */,
+				6842CD55161B3F80007E5289 /* large8.png */,
+				6842CD56161B3F80007E5289 /* large9.png */,
+			);
+			path = Today_Icons;
+			sourceTree = "<group>";
+		};
+		6848C760160FC2AD000051F8 /* CommonUI */ = {
+			isa = PBXGroup;
+			children = (
+				681BAA62160D0232005FD110 /* IphoneContainerController.h */,
+				681BAA63160D0232005FD110 /* IphoneContainerController.m */,
+				681BAA59160D0228005FD110 /* CustomUITabBarController.h */,
+				681BAA5A160D0228005FD110 /* CustomUITabBarController.m */,
+				681BAA5B160D0228005FD110 /* UIViewController+WeatherAddition.h */,
+				681BAA5C160D0228005FD110 /* UIViewController+WeatherAddition.m */,
+			);
+			name = CommonUI;
+			sourceTree = "<group>";
+		};
+		684F3A2A160DB854004B6D03 /* TouchXml */ = {
+			isa = PBXGroup;
+			children = (
+				684F3A40160DB8D0004B6D03 /* Creation */,
+				684F3A3D160DB888004B6D03 /* Tidy */,
+				684F3A2C160DB86D004B6D03 /* CXMLDocument_PrivateExtensions.h */,
+				684F3A2D160DB86D004B6D03 /* CXMLDocument_PrivateExtensions.m */,
+				684F3A2E160DB86D004B6D03 /* CXMLDocument.h */,
+				684F3A2F160DB86D004B6D03 /* CXMLDocument.m */,
+				684F3A30160DB86D004B6D03 /* CXMLElement_CreationExtensions.h */,
+				684F3A31160DB86D004B6D03 /* CXMLElement_CreationExtensions.m */,
+				684F3A32160DB86D004B6D03 /* CXMLElement_ElementTreeExtensions.h */,
+				684F3A33160DB86D004B6D03 /* CXMLElement_ElementTreeExtensions.m */,
+				684F3A34160DB86D004B6D03 /* CXMLElement.h */,
+				684F3A35160DB86D004B6D03 /* CXMLElement.m */,
+				684F3A36160DB86D004B6D03 /* CXMLNode_PrivateExtensions.h */,
+				684F3A37160DB86D004B6D03 /* CXMLNode_PrivateExtensions.m */,
+				684F3A38160DB86D004B6D03 /* CXMLNode_XPathExtensions.h */,
+				684F3A39160DB86D004B6D03 /* CXMLNode_XPathExtensions.m */,
+				684F3A3A160DB86D004B6D03 /* CXMLNode.h */,
+				684F3A3B160DB86D004B6D03 /* CXMLNode.m */,
+				684F3A3C160DB86D004B6D03 /* TouchXML.h */,
+			);
+			name = TouchXml;
+			sourceTree = "<group>";
+		};
+		684F3A3D160DB888004B6D03 /* Tidy */ = {
+			isa = PBXGroup;
+			children = (
+				684F3A3E160DB8C3004B6D03 /* CTidy.h */,
+				684F3A3F160DB8C3004B6D03 /* CTidy.m */,
+			);
+			name = Tidy;
+			sourceTree = "<group>";
+		};
+		684F3A40160DB8D0004B6D03 /* Creation */ = {
+			isa = PBXGroup;
+			children = (
+				684F3A41160DB8D8004B6D03 /* CXMLDocument_CreationExtensions.h */,
+				684F3A42160DB8D8004B6D03 /* CXMLDocument_CreationExtensions.m */,
+				684F3A43160DB8D8004B6D03 /* CXMLNode_CreationExtensions.h */,
+				684F3A44160DB8D8004B6D03 /* CXMLNode_CreationExtensions.m */,
+			);
+			name = Creation;
+			sourceTree = "<group>";
+		};
+		685C24D01613B47F00E49683 /* images */ = {
+			isa = PBXGroup;
+			children = (
+				688116B7161E2FB30033F4CD /* about */,
+				6842CD12161B3F80007E5289 /* Condition_Icons */,
+				683F94B4161B075C00E4A8F9 /* 5days-page */,
+				683F94B8161B075C00E4A8F9 /* back-button.png */,
+				683F952B161B075C00E4A8F9 /* homepage */,
+				683F9530161B075C00E4A8F9 /* searchPage */,
+				683F9534161B075C00E4A8F9 /* Start-Page.jpg */,
+				683F9535161B075C00E4A8F9 /* tabBar */,
+				683F953F161B075C00E4A8F9 /* week_days */,
+			);
+			path = images;
+			sourceTree = "<group>";
+		};
+		687F9263161B9E2C00EBE516 /* Admob */ = {
+			isa = PBXGroup;
+			children = (
+				687F9264161B9E2C00EBE516 /* Adapters */,
+				687F9269161B9E2C00EBE516 /* Lib */,
+			);
+			path = Admob;
+			sourceTree = "<group>";
+		};
+		687F9264161B9E2C00EBE516 /* Adapters */ = {
+			isa = PBXGroup;
+			children = (
+				687F9265161B9E2C00EBE516 /* IAd */,
+				687F9267161B9E2C00EBE516 /* Millennial */,
+			);
+			path = Adapters;
+			sourceTree = "<group>";
+		};
+		687F9265161B9E2C00EBE516 /* IAd */ = {
+			isa = PBXGroup;
+			children = (
+				687F9266161B9E2C00EBE516 /* libAdapterIAd.a */,
+			);
+			path = IAd;
+			sourceTree = "<group>";
+		};
+		687F9267161B9E2C00EBE516 /* Millennial */ = {
+			isa = PBXGroup;
+			children = (
+				687F9268161B9E2C00EBE516 /* libAdapterMillennial.a */,
+			);
+			path = Millennial;
+			sourceTree = "<group>";
+		};
+		687F9269161B9E2C00EBE516 /* Lib */ = {
+			isa = PBXGroup;
+			children = (
+				687F926A161B9E2C00EBE516 /* GADAdMobExtras.h */,
+				687F926B161B9E2C00EBE516 /* GADAdNetworkExtras.h */,
+				687F926C161B9E2C00EBE516 /* GADAdSize.h */,
+				687F926D161B9E2C00EBE516 /* GADBannerView.h */,
+				687F926E161B9E2C00EBE516 /* GADBannerViewDelegate.h */,
+				687F926F161B9E2C00EBE516 /* GADInterstitial.h */,
+				687F9270161B9E2C00EBE516 /* GADInterstitialDelegate.h */,
+				687F9271161B9E2C00EBE516 /* GADRequest.h */,
+				687F9272161B9E2C00EBE516 /* GADRequestError.h */,
+				687F9273161B9E2C00EBE516 /* libGoogleAdMobAds.a */,
+			);
+			path = Lib;
+			sourceTree = "<group>";
+		};
+		687F9274161B9E2C00EBE516 /* AdsLib */ = {
+			isa = PBXGroup;
+			children = (
+				687F9275161B9E2C00EBE516 /* Millenial */,
+			);
+			path = AdsLib;
+			sourceTree = "<group>";
+		};
+		687F9275161B9E2C00EBE516 /* Millenial */ = {
+			isa = PBXGroup;
+			children = (
+				687F9276161B9E2C00EBE516 /* libMMSDK_4.6.0.a */,
+				687F9277161B9E2C00EBE516 /* MMAdView.h */,
+			);
+			path = Millenial;
+			sourceTree = "<group>";
+		};
+		688116B7161E2FB30033F4CD /* about */ = {
+			isa = PBXGroup;
+			children = (
+				68A78F97164B10EC0058D3D3 /* offline-support.png */,
+				68A78F98164B10EC0058D3D3 /* recover.png */,
+				68A78F99164B10EC0058D3D3 /* remove-adds.png */,
+				688116C4161E30030033F4CD /* aboutPage.jpg */,
+				688116B8161E2FB30033F4CD /* facebook.png */,
+				688116B9161E2FB30033F4CD /* mail.png */,
+				688116BC161E2FB30033F4CD /* sms.png */,
+				688116BD161E2FB30033F4CD /* twitter.png */,
+			);
+			path = about;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		681BA941160D005C005FD110 /* TheNewEltakas */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 681BA95F160D005C005FD110 /* Build configuration list for PBXNativeTarget "TheNewEltakas" */;
+			buildPhases = (
+				681BA93E160D005C005FD110 /* Sources */,
+				681BA93F160D005C005FD110 /* Frameworks */,
+				681BA940160D005C005FD110 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TheNewEltakas;
+			productName = Eltakas2.0.0;
+			productReference = 681BA942160D005C005FD110 /* TheNewEltakas.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		681BA939160D005C005FD110 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0440;
+				ORGANIZATIONNAME = "Mohamed Hamdi";
+			};
+			buildConfigurationList = 681BA93C160D005C005FD110 /* Build configuration list for PBXProject "TheNewEltakas" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 681BA937160D005C005FD110;
+			productRefGroup = 681BA943160D005C005FD110 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				681BA941160D005C005FD110 /* TheNewEltakas */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		681BA940160D005C005FD110 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				681BA953160D005C005FD110 /* InfoPlist.strings in Resources */,
+				681BAA18160D0084005FD110 /* FBDialog.bundle in Resources */,
+				681BAA20160D0084005FD110 /* PostLinkViewController.xib in Resources */,
+				681BAA22160D0084005FD110 /* PostPhotoViewController.xib in Resources */,
+				681BAA24160D0084005FD110 /* StatusViewController.xib in Resources */,
+				681BAA35160D0084005FD110 /* MKStoreKitConfigs.plist in Resources */,
+				681BAA84160D08DE005FD110 /* TemperatureController.xib in Resources */,
+				68C4BFFC1612745400B2E532 /* SearchCityViewController.xib in Resources */,
+				685C25B81613B63F00E49683 /* PreferencesViewController.xib in Resources */,
+				683F9549161B075D00E4A8F9 /* homepage_5days.png in Resources */,
+				683F954A161B075D00E4A8F9 /* back-button.png in Resources */,
+				683F95B9161B075D00E4A8F9 /* empty_hpmepage.png in Resources */,
+				683F95BA161B075D00E4A8F9 /* homepage_today.png in Resources */,
+				683F95BB161B075D00E4A8F9 /* even.png in Resources */,
+				683F95BC161B075D00E4A8F9 /* odd.png in Resources */,
+				683F95BD161B075D00E4A8F9 /* search-back.jpg in Resources */,
+				683F95BE161B075D00E4A8F9 /* Start-Page.jpg in Resources */,
+				683F95BF161B075D00E4A8F9 /* about-active.png in Resources */,
+				683F95C0161B075D00E4A8F9 /* about.png in Resources */,
+				683F95C1161B075D00E4A8F9 /* favorite-active.png in Resources */,
+				683F95C2161B075D00E4A8F9 /* favorite.png in Resources */,
+				683F95C3161B075D00E4A8F9 /* search-active.png in Resources */,
+				683F95C4161B075D00E4A8F9 /* search.png in Resources */,
+				683F95C5161B075D00E4A8F9 /* seprator.png in Resources */,
+				683F95C6161B075D00E4A8F9 /* temprature-active.png in Resources */,
+				683F95C7161B075D00E4A8F9 /* temprature.png in Resources */,
+				683F95D1161B083500E4A8F9 /* btn_5days_active.png in Resources */,
+				683F95D2161B083500E4A8F9 /* btn_5days_inactive.png in Resources */,
+				683F95D5161B084500E4A8F9 /* btn_today_active.png in Resources */,
+				683F95D6161B084500E4A8F9 /* btn_today_inactive.png in Resources */,
+				6842CD57161B3F80007E5289 /* small1.png in Resources */,
+				6842CD58161B3F80007E5289 /* small10.png in Resources */,
+				6842CD59161B3F80007E5289 /* small11.png in Resources */,
+				6842CD5A161B3F80007E5289 /* small12.png in Resources */,
+				6842CD5B161B3F80007E5289 /* small13.png in Resources */,
+				6842CD5C161B3F80007E5289 /* small14.png in Resources */,
+				6842CD5D161B3F80007E5289 /* small15.png in Resources */,
+				6842CD5E161B3F80007E5289 /* small16.png in Resources */,
+				6842CD5F161B3F80007E5289 /* small17.png in Resources */,
+				6842CD60161B3F80007E5289 /* small18.png in Resources */,
+				6842CD61161B3F80007E5289 /* small19.png in Resources */,
+				6842CD62161B3F80007E5289 /* small2.png in Resources */,
+				6842CD63161B3F80007E5289 /* small20.png in Resources */,
+				6842CD64161B3F80007E5289 /* small21.png in Resources */,
+				6842CD65161B3F80007E5289 /* small22.png in Resources */,
+				6842CD66161B3F80007E5289 /* small23.png in Resources */,
+				6842CD67161B3F80007E5289 /* small24.png in Resources */,
+				6842CD68161B3F80007E5289 /* small25.png in Resources */,
+				6842CD69161B3F80007E5289 /* small26.png in Resources */,
+				6842CD6A161B3F80007E5289 /* small27.png in Resources */,
+				6842CD6B161B3F80007E5289 /* small28.png in Resources */,
+				6842CD6C161B3F80007E5289 /* small29.png in Resources */,
+				6842CD6D161B3F80007E5289 /* small3.png in Resources */,
+				6842CD6E161B3F80007E5289 /* small30.png in Resources */,
+				6842CD6F161B3F80007E5289 /* small31.png in Resources */,
+				6842CD70161B3F80007E5289 /* small32.png in Resources */,
+				6842CD71161B3F80007E5289 /* small33.png in Resources */,
+				6842CD72161B3F80007E5289 /* small4.png in Resources */,
+				6842CD73161B3F80007E5289 /* small5.png in Resources */,
+				6842CD74161B3F80007E5289 /* small6.png in Resources */,
+				6842CD75161B3F80007E5289 /* small7.png in Resources */,
+				6842CD76161B3F80007E5289 /* small8.png in Resources */,
+				6842CD77161B3F80007E5289 /* small9.png in Resources */,
+				6842CD78161B3F80007E5289 /* large1.png in Resources */,
+				6842CD79161B3F80007E5289 /* large10.png in Resources */,
+				6842CD7A161B3F80007E5289 /* large11.png in Resources */,
+				6842CD7B161B3F80007E5289 /* large12.png in Resources */,
+				6842CD7C161B3F80007E5289 /* large13.png in Resources */,
+				6842CD7D161B3F80007E5289 /* large14.png in Resources */,
+				6842CD7E161B3F80007E5289 /* large15.png in Resources */,
+				6842CD7F161B3F80007E5289 /* large16.png in Resources */,
+				6842CD80161B3F80007E5289 /* large17.png in Resources */,
+				6842CD81161B3F80007E5289 /* large18.png in Resources */,
+				6842CD82161B3F80007E5289 /* large19.png in Resources */,
+				6842CD83161B3F80007E5289 /* large2.png in Resources */,
+				6842CD84161B3F80007E5289 /* large20.png in Resources */,
+				6842CD85161B3F80007E5289 /* large21.png in Resources */,
+				6842CD86161B3F80007E5289 /* large22.png in Resources */,
+				6842CD87161B3F80007E5289 /* large23.png in Resources */,
+				6842CD88161B3F80007E5289 /* large24.png in Resources */,
+				6842CD89161B3F80007E5289 /* large25.png in Resources */,
+				6842CD8A161B3F80007E5289 /* large26.png in Resources */,
+				6842CD8B161B3F80007E5289 /* large27.png in Resources */,
+				6842CD8C161B3F80007E5289 /* large28.png in Resources */,
+				6842CD8D161B3F80007E5289 /* large29.png in Resources */,
+				6842CD8E161B3F80007E5289 /* large3.png in Resources */,
+				6842CD8F161B3F80007E5289 /* large30.png in Resources */,
+				6842CD90161B3F80007E5289 /* large31.png in Resources */,
+				6842CD91161B3F80007E5289 /* large32.png in Resources */,
+				6842CD92161B3F80007E5289 /* large33.png in Resources */,
+				6842CD93161B3F80007E5289 /* large4.png in Resources */,
+				6842CD94161B3F80007E5289 /* large5.png in Resources */,
+				6842CD95161B3F80007E5289 /* large6.png in Resources */,
+				6842CD96161B3F80007E5289 /* large7.png in Resources */,
+				6842CD97161B3F80007E5289 /* large8.png in Resources */,
+				6842CD98161B3F80007E5289 /* large9.png in Resources */,
+				688116B1161E1DAC0033F4CD /* AboutViewController.xib in Resources */,
+				688116BE161E2FB30033F4CD /* facebook.png in Resources */,
+				688116BF161E2FB30033F4CD /* mail.png in Resources */,
+				688116C2161E2FB30033F4CD /* sms.png in Resources */,
+				688116C3161E2FB30033F4CD /* twitter.png in Resources */,
+				688116C5161E30030033F4CD /* aboutPage.jpg in Resources */,
+				683BE10D16389539001FC70E /* Localizable.strings in Resources */,
+				687701D9163B496000F6C114 /* small0.png in Resources */,
+				687701DC163B496800F6C114 /* large0.png in Resources */,
+				687701E4163B52A400F6C114 /* 1.png in Resources */,
+				687701E5163B52A400F6C114 /* 2.png in Resources */,
+				687701E6163B52A400F6C114 /* 3.png in Resources */,
+				687701E7163B52A400F6C114 /* 4.png in Resources */,
+				687701E8163B52A400F6C114 /* 5.png in Resources */,
+				687701E9163B52A400F6C114 /* 6.png in Resources */,
+				687701EA163B52A400F6C114 /* 7.png in Resources */,
+				689549D1163C9EDB004097AE /* Icon.png in Resources */,
+				689549D2163C9EDB004097AE /* Icon@2x.png in Resources */,
+				68F2505F1642A3B30052B98C /* loading-icon-active.png in Resources */,
+				68F250601642A3B30052B98C /* loading-icon.png in Resources */,
+				6807C5DF1648D60F00A5B089 /* Default-568h@2x.png in Resources */,
+				6807C5E01648D60F00A5B089 /* Default.png in Resources */,
+				6807C5E11648D60F00A5B089 /* Default@2x.png in Resources */,
+				68A78F9A164B10EC0058D3D3 /* offline-support.png in Resources */,
+				68A78F9B164B10EC0058D3D3 /* recover.png in Resources */,
+				68A78F9C164B10EC0058D3D3 /* remove-adds.png in Resources */,
+				684C9943165519F7004A8882 /* NewEltakas.sqlite in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		681BA93E160D005C005FD110 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68B5FAA71616F4A00008E10C /* UIViewController+WeatherAddition.m in Sources */,
+				6848C776160FDDF7000051F8 /* Reachability.m in Sources */,
+				6848C775160FDDBB000051F8 /* CustomUITabBarController.m in Sources */,
+				6848C774160FDD64000051F8 /* IphoneContainerController.m in Sources */,
+				6848C773160FDD3F000051F8 /* Global.m in Sources */,
+				684F3A47160DE1C9004B6D03 /* CXMLDocument_CreationExtensions.m in Sources */,
+				684F3A48160DE1C9004B6D03 /* CXMLNode_CreationExtensions.m in Sources */,
+				684F3A49160DE1C9004B6D03 /* CTidy.m in Sources */,
+				684F3A4A160DE1C9004B6D03 /* CXMLDocument_PrivateExtensions.m in Sources */,
+				684F3A4B160DE1C9004B6D03 /* CXMLDocument.m in Sources */,
+				684F3A4C160DE1C9004B6D03 /* CXMLElement_CreationExtensions.m in Sources */,
+				684F3A4D160DE1C9004B6D03 /* CXMLElement_ElementTreeExtensions.m in Sources */,
+				684F3A4E160DE1C9004B6D03 /* CXMLElement.m in Sources */,
+				684F3A4F160DE1C9004B6D03 /* CXMLNode_PrivateExtensions.m in Sources */,
+				684F3A50160DE1C9004B6D03 /* CXMLNode_XPathExtensions.m in Sources */,
+				684F3A51160DE1C9004B6D03 /* CXMLNode.m in Sources */,
+				681BA955160D005C005FD110 /* main.m in Sources */,
+				681BA959160D005C005FD110 /* AppDelegate.m in Sources */,
+				681BAA16160D0084005FD110 /* CustomTabBarItem.m in Sources */,
+				681BAA17160D0084005FD110 /* Facebook.m in Sources */,
+				681BAA19160D0084005FD110 /* FBDialog.m in Sources */,
+				681BAA1A160D0084005FD110 /* FBImageView.m in Sources */,
+				681BAA1B160D0084005FD110 /* FBLoginDialog.m in Sources */,
+				681BAA1C160D0084005FD110 /* FBFeedPost.m in Sources */,
+				681BAA1D160D0084005FD110 /* FBRequestWrapper.m in Sources */,
+				681BAA1E160D0084005FD110 /* IFNNotificationDisplay.m in Sources */,
+				681BAA1F160D0084005FD110 /* PostLinkViewController.m in Sources */,
+				681BAA21160D0084005FD110 /* PostPhotoViewController.m in Sources */,
+				681BAA23160D0084005FD110 /* StatusViewController.m in Sources */,
+				681BAA25160D0084005FD110 /* FBRequest.m in Sources */,
+				681BAA26160D0084005FD110 /* NSString+HTML.m in Sources */,
+				681BAA28160D0084005FD110 /* iRate.m in Sources */,
+				681BAA29160D0084005FD110 /* JSONKit.m in Sources */,
+				681BAA2A160D0084005FD110 /* NSData+Base64.m in Sources */,
+				681BAA2B160D0084005FD110 /* NSObject+SBJSON.m in Sources */,
+				681BAA2C160D0084005FD110 /* NSString+SBJSON.m in Sources */,
+				681BAA2D160D0084005FD110 /* SBJSON.m in Sources */,
+				681BAA2E160D0084005FD110 /* SBJsonBase.m in Sources */,
+				681BAA2F160D0084005FD110 /* SBJsonParser.m in Sources */,
+				681BAA30160D0084005FD110 /* SBJsonWriter.m in Sources */,
+				681BAA31160D0084005FD110 /* SFHFKeychainUtils.m in Sources */,
+				681BAA32160D0084005FD110 /* LocationGetter.m in Sources */,
+				681BAA33160D0084005FD110 /* MKSKProduct.m in Sources */,
+				681BAA34160D0084005FD110 /* MKSKSubscriptionProduct.m in Sources */,
+				681BAA36160D0084005FD110 /* MKStoreManager.m in Sources */,
+				681BAA37160D0084005FD110 /* MKStoreObserver.m in Sources */,
+				681BAA38160D0084005FD110 /* CDataScanner.m in Sources */,
+				681BAA39160D0084005FD110 /* CDataScanner_Extensions.m in Sources */,
+				681BAA3A160D0084005FD110 /* NSCharacterSet_Extensions.m in Sources */,
+				681BAA3B160D0084005FD110 /* NSDictionary_JSONExtensions.m in Sources */,
+				681BAA3C160D0084005FD110 /* NSScanner_Extensions.m in Sources */,
+				681BAA3D160D0084005FD110 /* CJSONDataSerializer.m in Sources */,
+				681BAA3E160D0084005FD110 /* CJSONDeserializer.m in Sources */,
+				681BAA3F160D0084005FD110 /* CJSONScanner.m in Sources */,
+				681BAA40160D0084005FD110 /* CJSONSerializer.m in Sources */,
+				681BAA41160D0084005FD110 /* CSerializedJSONData.m in Sources */,
+				681BAA42160D0084005FD110 /* MGTwitterEngine.m in Sources */,
+				681BAA43160D0084005FD110 /* MGTwitterHTTPURLConnection.m in Sources */,
+				681BAA44160D0084005FD110 /* MGTwitterLibXMLParser.m in Sources */,
+				681BAA45160D0084005FD110 /* MGTwitterMessagesLibXMLParser.m in Sources */,
+				681BAA46160D0084005FD110 /* MGTwitterMessagesParser.m in Sources */,
+				681BAA47160D0084005FD110 /* MGTwitterMiscLibXMLParser.m in Sources */,
+				681BAA48160D0084005FD110 /* MGTwitterMiscParser.m in Sources */,
+				681BAA49160D0084005FD110 /* MGTwitterStatusesLibXMLParser.m in Sources */,
+				681BAA4A160D0084005FD110 /* MGTwitterStatusesParser.m in Sources */,
+				681BAA4B160D0084005FD110 /* MGTwitterUsersLibXMLParser.m in Sources */,
+				681BAA4C160D0084005FD110 /* MGTwitterUsersParser.m in Sources */,
+				681BAA4D160D0084005FD110 /* MGTwitterXMLParser.m in Sources */,
+				681BAA4E160D0084005FD110 /* NSData+Base64.m in Sources */,
+				681BAA4F160D0084005FD110 /* NSString+UUID.m in Sources */,
+				681BAA51160D0085005FD110 /* SA_OAuthTwitterController.m in Sources */,
+				681BAA52160D0085005FD110 /* SA_OAuthTwitterEngine.m in Sources */,
+				681BAA53160D0085005FD110 /* AutoScrollLabel.m in Sources */,
+				681BAA83160D08DE005FD110 /* TemperatureController.m in Sources */,
+				681BAA87160D0B14005FD110 /* WeatherLocationController.m in Sources */,
+				6848C763160FC2EB000051F8 /* DBManager.m in Sources */,
+				68C4BFFB1612745400B2E532 /* SearchCityViewController.m in Sources */,
+				68C40A331613477E004E2190 /* NewWeather.xcdatamodeld in Sources */,
+				685C25B71613B63F00E49683 /* PreferencesViewController.m in Sources */,
+				68B5FAAA1616F5180008E10C /* MBProgressHUD.m in Sources */,
+				688116B0161E1DAC0033F4CD /* AboutViewController.m in Sources */,
+				68A78F95164B00DF0058D3D3 /* XmlParser.m in Sources */,
+				684C99381655149B004A8882 /* City.m in Sources */,
+				684C993B1655149B004A8882 /* Temperature.m in Sources */,
+				684C993E1655149B004A8882 /* Preferences.m in Sources */,
+				684C99411655149B004A8882 /* DayTemperature.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		681BA951160D005C005FD110 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				681BA952160D005C005FD110 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		681BA95D160D005C005FD110 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer: mohamed hamdi (J9H477V4DJ)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: mohamed hamdi (J9H477V4DJ)";
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				OTHER_LDFLAGS = "\"-lxml2\"";
+				PROVISIONING_PROFILE = "75808932-188E-45B3-BCD2-69CBCBD0247F";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "75808932-188E-45B3-BCD2-69CBCBD0247F";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		681BA95E160D005C005FD110 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Distribution: mohamed hamdi";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: mohamed hamdi";
+				COPY_PHASE_STRIP = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				OTHER_LDFLAGS = "\"-lxml2\"";
+				PROVISIONING_PROFILE = "C1D0019E-2939-4823-A148-5AB2AB9FFE13";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "C1D0019E-2939-4823-A148-5AB2AB9FFE13";
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		681BA960160D005C005FD110 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer: mohamed hamdi (J9H477V4DJ)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: mohamed hamdi (J9H477V4DJ)";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Eltakas2.0.0/TheNewEltakas-Prefix.pch";
+				HEADER_SEARCH_PATHS = (
+					"/usr/include/libxml2/**",
+					"$(SDKROOT)/usr/include/libxml2",
+				);
+				INFOPLIST_FILE = "Eltakas2.0.0/TheNewEltakas-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/CommonLib/Admob/Adapters/IAd\"",
+					"\"$(SRCROOT)/CommonLib/Admob/Adapters/Millennial\"",
+					"\"$(SRCROOT)/CommonLib/Admob/Lib\"",
+					"\"$(SRCROOT)/CommonLib/AdsLib/Millenial\"",
+					"\"$(SRCROOT)/CommonLib/FlurryLib\"",
+					"\"$(SRCROOT)/CommonLib/Twitter+OAuth/SAOAuthTwitterEngine\"",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"\"-lxml2\"",
+					"-ObjC",
+					"-all_load",
+				);
+				PRODUCT_NAME = TheNewEltakas;
+				PROVISIONING_PROFILE = "36907A13-F545-43F4-BD26-2ED84851D05C";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "36907A13-F545-43F4-BD26-2ED84851D05C";
+				VALID_ARCHS = "armv7 armv7s";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		681BA961160D005C005FD110 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = YES;
+				CODE_SIGN_IDENTITY = "iPhone Distribution: mohamed hamdi";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Eltakas2.0.0/TheNewEltakas-Prefix.pch";
+				HEADER_SEARCH_PATHS = "$(SDKROOT)/usr/include/libxml2/**";
+				INFOPLIST_FILE = "Eltakas2.0.0/TheNewEltakas-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/CommonLib/Admob/Adapters/IAd\"",
+					"\"$(SRCROOT)/CommonLib/Admob/Adapters/Millennial\"",
+					"\"$(SRCROOT)/CommonLib/Admob/Lib\"",
+					"\"$(SRCROOT)/CommonLib/AdsLib/Millenial\"",
+					"\"$(SRCROOT)/CommonLib/FlurryLib\"",
+					"\"$(SRCROOT)/CommonLib/Twitter+OAuth/SAOAuthTwitterEngine\"",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"\"-lxml2\"",
+					"-ObjC",
+					"-all_load",
+				);
+				PRODUCT_NAME = TheNewEltakas;
+				PROVISIONING_PROFILE = "C1D0019E-2939-4823-A148-5AB2AB9FFE13";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		681BA93C160D005C005FD110 /* Build configuration list for PBXProject "TheNewEltakas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				681BA95D160D005C005FD110 /* Debug */,
+				681BA95E160D005C005FD110 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		681BA95F160D005C005FD110 /* Build configuration list for PBXNativeTarget "TheNewEltakas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				681BA960160D005C005FD110 /* Debug */,
+				681BA961160D005C005FD110 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		68C40A311613477E004E2190 /* NewWeather.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				68C40A321613477E004E2190 /* NewWeather.xcdatamodel */,
+			);
+			currentVersion = 68C40A321613477E004E2190 /* NewWeather.xcdatamodel */;
+			path = NewWeather.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 681BA939160D005C005FD110 /* Project object */;
+}

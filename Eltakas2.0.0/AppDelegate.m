@@ -7,21 +7,130 @@
 //
 
 #import "AppDelegate.h"
+#import "IphoneContainerController.h"
+#import "MKStoreManager.h"
+#import "Flurry.h"
+
 
 @implementation AppDelegate
 
 @synthesize managedObjectContext = _managedObjectContext;
 @synthesize managedObjectModel = _managedObjectModel;
 @synthesize persistentStoreCoordinator = _persistentStoreCoordinator;
+@synthesize navigationController;
+
+
+
+void uncaughtExceptionHandler(NSException *exception) {
+    [Flurry logError:@"Uncaught" message:@"Crash!" exception:exception];
+}
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    
+     IS_IPHONE5 = ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON );
+    
+    
+    
+    
+    NSSetUncaughtExceptionHandler(&uncaughtExceptionHandler);
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone)
+        [Flurry startSession:FLURRY_IPHONE_KEY];
+    else
+        [Flurry startSession:FLURRY_IPAD_KEY];
+
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     // Override point for customization after application launch.
     self.window.backgroundColor = [UIColor whiteColor];
     [self.window makeKeyAndVisible];
+
+    //define arabic is the default language
+    [[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObjects:@"ar", @"en",@"fr", nil] forKey:@"AppleLanguages"];
+    
+    [MKStoreManager sharedManager];
+    //[[MKStoreManager sharedManager]removeAllKeychainData];
+
+    //Internet reachability detection
+    [[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(reachabilityChanged:) name: kReachabilityChangedNotification object: nil];
+	
+	internetReach = [Reachability reachabilityForInternetConnection];
+	[internetReach startNotifier];
+	
+	NetworkStatus netStatus = [internetReach currentReachabilityStatus];
+	
+    switch (netStatus)
+    {
+        case NotReachable:
+        {
+            isOnline= NO;
+            break;
+        }
+        default:
+        {
+            isOnline= YES;
+            break;
+        }
+    }
+
+    
+    
+    IphoneContainerController *iphoneContainerController = [[IphoneContainerController alloc]init];
+    
+    iphoneContainerController.dbManager =[[DBManager alloc]init];
+    iphoneContainerController.dbManager.managedObjectContext = self.managedObjectContext;
+
+    //setting in app purashe flags
+    if([MKStoreManager isFeaturePurchased:REMOVE_ADS_KEY])
+        isAdsDisabled = YES;
+    else
+        isAdsDisabled = NO;
+    
+    if([MKStoreManager isFeaturePurchased:OFFLINE_SUPPORT_KEY])
+        isOfflineSupport = YES;
+    else
+        isOfflineSupport = NO;
+    
+    
+    self.navigationController = [[UINavigationController alloc] initWithRootViewController:iphoneContainerController];
+    
+    self.window.rootViewController = self.navigationController;
+
+    ////////////
+    
+       
     return YES;
 }
+//my new methods
+
+- (void) reachabilityChanged: (NSNotification* )note
+{
+    Reachability* curReach = [note object];
+    NSParameterAssert([curReach isKindOfClass: [Reachability class]]);
+    
+    NetworkStatus netStatus = [curReach currentReachabilityStatus];
+    isOnline= [curReach connectionRequired];
+    
+    switch (netStatus)
+    {
+        case NotReachable:
+        {
+            isOnline= NO;
+            break;
+        }
+            
+        case ReachableViaWWAN:
+        {
+            isOnline= YES;
+            break;
+        }
+        case ReachableViaWiFi:
+        {
+            isOnline= YES;
+            break;
+        }
+    }
+}
+
 
 - (void)applicationWillResignActive:(UIApplication *)application
 {
@@ -90,7 +199,7 @@
     if (_managedObjectModel != nil) {
         return _managedObjectModel;
     }
-    NSURL *modelURL = [[NSBundle mainBundle] URLForResource:@"Eltakas2_0_0" withExtension:@"momd"];
+    NSURL *modelURL = [[NSBundle mainBundle] URLForResource:@"NewWeather" withExtension:@"momd"];
     _managedObjectModel = [[NSManagedObjectModel alloc] initWithContentsOfURL:modelURL];
     return _managedObjectModel;
 }
@@ -103,15 +212,32 @@
         return _persistentStoreCoordinator;
     }
     
-    NSURL *storeURL = [[self applicationDocumentsDirectory] URLByAppendingPathComponent:@"Eltakas2_0_0.sqlite"];
+    
+    NSURL *storeURL = [[self applicationDocumentsDirectory] URLByAppendingPathComponent:@"NewEltakas.sqlite"];
+    
+    NSString *storePath = [storeURL path];
+    
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    
+    
+    
+	if (![fileManager fileExistsAtPath:storePath]) {
+		
+		NSString *defaultStorePath = [[NSBundle mainBundle] pathForResource:@"NewEltakas" ofType:@"sqlite"];
+		
+		if (defaultStorePath) {
+            [fileManager copyItemAtPath:defaultStorePath toPath:storePath error:NULL];
+		}
+	}
     
     NSError *error = nil;
     _persistentStoreCoordinator = [[NSPersistentStoreCoordinator alloc] initWithManagedObjectModel:[self managedObjectModel]];
-    if (![_persistentStoreCoordinator addPersistentStoreWithType:NSSQLiteStoreType configuration:nil URL:storeURL options:nil error:&error]) {
+    if (![_persistentStoreCoordinator addPersistentStoreWithType:NSSQLiteStoreType configuration:nil URL:storeURL options:nil error:&error])
+    {
         /*
          Replace this implementation with code to handle the error appropriately.
          
-         abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development. 
+         abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
          
          Typical reasons for an error here include:
          * The persistent store is not accessible;
@@ -126,14 +252,14 @@
          [[NSFileManager defaultManager] removeItemAtURL:storeURL error:nil]
          
          * Performing automatic lightweight migration by passing the following dictionary as the options parameter:
-         @{NSMigratePersistentStoresAutomaticallyOption:@YES, NSInferMappingModelAutomaticallyOption:@YES}
+         [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithBool:YES], NSMigratePersistentStoresAutomaticallyOption, [NSNumber numberWithBool:YES], NSInferMappingModelAutomaticallyOption, nil];
          
          Lightweight migration will only work for a limited set of schema changes; consult "Core Data Model Versioning and Data Migration Programming Guide" for details.
          
          */
         NSLog(@"Unresolved error %@, %@", error, [error userInfo]);
         abort();
-    }    
+    }
     
     return _persistentStoreCoordinator;
 }

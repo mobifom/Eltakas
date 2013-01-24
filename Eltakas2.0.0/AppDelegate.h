@@ -7,8 +7,16 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "Reachability.h"
+
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
+{
+UINavigationController *navigationController;
+	Reachability* internetReach;
+}
+
+@property (strong, nonatomic) UINavigationController *navigationController;
 
 @property (strong, nonatomic) UIWindow *window;
 
@@ -18,5 +26,8 @@
 
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
+- (void) reachabilityChanged: (NSNotification* )note;
+
+void uncaughtExceptionHandler(NSException *exception);
 
 @end
