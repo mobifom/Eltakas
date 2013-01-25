@@ -17,7 +17,7 @@
 @synthesize managedObjectContext = _managedObjectContext;
 @synthesize managedObjectModel = _managedObjectModel;
 @synthesize persistentStoreCoordinator = _persistentStoreCoordinator;
-@synthesize navigationController;
+@synthesize navigationController,ipadTemperatureViewController;
 
 
 
@@ -72,12 +72,22 @@ void uncaughtExceptionHandler(NSException *exception) {
         }
     }
 
-    
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
     
     IphoneContainerController *iphoneContainerController = [[IphoneContainerController alloc]init];
     
     iphoneContainerController.dbManager =[[DBManager alloc]init];
     iphoneContainerController.dbManager.managedObjectContext = self.managedObjectContext;
+        self.navigationController = [[UINavigationController alloc] initWithRootViewController:iphoneContainerController];
+
+    }else
+    {
+        ipadTemperatureViewController = [[IpadTemperatureViewController alloc ]init];
+        ipadTemperatureViewController.dbManager =[[DBManager alloc]init];
+        ipadTemperatureViewController.dbManager.managedObjectContext = self.managedObjectContext;
+        self.navigationController = [[UINavigationController alloc] initWithRootViewController:ipadTemperatureViewController];
+
+    }
 
     //setting in app purashe flags
     if([MKStoreManager isFeaturePurchased:REMOVE_ADS_KEY])
@@ -91,7 +101,6 @@ void uncaughtExceptionHandler(NSException *exception) {
         isOfflineSupport = NO;
     
     
-    self.navigationController = [[UINavigationController alloc] initWithRootViewController:iphoneContainerController];
     
     self.window.rootViewController = self.navigationController;
 

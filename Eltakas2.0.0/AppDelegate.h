@@ -8,12 +8,15 @@
 
 #import <UIKit/UIKit.h>
 #import "Reachability.h"
+#import"IpadTemperatureViewController.h"
 
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 {
 UINavigationController *navigationController;
 	Reachability* internetReach;
+    IpadTemperatureViewController *ipadTemperatureViewController;
+
 }
 
 @property (strong, nonatomic) UINavigationController *navigationController;
@@ -23,6 +26,8 @@ UINavigationController *navigationController;
 @property (readonly, strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 @property (readonly, strong, nonatomic) NSManagedObjectModel *managedObjectModel;
 @property (readonly, strong, nonatomic) NSPersistentStoreCoordinator *persistentStoreCoordinator;
+@property (strong, nonatomic) IpadTemperatureViewController *ipadTemperatureViewController;
+
 
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;

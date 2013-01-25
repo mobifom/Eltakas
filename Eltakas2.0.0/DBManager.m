@@ -11,6 +11,22 @@
 @implementation DBManager
 @synthesize managedObjectContext;
 
+static DBManager* _sharedDBManager = nil;
+
++(DBManager*)sharedDBManager
+{
+	@synchronized([DBManager class])
+	{
+		if (!_sharedDBManager)
+			_sharedDBManager = [[self alloc] init];
+        
+		return _sharedDBManager;
+	}
+    
+	return nil;
+}
+	
+
 -(NSEntityDescription*)createTemperature
 {
     NSEntityDescription *tempEntity = [NSEntityDescription insertNewObjectForEntityForName:@"Temperature" inManagedObjectContext:managedObjectContext];

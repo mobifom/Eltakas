@@ -44,7 +44,6 @@
 		681BAA2F160D0084005FD110 /* SBJsonParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9AD160D0084005FD110 /* SBJsonParser.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		681BAA30160D0084005FD110 /* SBJsonWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9AF160D0084005FD110 /* SBJsonWriter.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		681BAA31160D0084005FD110 /* SFHFKeychainUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B1160D0084005FD110 /* SFHFKeychainUtils.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		681BAA32160D0084005FD110 /* LocationGetter.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B3160D0084005FD110 /* LocationGetter.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		681BAA33160D0084005FD110 /* MKSKProduct.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B6160D0084005FD110 /* MKSKProduct.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		681BAA34160D0084005FD110 /* MKSKSubscriptionProduct.m in Sources */ = {isa = PBXBuildFile; fileRef = 681BA9B8160D0084005FD110 /* MKSKSubscriptionProduct.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		681BAA35160D0084005FD110 /* MKStoreKitConfigs.plist in Resources */ = {isa = PBXBuildFile; fileRef = 681BA9BA160D0084005FD110 /* MKStoreKitConfigs.plist */; };
@@ -228,6 +227,14 @@
 		688116C2161E2FB30033F4CD /* sms.png in Resources */ = {isa = PBXBuildFile; fileRef = 688116BC161E2FB30033F4CD /* sms.png */; };
 		688116C3161E2FB30033F4CD /* twitter.png in Resources */ = {isa = PBXBuildFile; fileRef = 688116BD161E2FB30033F4CD /* twitter.png */; };
 		688116C5161E30030033F4CD /* aboutPage.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 688116C4161E30030033F4CD /* aboutPage.jpg */; };
+		688C518B16B18B16003FE132 /* IpadAboutViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 688C518016B18B16003FE132 /* IpadAboutViewController.m */; };
+		688C518C16B18B16003FE132 /* IpadAboutViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 688C518116B18B16003FE132 /* IpadAboutViewController.xib */; };
+		688C518F16B18B16003FE132 /* IpadTemperatureViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 688C518616B18B16003FE132 /* IpadTemperatureViewController.m */; };
+		688C519A16B1D9AF003FE132 /* IpadTemperatureViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 688C519916B1D9AF003FE132 /* IpadTemperatureViewController.xib */; };
+		688C519E16B1EA8E003FE132 /* IpadPreferencesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 688C519C16B1EA8E003FE132 /* IpadPreferencesViewController.m */; };
+		688C519F16B1EA8E003FE132 /* IpadPreferencesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 688C519D16B1EA8E003FE132 /* IpadPreferencesViewController.xib */; };
+		688C51A316B1EAD9003FE132 /* IpadSearchCityViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 688C51A116B1EAD9003FE132 /* IpadSearchCityViewController.m */; };
+		688C51A416B1EAD9003FE132 /* IpadSearchCityViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 688C51A216B1EAD9003FE132 /* IpadSearchCityViewController.xib */; };
 		689549D1163C9EDB004097AE /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 689549CD163C9EDB004097AE /* Icon.png */; };
 		689549D2163C9EDB004097AE /* Icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 689549CE163C9EDB004097AE /* Icon@2x.png */; };
 		68A78F95164B00DF0058D3D3 /* XmlParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 68A78F94164B00DF0058D3D3 /* XmlParser.m */; };
@@ -310,7 +317,6 @@
 		681BA9AF160D0084005FD110 /* SBJsonWriter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SBJsonWriter.m; sourceTree = "<group>"; };
 		681BA9B0160D0084005FD110 /* SFHFKeychainUtils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SFHFKeychainUtils.h; sourceTree = "<group>"; };
 		681BA9B1160D0084005FD110 /* SFHFKeychainUtils.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SFHFKeychainUtils.m; sourceTree = "<group>"; };
-		681BA9B3160D0084005FD110 /* LocationGetter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocationGetter.m; sourceTree = "<group>"; };
 		681BA9B5160D0084005FD110 /* MKSKProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKSKProduct.h; sourceTree = "<group>"; };
 		681BA9B6160D0084005FD110 /* MKSKProduct.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MKSKProduct.m; sourceTree = "<group>"; };
 		681BA9B7160D0084005FD110 /* MKSKSubscriptionProduct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MKSKSubscriptionProduct.h; sourceTree = "<group>"; };
@@ -401,7 +407,6 @@
 		681BAA5C160D0228005FD110 /* UIViewController+WeatherAddition.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+WeatherAddition.m"; sourceTree = "<group>"; };
 		681BAA5D160D0228005FD110 /* Reachability.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Reachability.h; path = ../Eltakas2.0.0/Reachability.h; sourceTree = "<group>"; };
 		681BAA5E160D0228005FD110 /* Reachability.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = Reachability.m; path = ../Eltakas2.0.0/Reachability.m; sourceTree = "<group>"; };
-		681BAA5F160D0228005FD110 /* LocationGetter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = LocationGetter.h; path = ../Eltakas2.0.0/LocationGetter.h; sourceTree = "<group>"; };
 		681BAA60160D0228005FD110 /* TemperaturePreferencesHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TemperaturePreferencesHandler.h; sourceTree = "<group>"; };
 		681BAA61160D0228005FD110 /* TemperaturePreferencesHandler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TemperaturePreferencesHandler.m; sourceTree = "<group>"; };
 		681BAA62160D0232005FD110 /* IphoneContainerController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IphoneContainerController.h; sourceTree = "<group>"; };
@@ -586,6 +591,18 @@
 		688116BC161E2FB30033F4CD /* sms.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sms.png; sourceTree = "<group>"; };
 		688116BD161E2FB30033F4CD /* twitter.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = twitter.png; sourceTree = "<group>"; };
 		688116C4161E30030033F4CD /* aboutPage.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = aboutPage.jpg; sourceTree = "<group>"; };
+		688C517F16B18B16003FE132 /* IpadAboutViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IpadAboutViewController.h; sourceTree = "<group>"; };
+		688C518016B18B16003FE132 /* IpadAboutViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IpadAboutViewController.m; sourceTree = "<group>"; };
+		688C518116B18B16003FE132 /* IpadAboutViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = IpadAboutViewController.xib; sourceTree = "<group>"; };
+		688C518516B18B16003FE132 /* IpadTemperatureViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IpadTemperatureViewController.h; sourceTree = "<group>"; };
+		688C518616B18B16003FE132 /* IpadTemperatureViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IpadTemperatureViewController.m; sourceTree = "<group>"; };
+		688C519916B1D9AF003FE132 /* IpadTemperatureViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = IpadTemperatureViewController.xib; sourceTree = "<group>"; };
+		688C519B16B1EA8E003FE132 /* IpadPreferencesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IpadPreferencesViewController.h; sourceTree = "<group>"; };
+		688C519C16B1EA8E003FE132 /* IpadPreferencesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IpadPreferencesViewController.m; sourceTree = "<group>"; };
+		688C519D16B1EA8E003FE132 /* IpadPreferencesViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = IpadPreferencesViewController.xib; sourceTree = "<group>"; };
+		688C51A016B1EAD9003FE132 /* IpadSearchCityViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IpadSearchCityViewController.h; sourceTree = "<group>"; };
+		688C51A116B1EAD9003FE132 /* IpadSearchCityViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IpadSearchCityViewController.m; sourceTree = "<group>"; };
+		688C51A216B1EAD9003FE132 /* IpadSearchCityViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = IpadSearchCityViewController.xib; sourceTree = "<group>"; };
 		689549CD163C9EDB004097AE /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		689549CE163C9EDB004097AE /* Icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon@2x.png"; sourceTree = "<group>"; };
 		68A78F93164B00DF0058D3D3 /* XmlParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XmlParser.h; sourceTree = "<group>"; };
@@ -687,11 +704,9 @@
 		681BA94E160D005C005FD110 /* TheNewEltakas */ = {
 			isa = PBXGroup;
 			children = (
+				688C519416B18B20003FE132 /* iphone */,
+				688C517E16B18B16003FE132 /* ipad */,
 				6848C760160FC2AD000051F8 /* CommonUI */,
-				681BAA58160D01D3005FD110 /* SearchCity */,
-				681BAA57160D01C8005FD110 /* Preferences */,
-				681BAA56160D01B0005FD110 /* Temperature */,
-				681BAA55160D0195005FD110 /* About */,
 				681BAA54160D018D005FD110 /* Common */,
 				681BA957160D005C005FD110 /* AppDelegate.h */,
 				681BA958160D005C005FD110 /* AppDelegate.m */,
@@ -741,9 +756,7 @@
 				681BA99C160D0084005FD110 /* iRate.h */,
 				681BA99D160D0084005FD110 /* iRate.m */,
 				681BA99E160D0084005FD110 /* JSON */,
-				681BA9B3160D0084005FD110 /* LocationGetter.m */,
 				681BAA5D160D0228005FD110 /* Reachability.h */,
-				681BAA5F160D0228005FD110 /* LocationGetter.h */,
 				681BAA5E160D0228005FD110 /* Reachability.m */,
 				681BA9B4160D0084005FD110 /* MKStorekit */,
 				681BA9BF160D0084005FD110 /* TouchJSON */,
@@ -1208,8 +1221,6 @@
 		6848C760160FC2AD000051F8 /* CommonUI */ = {
 			isa = PBXGroup;
 			children = (
-				681BAA62160D0232005FD110 /* IphoneContainerController.h */,
-				681BAA63160D0232005FD110 /* IphoneContainerController.m */,
 				681BAA59160D0228005FD110 /* CustomUITabBarController.h */,
 				681BAA5A160D0228005FD110 /* CustomUITabBarController.m */,
 				681BAA5B160D0228005FD110 /* UIViewController+WeatherAddition.h */,
@@ -1361,6 +1372,70 @@
 				688116BD161E2FB30033F4CD /* twitter.png */,
 			);
 			path = about;
+			sourceTree = "<group>";
+		};
+		688C517E16B18B16003FE132 /* ipad */ = {
+			isa = PBXGroup;
+			children = (
+				688C519816B18B80003FE132 /* Temperature */,
+				688C519716B18B77003FE132 /* About */,
+				688C519616B18B6A003FE132 /* Preferences */,
+				688C519516B18B56003FE132 /* SearchCity */,
+			);
+			path = ipad;
+			sourceTree = "<group>";
+		};
+		688C519416B18B20003FE132 /* iphone */ = {
+			isa = PBXGroup;
+			children = (
+				681BAA62160D0232005FD110 /* IphoneContainerController.h */,
+				681BAA63160D0232005FD110 /* IphoneContainerController.m */,
+				681BAA58160D01D3005FD110 /* SearchCity */,
+				681BAA57160D01C8005FD110 /* Preferences */,
+				681BAA56160D01B0005FD110 /* Temperature */,
+				681BAA55160D0195005FD110 /* About */,
+			);
+			name = iphone;
+			sourceTree = "<group>";
+		};
+		688C519516B18B56003FE132 /* SearchCity */ = {
+			isa = PBXGroup;
+			children = (
+				688C51A016B1EAD9003FE132 /* IpadSearchCityViewController.h */,
+				688C51A116B1EAD9003FE132 /* IpadSearchCityViewController.m */,
+				688C51A216B1EAD9003FE132 /* IpadSearchCityViewController.xib */,
+			);
+			name = SearchCity;
+			sourceTree = "<group>";
+		};
+		688C519616B18B6A003FE132 /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				688C519B16B1EA8E003FE132 /* IpadPreferencesViewController.h */,
+				688C519C16B1EA8E003FE132 /* IpadPreferencesViewController.m */,
+				688C519D16B1EA8E003FE132 /* IpadPreferencesViewController.xib */,
+			);
+			name = Preferences;
+			sourceTree = "<group>";
+		};
+		688C519716B18B77003FE132 /* About */ = {
+			isa = PBXGroup;
+			children = (
+				688C517F16B18B16003FE132 /* IpadAboutViewController.h */,
+				688C518016B18B16003FE132 /* IpadAboutViewController.m */,
+				688C518116B18B16003FE132 /* IpadAboutViewController.xib */,
+			);
+			name = About;
+			sourceTree = "<group>";
+		};
+		688C519816B18B80003FE132 /* Temperature */ = {
+			isa = PBXGroup;
+			children = (
+				688C519916B1D9AF003FE132 /* IpadTemperatureViewController.xib */,
+				688C518516B18B16003FE132 /* IpadTemperatureViewController.h */,
+				688C518616B18B16003FE132 /* IpadTemperatureViewController.m */,
+			);
+			name = Temperature;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1537,6 +1612,10 @@
 				68A78F9B164B10EC0058D3D3 /* recover.png in Resources */,
 				68A78F9C164B10EC0058D3D3 /* remove-adds.png in Resources */,
 				684C9943165519F7004A8882 /* NewEltakas.sqlite in Resources */,
+				688C518C16B18B16003FE132 /* IpadAboutViewController.xib in Resources */,
+				688C519A16B1D9AF003FE132 /* IpadTemperatureViewController.xib in Resources */,
+				688C519F16B1EA8E003FE132 /* IpadPreferencesViewController.xib in Resources */,
+				688C51A416B1EAD9003FE132 /* IpadSearchCityViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1588,7 +1667,6 @@
 				681BAA2F160D0084005FD110 /* SBJsonParser.m in Sources */,
 				681BAA30160D0084005FD110 /* SBJsonWriter.m in Sources */,
 				681BAA31160D0084005FD110 /* SFHFKeychainUtils.m in Sources */,
-				681BAA32160D0084005FD110 /* LocationGetter.m in Sources */,
 				681BAA33160D0084005FD110 /* MKSKProduct.m in Sources */,
 				681BAA34160D0084005FD110 /* MKSKSubscriptionProduct.m in Sources */,
 				681BAA36160D0084005FD110 /* MKStoreManager.m in Sources */,
@@ -1633,6 +1711,10 @@
 				684C993B1655149B004A8882 /* Temperature.m in Sources */,
 				684C993E1655149B004A8882 /* Preferences.m in Sources */,
 				684C99411655149B004A8882 /* DayTemperature.m in Sources */,
+				688C518B16B18B16003FE132 /* IpadAboutViewController.m in Sources */,
+				688C518F16B18B16003FE132 /* IpadTemperatureViewController.m in Sources */,
+				688C519E16B1EA8E003FE132 /* IpadPreferencesViewController.m in Sources */,
+				688C51A316B1EAD9003FE132 /* IpadSearchCityViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1673,7 +1755,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
 				OTHER_LDFLAGS = "\"-lxml2\"";
 				PROVISIONING_PROFILE = "75808932-188E-45B3-BCD2-69CBCBD0247F";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "75808932-188E-45B3-BCD2-69CBCBD0247F";
@@ -1697,7 +1779,7 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 4.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
 				OTHER_LDFLAGS = "\"-lxml2\"";
 				PROVISIONING_PROFILE = "C1D0019E-2939-4823-A148-5AB2AB9FFE13";
@@ -1739,6 +1821,7 @@
 				PRODUCT_NAME = TheNewEltakas;
 				PROVISIONING_PROFILE = "36907A13-F545-43F4-BD26-2ED84851D05C";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "36907A13-F545-43F4-BD26-2ED84851D05C";
+				TARGETED_DEVICE_FAMILY = 1;
 				VALID_ARCHS = "armv7 armv7s";
 				WRAPPER_EXTENSION = app;
 			};
@@ -1771,6 +1854,7 @@
 				);
 				PRODUCT_NAME = TheNewEltakas;
 				PROVISIONING_PROFILE = "C1D0019E-2939-4823-A148-5AB2AB9FFE13";
+				TARGETED_DEVICE_FAMILY = 1;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;

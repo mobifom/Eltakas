@@ -25,6 +25,8 @@
 
 -(City*)getNewCopyOfCity:(City*)city;
 
++(DBManager*)sharedDBManager;
+
 
 -(void)saveTemperature:(Temperature*)temp ;
 
