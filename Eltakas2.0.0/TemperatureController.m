@@ -13,7 +13,13 @@
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if(IS_IPHONE5)
+    {
+        self = [super initWithNibName:@"TemperatureController_I5" bundle:nibBundleOrNil];
+    }
+    else
+        self = [super initWithNibName:@"TemperatureController" bundle:nibBundleOrNil];
+    
     if (self) {
         // Custom initialization
     }

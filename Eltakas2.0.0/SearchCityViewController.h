@@ -31,5 +31,7 @@
 
 @property (nonatomic, retain)IphoneContainerController *iphoneContainerController;
 
+@property (nonatomic, retain) UIAlertView* _alertView;
+
 
 @end

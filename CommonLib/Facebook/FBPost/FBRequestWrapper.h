@@ -9,9 +9,9 @@
 #import <Foundation/Foundation.h>
 #import "Facebook.h"
 
-#define FB_APP_ID @"300669193358288"
-#define FB_API_KEY @"300669193358288"
-#define FB_APP_SECRET @"8a746a81b2b5302181cd5c97fa605012"
+#define FB_APP_ID @"515393141871298"
+#define FB_API_KEY @"515393141871298"
+#define FB_APP_SECRET @"83a99670201dd1702d7585ad93697707"
 
 @interface FBRequestWrapper : NSObject <FBRequestDelegate, FBSessionDelegate> 
 {

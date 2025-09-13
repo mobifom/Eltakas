@@ -24,6 +24,9 @@
     
    // [self initAdsView];
     
+    self.navigationController.navigationBarHidden=YES;
+
+    
     self.contentSizeForViewInPopover = CGSizeMake(300.0, 330.0);
 
     
@@ -47,7 +50,7 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    if(isOnline&&[self isOfflineSupportEnabled])
+    if(isOnline||[self isOfflineSupportEnabled])
         [self.tableView reloadData];
 }
 
@@ -216,9 +219,10 @@
 	Preferences *preferences = (Preferences*)[fetchedResultsController objectAtIndexPath:indexPath];
     
     preferences.city.temperature = preferences.temperature;
-
-    [ipadTemperatureViewController loadCityTemperature:preferences.city];
     
+    [[self getApplicationDelegate].ipadTemperatureViewController loadCityTemperature:preferences.city isSourceSearch:NO];
+    
+
 	//  [self showRecipe:recipe animated:YES];
 	
 	//[eltakasAppDelegate displayCityTemperature:preferences.city preferences:NO];
@@ -246,7 +250,7 @@
 	    return fetchedResultsController;
 	}
 	
-	self.fetchedResultsController = [ipadTemperatureViewController.dbManager preparePreferencesFetchedResultsController];
+	self.fetchedResultsController = [[DBManager sharedDBManager] preparePreferencesFetchedResultsController];
     fetchedResultsController.delegate = self;
 
 //    self.tableView.editing = YES;

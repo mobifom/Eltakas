@@ -17,7 +17,7 @@
 
 static WeatherLocationController *shared;
 
-@synthesize lastKnownLocation,responseData,dbManager;
+@synthesize lastKnownLocation,responseData;
 
 @synthesize  currentIconImg,day1IconImg,day2IconImg,day3IconImg,day4IconImg,day5IconImg,
               day3Img,day4Img,day5Img;
@@ -72,12 +72,30 @@ static WeatherLocationController *shared;
 {
     if(!isOnline)
     {
-        UIAlertView *myAlert = [[UIAlertView alloc]
+        if ([[iosVersion objectAtIndex:0] intValue] >= 8)
+        {
+            // Alert style
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"لا يوجد اتصال بالانترنت"  message:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث"preferredStyle:UIAlertControllerStyleAlert];
+            
+            
+            UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"متابعة" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            }];
+            
+            // Add actions to the controller so they will appear
+            [alert addAction:doNothingAction];
+            
+            // Finally present the action
+            [self presentViewController:alert animated:YES completion:nil];
+        }
+        else
+        {
+            UIAlertView *myAlert = [[UIAlertView alloc]
                                 initWithTitle:@"لا يوجد اتصال بالانترنت"  message:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث"
                                 delegate:self
                                 cancelButtonTitle:@"متابعة"
                                 otherButtonTitles:nil];
-        [myAlert show];
+            [ myAlert show];
+        }
         return;
     }
 
@@ -91,17 +109,50 @@ static WeatherLocationController *shared;
         [locationManager setDistanceFilter:1500];
         [locationManager setPurpose:@"التطبيق سيتخدم موقعك لتحديد درجة الحرارة"];
         [self showProgressHud];
+        
+        
+        // New method for iOS8
+        if ([locationManager respondsToSelector:@selector(requestAlwaysAuthorization)]) {
+            [locationManager requestAlwaysAuthorization];
+        }
+        
         [locationManager startUpdatingLocation];
+        [self performSelector:@selector(stopUpdatingLocation:) withObject:@"TimedOut" afterDelay:30];
+
     }
     else{
+        
+        if ([[iosVersion objectAtIndex:0] intValue] >= 8)
+        {
+            // Alert style
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"تحديد المواقع غير نشطة"  message:@"من فضلك نشط خدمة تحديد المواقع لتحديد مدينتك او يمكنك استخدام البحث مباشرة"preferredStyle:UIAlertControllerStyleAlert];
+            
+            
+            UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"متابعة" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            }];
+            
+            // Add actions to the controller so they will appear
+            [alert addAction:doNothingAction];
+            
+            // Finally present the action
+            [self presentViewController:alert animated:YES completion:nil];
+        }
+        else
+        {
+        
         UIAlertView *myAlert = [[UIAlertView alloc]
                                 initWithTitle:@"تحديد المواقع غير نشطة"  message:@"من فضلك نشط خدمة تحديد المواقع لتحديد مدينتك او يمكنك استخدام البحث مباشرة"
                                 delegate:self
                                 cancelButtonTitle:@"متابعة"
                                 otherButtonTitles:nil];
         [myAlert show];
+        }
     }
 
+}
+-(void)stopUpdatingLocation: (NSNotification* )note
+{
+    [locationManager stopUpdatingLocation];
 }
 //when finish detecting location
 -(void)locationManager:(CLLocationManager *)manager didUpdateToLocation:(CLLocation *)newLocation fromLocation:(CLLocation *)oldLocation
@@ -124,7 +175,7 @@ static WeatherLocationController *shared;
         else
             detectedCity = placemark.administrativeArea;
 
-        NSString *countyIsoCode = placemark.ISOcountryCode;
+        countyIsoCode = placemark.ISOcountryCode;
         if([countyIsoCode isEqualToString:@"IL"])
             countyIsoCode = @"PS";
             
@@ -132,34 +183,147 @@ static WeatherLocationController *shared;
                             ];
         
         [self  loadDetectedCityWeather];
+            
+            
+
+            NSString *locationDetails = [NSString stringWithFormat: @"%@-%@",detectedCountry,detectedCity];
+            
+           // [userDefs removeObjectForKey:locationDetails];
+            
+            NSString *savedUserLocation =  [userDefs objectForKey:locationDetails];
+            
+            
+            if(savedUserLocation==nil || [savedUserLocation isEqualToString:locationDetails]==NO)
+            {
+                [self displayAlert:[NSString stringWithFormat: @"هل ترغب في اضافة موقعك الحالي (%@-%@) للمفضلة ؟",detectedCity,detectedCountry]];
+            }
         }
         else
         {
+            if ([[iosVersion objectAtIndex:0] intValue] >= 8)
+            {
+                // Alert style
+                UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"لا توجد بيانات متاحة"   message:@"عذرا، لا توجد معلومات متاحة لمدينتك، يمكنك البحث عن مدينة اخري" preferredStyle:UIAlertControllerStyleAlert];
+                
+                
+                UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"متابعة" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+                }];
+                
+                // Add actions to the controller so they will appear
+                [alert addAction:doNothingAction];
+                
+                // Finally present the action
+                [self presentViewController:alert animated:YES completion:nil];
+            }
+            else
+            {
             UIAlertView *myAlert = [[UIAlertView alloc]
                                     initWithTitle:@"لا توجد بيانات متاحة"  message:@"عذرا، لا توجد معلومات متاحة لمدينتك، يمكنك البحث عن مدينة اخري"
                                     delegate:self
                                     cancelButtonTitle:@"متابعة"
                                     otherButtonTitles:nil];
-            [self stopProgressHud];
+            
             
             [myAlert show];
-
+            }
+            [self stopProgressHud];
         }
+        return;
        // NSLog(@"country code : %@",placemark.ISOcountryCode);
         
     }];
 
 }
+
+-(void)displayAlert:(NSString*)alertMsg{
+    if ([[iosVersion objectAtIndex:0] intValue] < 8) {
+        UIAlertView *alert = [[UIAlertView alloc] init];
+        [alert setTitle:@"تاكيد"];
+        [alert setMessage:alertMsg];
+        [alert setDelegate:self];
+        [alert addButtonWithTitle:@"لا"];
+        [alert addButtonWithTitle:@"نعم"];
+        [alert show];
+
+    }
+    else{
+        
+        // Alert style
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"تاكيد" message:alertMsg preferredStyle:UIAlertControllerStyleAlert];
+        
+        UIAlertAction *doAction = [UIAlertAction actionWithTitle:@"نعم" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [self saveDetectedLocation];
+        }];
+        
+        
+        UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"لا" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        }];
+        
+        // Add actions to the controller so they will appear
+        [alert addAction:doNothingAction];
+        [alert addAction:doAction];
+        
+        // Finally present the action
+        [self presentViewController:alert animated:YES completion:nil];
+
+    }
+}
+-(void)saveDetectedLocation
+{
+    NSString *locationDetails = [NSString stringWithFormat: @"%@-%@",detectedCountry,detectedCity];
+    [userDefs setObject:locationDetails forKey:locationDetails];
+    City* city = (City*)[[DBManager sharedDBManager] createCity];
+    city.countryName = detectedCountry;
+    city.name = detectedCity;
+    city.weoid = countyIsoCode;
+    city.latitude = [NSNumber numberWithFloat: lastKnownLocation.coordinate.latitude];
+    city.longitude = [NSNumber numberWithFloat: lastKnownLocation.coordinate.longitude];
+    
+    [[DBManager sharedDBManager] saveCity:city];
+    [[DBManager sharedDBManager] addCityToPreferences:city];
+    
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 1)
+	{
+        [self saveDetectedLocation];
+    }
+}
+
+
+
 //if location detetcion failed
 - (void)locationManager:(CLLocationManager *)manager
        didFailWithError:(NSError *)error
 {
-    UIAlertView *myAlert = [[UIAlertView alloc]
+    if ([[iosVersion objectAtIndex:0] intValue] >= 8)
+    {
+        // Alert style
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"خطأ في تحديد الموقع"  message:@"لقد تعذر تحديد موقعك. يمكنك استخدام خاصية البحث" preferredStyle:UIAlertControllerStyleAlert];
+   
+        
+        UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"متابعة" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        }];
+    
+        // Add actions to the controller so they will appear
+        [alert addAction:doNothingAction];
+    
+        // Finally present the action
+        [self presentViewController:alert animated:YES completion:nil];
+    }
+    else
+    {
+        UIAlertView *myAlert = [[UIAlertView alloc]
                             initWithTitle:@"خطأ في تحديد الموقع"  message:@"لقد تعذر تحديد موقعك. يمكنك استخدام خاصية البحث"
                             delegate:self
                             cancelButtonTitle:@"متابعة"
                             otherButtonTitles:nil];
-    [myAlert show];
+    
+        [myAlert show];
+        
+    }
     
     [self stopProgressHud];
 
@@ -192,21 +356,37 @@ static WeatherLocationController *shared;
 -(void)loadCityWeatherData:(City*)city
 {
     currentCity = city;
-    latestWoeId = city.weoid;
-
     [self showProgressHud];
-    [self loadWeatherData:city.weoid];
+    
+    if([city.weoid rangeOfCharacterFromSet:[[NSCharacterSet decimalDigitCharacterSet] invertedSet]].location == NSNotFound)
+    {
+        latestWoeId = city.weoid;
+        [self loadWeatherData:city.weoid];
+    }
+    else
+    {
+        latestWoeId = nil;
+        detectedCountry  = city.countryName;
+        detectedCity = city.name;
+        
+        NSString *countyIsoCode = city.weoid;
+        
+        detectedCityData = [NSString stringWithFormat:@"isoCode=%@&lat=%f&lon=%f",countyIsoCode,[city.latitude floatValue],[city.longitude floatValue]
+                            ];
+        
+        [self  loadDetectedCityWeather];
+    }
 }
 
 -(void)loadWeatherData:(NSString*)weoid
 {
-    currentTemperature =[dbManager getTemperature:currentCity];
+    currentTemperature =[[DBManager sharedDBManager] getTemperature:currentCity];
 
     XmlParser *xmlParser = [[XmlParser alloc] init];
     
     xmlParser.temp = currentTemperature;
     xmlParser.targetURL = [    NSURL URLWithString:[NSString stringWithFormat:@"%@%@" ,WEATHER_GRAPPER_PROXY, weoid]];
-
+    
     [self.todayBtn setSelected:YES];
     [self.fiveDaysBtn setSelected:NO];
 
@@ -218,7 +398,7 @@ static WeatherLocationController *shared;
 
 -(void)loadDetectedCityWeather
 {
-    currentTemperature =[dbManager getTemperature:currentCity];
+    currentTemperature =[[DBManager sharedDBManager] getTemperature:currentCity];
     
     XmlParser *xmlParser = [[XmlParser alloc] init];
     
@@ -258,19 +438,37 @@ static WeatherLocationController *shared;
 
     if(temp==nil)
     {
+        if ([[iosVersion objectAtIndex:0] intValue] >= 8)
+        {
+            // Alert style
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"خطأ"   message:@"عذرا، لقد تعذر الحصول على تحديث لهذه المدينة.يمكنك استخدامك خاصية البحث للبحث عن مدينتك" preferredStyle:UIAlertControllerStyleAlert];
+            
+            
+            UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"متابعة" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            }];
+            
+            // Add actions to the controller so they will appear
+            [alert addAction:doNothingAction];
+            
+            // Finally present the action
+            [self presentViewController:alert animated:YES completion:nil];
+        }
+        else
+        {
         
         UIAlertView *myAlert = [[UIAlertView alloc]
                                 initWithTitle:@"خطأ"  message:@"عذرا، لقد تعذر الحصول على تحديث لهذه المدينة.يمكنك استخدامك خاصية البحث للبحث عن مدينتك"	delegate:self
 								cancelButtonTitle:@"متابعة"
 								otherButtonTitles:nil];
         [myAlert show];
+        }
     }
     else
     {
 
     currentTemperature.updateTime =  [self getCurrentLocalDateTime];
     if([self isOfflineSupportEnabled])
-        [dbManager saveTemperature:currentTemperature ];
+        [[DBManager sharedDBManager] saveTemperature:currentTemperature ];
 
     
     //Today's data
@@ -287,75 +485,90 @@ static WeatherLocationController *shared;
     self.pressureLbl.text = [NSString stringWithFormat:@"%@ مللي بار", currentTemperature.pressure];
     self.sunriseLbl.text = currentTemperature.sunRise;
     self.sundownLbl.text = currentTemperature.sunSet;
-    self.currentIconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"large%@.png",[self getConditionIcon:currentTemperature.code dayIndicator:currentTemperature.dayNight]]];//TODO:
+    self.currentIconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"large%@%@.png",[self getConditionIcon:currentTemperature.code dayIndicator:currentTemperature.dayNight],imagesPostfix]];//TODO:
   
     //Day1 Data
 
     self.day1DescLbl.text=      [self getConditionDesription:@"d" conditionCode:currentTemperature.day1.code];
-    self.day1IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@.png",[self getConditionIcon:currentTemperature.day1.code dayIndicator:nil]]];//TODO:
+    self.day1IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@%@.png",[self getConditionIcon:currentTemperature.day1.code dayIndicator:nil],imagesPostfix]];//TODO:
     self.day1MaxLbl.text = [currentTemperature.day1.high stringValue];
     self.day1MinLbl.text = [currentTemperature.day1.low stringValue];
 
     //Day2 Data
     self.day2DescLbl.text =   [self getConditionDesription:@"d" conditionCode:currentTemperature.day2.code];
-    self.day2IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@.png",[self getConditionIcon:currentTemperature.day2.code dayIndicator:nil]]];//TODO:
+    self.day2IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@%@.png",[self getConditionIcon:currentTemperature.day2.code dayIndicator:nil],imagesPostfix]];//TODO:
     self.day2MaxLbl.text = [currentTemperature.day2.high stringValue];
     self.day2MinLbl.text = [currentTemperature.day2.low stringValue];
 
 
     //Day3 Data
     self.day3DescLbl.text=   [self getConditionDesription:@"d" conditionCode:currentTemperature.day3.code];
-    self.day3IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@.png",[self getConditionIcon:currentTemperature.day3.code dayIndicator:nil]]];//TODO:
+    self.day3IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@%@.png",[self getConditionIcon:currentTemperature.day3.code dayIndicator:nil],imagesPostfix]];//TODO:
     self.day3MaxLbl.text = [currentTemperature.day3.high stringValue];
     self.day3MinLbl.text = [currentTemperature.day3.low stringValue];
     
     int day3 = [self getWeekDay:currentTemperature.day3.day];
     
-    self.day3Img.image = [UIImage imageNamed: [NSString stringWithFormat:@"%d.png",day3]];
+    self.day3Img.image = [UIImage imageNamed: [NSString stringWithFormat:@"%d%@.png",day3,imagesPostfix]];
     
     //Day4 Data
     self.day4DescLbl.text=   [self getConditionDesription:@"d" conditionCode:currentTemperature.day4.code];
-    self.day4IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@.png",[self getConditionIcon:currentTemperature.day4.code dayIndicator:nil]]];//TODO:
+    self.day4IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@%@.png",[self getConditionIcon:currentTemperature.day4.code dayIndicator:nil],imagesPostfix]];//TODO:
     self.day4MaxLbl.text = [currentTemperature.day4.high stringValue];
     self.day4MinLbl.text = [currentTemperature.day4.low stringValue];
     
     int day4 = [self getNextDay:day3];
-    self.day4Img.image = [UIImage imageNamed: [NSString stringWithFormat:@"%d.png",day4]];
+    self.day4Img.image = [UIImage imageNamed: [NSString stringWithFormat:@"%d%@.png",day4,imagesPostfix]];
 
     //Day5 Data
     self.day5DescLbl.text=   [self getConditionDesription:@"d" conditionCode:currentTemperature.day5.code];
-    self.day5IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@.png",[self getConditionIcon:currentTemperature.day5.code dayIndicator:nil]]];//TODO:
+    self.day5IconImg.image = [UIImage imageNamed:[NSString stringWithFormat: @"small%@%@.png",[self getConditionIcon:currentTemperature.day5.code dayIndicator:nil],imagesPostfix]];//TODO:
     self.day5MaxLbl.text = [currentTemperature.day5.high stringValue];
     self.day5MinLbl.text = [currentTemperature.day5.low stringValue];
     
     int day5 =  [self getNextDay:day4];
-    self.day5Img.image = [UIImage imageNamed: [NSString stringWithFormat:@"%d.png",day5]];
+    self.day5Img.image = [UIImage imageNamed: [NSString stringWithFormat:@"%d%@.png",day5,imagesPostfix]];
+        
+        if(currentTemperature.city!=nil)
+        {
+            self.cityLbl.text= currentCity.name;
+            self.countryLbl.text = currentCity.countryName;
+            
+        }
+        else
+        {
+            self.cityLbl.text= detectedCity;
+            self.countryLbl.text = detectedCountry;
+        }
+        NSString *currentTime = [self getCurrentLocalDateTime];
+        
+        self.currentTimeLbl.text = currentTime;
+
+        
+     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone)
+     {
     
-    [self.todayView setHidden:NO];
-    [self.forecastView setHidden:YES];
+         [self.todayView setHidden:NO];
+         [self.forecastView setHidden:YES];
     
-    [self.todayBtn setSelected:YES];
-    [self.fiveDaysBtn setSelected:NO];
-    
-    if(currentTemperature.city!=nil)
-    {
-        self.cityLbl.text= currentCity.name;
-        self.countryLbl.text = currentCity.countryName;
-        self.forecastCityLbl.text= currentCity.name;
-        self.forecastCountryLbl.text = currentCity.countryName;
+         [self.todayBtn setSelected:YES];
+         [self.fiveDaysBtn setSelected:NO];
+         
+         if(currentTemperature.city!=nil)
+         {
+             self.forecastCityLbl.text= currentCity.name;
+             self.forecastCountryLbl.text = currentCity.countryName;
+             
+         }
+         else
+         {
+             self.forecastCityLbl.text= detectedCity;
+             self.forecastCountryLbl.text = detectedCountry;
+         }
+         self.forecastTimeLbl.text = currentTime;
 
     }
-    else
-    {        
-        self.cityLbl.text= detectedCity;
-        self.countryLbl.text = detectedCountry;
-        self.forecastCityLbl.text= detectedCity;
-        self.forecastCountryLbl.text = detectedCountry;
-    }
-    NSString *currentTime = [self getCurrentLocalDateTime];
-    
-    self.forecastTimeLbl.text = currentTime;
-    self.currentTimeLbl.text = currentTime;
+        
     
     }
 }
@@ -383,12 +596,30 @@ static WeatherLocationController *shared;
 {
     if(!isOnline)
     {
+        if ([[iosVersion objectAtIndex:0] intValue] >= 8)
+        {
+            // Alert style
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"لا يوجد اتصال بالانترنت"    message:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث" preferredStyle:UIAlertControllerStyleAlert];
+            
+            
+            UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"متابعة" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            }];
+            
+            // Add actions to the controller so they will appear
+            [alert addAction:doNothingAction];
+            
+            // Finally present the action
+            [self presentViewController:alert animated:YES completion:nil];
+        }
+        else
+        {
         UIAlertView *myAlert = [[UIAlertView alloc]
                                 initWithTitle:@"لا يوجد اتصال بالانترنت"  message:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث"
                                 delegate:self
                                 cancelButtonTitle:@"متابعة"
                                 otherButtonTitles:nil];
         [myAlert show];
+        }
         return;
     }
     else if(latestWoeId!=nil)
@@ -417,7 +648,7 @@ static WeatherLocationController *shared;
 	dateFormatter.dateFormat = @"dd-MMMM";
 	[dateFormatter setTimeZone:[NSTimeZone systemTimeZone]];
 	
-	NSString * formattedDateTime = [NSString stringWithFormat:@"الساعة: %@",[timeFormatter stringFromDate:now]];
+	NSString * formattedDateTime = [NSString stringWithFormat:@"اخر تحديث: %@",[timeFormatter stringFromDate:now]];
     
 	return formattedDateTime;
 }

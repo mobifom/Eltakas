@@ -7,18 +7,15 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <MapKit/MapKit.h>
 #import "City.h"
 #import "AppDelegate.h"
 #import "MessageUI/MessageUI.h"
 #import "IpadSearchCityViewController.h"
-#import "SA_OAuthTwitterEngine.h"
-#import "SA_OAuthTwitterController.h"
 #import "MessageUI/MessageUI.h"
 #import "StatusViewController.h"
 #import "WeatherLocationController.h"
 
-@interface IpadTemperatureViewController : WeatherLocationController<UISearchBarDelegate,MKMapViewDelegate,UIPopoverControllerDelegate, UISplitViewControllerDelegate,RecentSearchesDelegate,SA_OAuthTwitterEngineDelegate, SA_OAuthTwitterControllerDelegate,MFMailComposeViewControllerDelegate,MFMessageComposeViewControllerDelegate> 
+@interface IpadTemperatureViewController : WeatherLocationController<UISearchBarDelegate,MKMapViewDelegate,UIPopoverControllerDelegate, UISplitViewControllerDelegate,RecentSearchesDelegate,MFMailComposeViewControllerDelegate,MFMessageComposeViewControllerDelegate>
 {    
     CGSize screenSize;
     
@@ -26,8 +23,7 @@
         
     
     UISearchBar *searchBar;
-    UIButton *infoBtn;
-
+    
     IpadSearchCityViewController *recentSearchesController;
     UIPopoverController *recentSearchesPopoverController;
 
@@ -37,31 +33,31 @@
     
     MFMailComposeViewController *picker;
     
-    UIBarButtonItem *countryListBtn,*facbookBarBtn,*mailBarBtn,*twitterBarBtn,*removeAdsBarBtn,*restoreRemoveAdsBarBtn;
+    UIButton *preferenceBtn,*facbookBarBtn,*mailBarBtn,*twitterBarBtn,*removeAdsBarBtn,*offlneSupportBarBtn,*aboutAppBarBtn;
     
     
     UIToolbar *toolBar;
-
-    SA_OAuthTwitterEngine *_engine;
     
 }
 
 @property(nonatomic,retain) IBOutlet  UIToolbar *toolBar;
 
 @property(nonatomic,retain) IBOutlet UISearchBar *searchBar;
-@property(nonatomic,retain)     UIBarButtonItem *countryListBtn;
-@property(nonatomic,retain)     UIBarButtonItem *facbookBarBtn;
-@property(nonatomic,retain)     UIBarButtonItem *mailBarBtn;
-@property(nonatomic,retain)     UIBarButtonItem *twitterBarBtn;
-@property(nonatomic,retain)     UIBarButtonItem *removeAdsBarBtn;
-@property(nonatomic,retain)     UIBarButtonItem *restoreRemoveAdsBarBtn;
-
-@property(nonatomic,retain) UIButton *infoBtn;
+@property(nonatomic,retain)    IBOutlet UIButton *preferenceBtn;
+@property(nonatomic,retain)   IBOutlet  UIButton *removeAdsBarBtn;
+@property(nonatomic,retain)  IBOutlet   UIButton *offlneSupportBarBtn;
+@property(nonatomic,retain)  IBOutlet   UIButton *aboutAppBarBtn;
 
 @property (strong, nonatomic) UIPopoverController *masterPopoverController;
 
+@property (strong, nonatomic) UIPopoverController *masterAboutPopoverController;
 
-@property (nonatomic, nonatomic)  IpadSearchCityViewController *recentSearchesController;
+
+
+@property(nonatomic, retain)  IpadSearchCityViewController *recentSearchesController;
+
+
+
 @property (nonatomic, retain) UIPopoverController *recentSearchesPopoverController;
 
 @property (nonatomic, retain) UIPopoverController *faceBookPopover;
@@ -72,23 +68,24 @@
 
 @property (nonatomic, retain) MFMailComposeViewController *picker;
 
-@property(nonatomic,retain)     DBManager *dbManager;
 
-
--(UIBarButtonItem *)createSquareBarButtonItemWithImage:(NSString *)imagePath  action:(SEL)actionMethod;
 
 -(void)initSearchBar;
 
--(IBAction) showCountryPopup:(id) sender;
+-(IBAction) showPreferencePopup:(id) sender;
+
+-(IBAction) showAboutAppPopup:(id) sender;
 
 - (IBAction)faceBookTapped:(id)sender;
 - (IBAction)twitterTapped:(id)sender;
 
-- (IBAction)removeAds:(id)sender;
+- (IBAction)showRemoveAds:(id)sender;
 
 
 - (IBAction)showEmailModalView:(id)sender;
 
--(void)loadCityTemperature:(City*)city;
+-(void)loadCityTemperature:(City*)city isSourceSearch:(BOOL)isSearch;
+
+- (IBAction)showBuyOfflineSupport:(id)sender;
 
 @end

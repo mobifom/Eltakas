@@ -33,7 +33,7 @@
     if([filterString length] >0) {
         NSPredicate *predicate=[NSPredicate predicateWithFormat:@"name BEGINSWITH %@", filterString];
         //NSLog(@"Predicate   =  %@  ",Tosearch);
-        [NSFetchedResultsController deleteCacheWithName:@"CityList"];
+        [NSFetchedResultsController deleteCacheWithName:@"RootSearch"];
         
         searchKeyWord = filterString;
         
@@ -41,7 +41,7 @@
     }
     else
     {
-        [NSFetchedResultsController deleteCacheWithName:@"CityList"];
+        [NSFetchedResultsController deleteCacheWithName:@"RootSearch"];
         return;
         //[fetchedResultsController.fetchRequest setPredicate:nil];
         
@@ -58,38 +58,12 @@
 	return;
 }
 
-
--(void) searchBar:(UISearchBar *) searchBar textDidChange:(NSString *) Tosearch{
-    if([[searchBar text] length] >0) {
-        NSPredicate *predicate=[NSPredicate predicateWithFormat:@"name BEGINSWITH %@", [searchBar text]];
-        //NSLog(@"Predicate   =  %@  ",Tosearch);
-        [NSFetchedResultsController deleteCacheWithName:@"RootSearch"];
-        
-        [fetchedResultsController.fetchRequest setPredicate:predicate];
-    }
-    else
-    {
-        [NSFetchedResultsController deleteCacheWithName:@"RootSearch"];
-        return;
-        //[fetchedResultsController.fetchRequest setPredicate:nil];
-        
-    }
-    NSError *error = nil;
-
-    if (![[self fetchedResultsController] performFetch:&error])
-    {
-        // Handle error
-        NSLog(@"Unresolved error %@, %@", error, [error userInfo]); exit(-1); // Fail
-    }
-	
-    [self.tableView reloadData];
-	
-	return;
-}
 
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+    self.navigationController.navigationBarHidden=YES;
+
     self.tableView.hidden=NO;
     [self.tableView reloadData];
 
@@ -97,7 +71,9 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.contentSizeForViewInPopover = CGSizeMake(300.0, 330.0);
+    self.navigationController.navigationBarHidden=YES;
+
+    self.contentSizeForViewInPopover = CGSizeMake(300.0, 320.0);
 
 //    [self initAdsView];
     
@@ -152,7 +128,7 @@
     UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     if (cell == nil) {
 		
-		NSInteger row = [indexPath row];
+		//NSInteger row = [indexPath row];
         
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
 		
@@ -213,6 +189,9 @@
      
     if([[DBManager sharedDBManager] isCityInPreferences:latestSelectedCity]==NO)
     {
+        
+        [self displayAlert:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name]];
+        /*
         UIAlertView *alert = [[UIAlertView alloc] init];
         [alert setTitle:@"تاكيد"];
         [alert setMessage:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name]];
@@ -220,10 +199,53 @@
         [alert addButtonWithTitle:@"لا"];
         [alert addButtonWithTitle:@"نعم"];
         [alert show];
+         */
     }
     else
-        [[self getApplicationDelegate].ipadTemperatureViewController loadCityTemperature:latestSelectedCity];
+    {
+        [[self getApplicationDelegate].ipadTemperatureViewController loadCityTemperature:latestSelectedCity isSourceSearch:YES];
+        
+    }
 
+}
+
+-(void)displayAlert:(NSString*)alertMsg{
+    
+    if ([[iosVersion objectAtIndex:0] intValue] < 8) {
+        
+        UIAlertView *_alertView = [[UIAlertView alloc] init];
+        [_alertView setMessage:alertMsg];
+        [_alertView setTitle:@"تاكيد"];
+        [_alertView setMessage:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name]];
+        [_alertView setDelegate:self];
+        [_alertView addButtonWithTitle:@"لا"];
+        [_alertView addButtonWithTitle:@"نعم"];
+        [_alertView setTag:701];
+        [_alertView show];
+    }
+    else{
+        
+        // Alert style
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"تاكيد" message:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name] preferredStyle:UIAlertControllerStyleAlert];
+        
+        UIAlertAction *doAction = [UIAlertAction actionWithTitle:@"نعم" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [[DBManager sharedDBManager] addCityToPreferences:latestSelectedCity];
+            [[self getApplicationDelegate].ipadTemperatureViewController loadCityTemperature:latestSelectedCity isSourceSearch:YES];        }];
+        
+        
+        UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"لا" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [[self getApplicationDelegate].ipadTemperatureViewController loadCityTemperature:latestSelectedCity isSourceSearch:YES];        }];
+            
+        
+        // Add actions to the controller so they will appear
+        [alert addAction:doNothingAction];
+        [alert addAction:doAction];
+        
+        // Finally present the action
+        [self presentViewController:alert animated:YES completion:nil];
+
+       
+    }
 }
 
 
@@ -235,7 +257,7 @@
   //      NSLog(@"Add city to preferences %@",latestSelectedCity.weoid);
 
 	}
-    [[self getApplicationDelegate].ipadTemperatureViewController loadCityTemperature:latestSelectedCity];
+    [[self getApplicationDelegate].ipadTemperatureViewController loadCityTemperature:latestSelectedCity isSourceSearch:YES];
 }
 
 #pragma mark -

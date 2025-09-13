@@ -10,6 +10,9 @@
 		<string>com.mobifom.eltakasShow.offlineSupport</string>
 	</array>
 	<key>Subscriptions</key>
-	<dict/>
+	<dict>
+		<key>com.steinlogic.iap6test.autorenew</key>
+		<integer>7</integer>
+	</dict>
 </dict>
 </plist>

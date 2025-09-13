@@ -7,14 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "SA_OAuthTwitterEngine.h"
-#import "SA_OAuthTwitterController.h"
 #import "MessageUI/MessageUI.h"
 
 
-@interface AboutViewController : UIViewController <SA_OAuthTwitterEngineDelegate, SA_OAuthTwitterControllerDelegate,MFMailComposeViewControllerDelegate,MFMessageComposeViewControllerDelegate,UINavigationControllerDelegate> {
+@interface AboutViewController : UIViewController <MFMailComposeViewControllerDelegate,MFMessageComposeViewControllerDelegate,UINavigationControllerDelegate> {
     
-	SA_OAuthTwitterEngine *_engine;
 	UIViewController *controller;
 	
 }

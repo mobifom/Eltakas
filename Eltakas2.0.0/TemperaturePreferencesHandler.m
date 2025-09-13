@@ -408,6 +408,17 @@
 		return (dayIndex+requiredIndex)%7;
 	
 }
+-(BOOL)isCurrentLocationInFavourite
+{
+    if([userDefs objectForKey:DETECTED_USER_LOCATION]==nil)
+        return NO;
+    else
+        return YES;
+}
+-(NSString*) getUserCurrentLocationDetails
+{
+    return [userDefs objectForKey:DETECTED_USER_LOCATION];
+}
 
 - (void)dealloc {
 	[eltakasAppDelegate release];

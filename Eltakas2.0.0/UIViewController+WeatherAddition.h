@@ -11,9 +11,13 @@
 #import "CustomTabBarItem.h"
 #import "MKStoreManager.h"
 #import "MBProgressHUD.h"
+@import GoogleMobileAds;
+//#import "MPAdView.h"
+//#import "MPInterstitialAdController.h"
 
 
-@interface  UIViewController(WeatherAddition)<MBProgressHUDDelegate> 
+@interface  UIViewController(WeatherAddition)<MBProgressHUDDelegate,GADInterstitialDelegate>
+
 
 -(void) initTabBarItem:(NSString*)defaultImage selectedImage:(NSString*)activeImage;
 -(void) initAdsView;
@@ -35,5 +39,13 @@
 -(NSManagedObjectContext*) getManagedObjectContext;
 
 - (IBAction)restorePurashedPressed:(id)sender;
+
+-(void)saveDeviceOnServer:(NSString*)deviceToken;
+
+- (void)initializeInterstitial;
+
+-(void)displayInfoAlert:(NSString*)header alertBody:(NSString*)body alertButton:(NSString*)button;
+
+@property (nonatomic,retain)  GADInterstitial* interstitial;
 
 @end

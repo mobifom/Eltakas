@@ -37,7 +37,9 @@ static DBManager* _sharedDBManager = nil;
     NSEntityDescription *day5Entity = [NSEntityDescription insertNewObjectForEntityForName:@"DayTemperature" inManagedObjectContext:managedObjectContext];
 
     NSError *error = nil;
-    [self.managedObjectContext save:&error];
+    if(isOfflineSupport == YES){
+        [self.managedObjectContext save:&error];
+    }
 
     ((Temperature*)tempEntity).day1 = (DayTemperature*)day1Entity;
     ((Temperature*)tempEntity).day2 = (DayTemperature*)day2Entity;
@@ -47,6 +49,21 @@ static DBManager* _sharedDBManager = nil;
     
     return tempEntity;
 }
+
+-(NSEntityDescription*)createCity
+{
+    
+    NSEntityDescription *cityEntity = [NSEntityDescription insertNewObjectForEntityForName:@"City"  inManagedObjectContext:managedObjectContext];
+    
+//    ((City*)cityEntity).temperature = nil;
+    
+//    NSError *error = nil;
+  //  [self.managedObjectContext save:&error];
+    
+    return cityEntity;
+}
+
+
 
 -(Temperature*)getTemperature:(City*)city
 {
@@ -232,5 +249,17 @@ static DBManager* _sharedDBManager = nil;
     }
 }
 
+-(void)saveCity:(City*)city
+{
+    if(city!=nil)
+    {
+            NSError *error = nil;
+            if (![self.managedObjectContext save:&error]) {
+                NSLog(@"Unresolved error %@, %@", error, [error userInfo]);
+                //  abort();
+            }
+    }
+
+}
 
 @end

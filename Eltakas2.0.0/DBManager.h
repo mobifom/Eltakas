@@ -28,6 +28,8 @@
 +(DBManager*)sharedDBManager;
 
 
+-(NSEntityDescription*)createCity;
+-(void)saveCity:(City*)city ;
 -(void)saveTemperature:(Temperature*)temp ;
 
 

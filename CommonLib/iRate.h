@@ -1,15 +1,14 @@
 //
 //  iRate.h
 //
-//  Version 1.4.9
+//  Version 1.11.3
 //
 //  Created by Nick Lockwood on 26/01/2011.
 //  Copyright 2011 Charcoal Design
 //
 //  Distributed under the permissive zlib license
-//  Get the latest version from either of these locations:
+//  Get the latest version from here:
 //
-//  http://charcoaldesign.co.uk/source/cocoa#irate
 //  https://github.com/nicklockwood/iRate
 //
 //  This software is provided 'as-is', without any express or implied
@@ -31,61 +30,60 @@
 //  3. This notice may not be removed or altered from any source distribution.
 //
 
-//
-//  ARC Helper
-//
-//  Version 2.1
-//
-//  Created by Nick Lockwood on 05/01/2012.
-//  Copyright 2012 Charcoal Design
-//
-//  Distributed under the permissive zlib license
-//  Get the latest version from here:
-//
-//  https://gist.github.com/1563325
-//
 
-#ifndef ah_retain
-#if __has_feature(objc_arc)
-#define ah_retain self
-#define ah_dealloc self
-#define release self
-#define autorelease self
-#else
-#define ah_retain retain
-#define ah_dealloc dealloc
-#define __bridge
-#endif
-#endif
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wobjc-missing-property-synthesis"
 
-//  Weak delegate support
 
-#ifndef ah_weak
 #import <Availability.h>
-#if (__has_feature(objc_arc)) && \
-((defined __IPHONE_OS_VERSION_MIN_REQUIRED && \
-__IPHONE_OS_VERSION_MIN_REQUIRED >= __IPHONE_5_0) || \
-(defined __MAC_OS_X_VERSION_MIN_REQUIRED && \
-__MAC_OS_X_VERSION_MIN_REQUIRED > __MAC_10_7))
-#define ah_weak weak
-#define __ah_weak __weak
+#undef weak_delegate
+#if __has_feature(objc_arc_weak) && \
+(TARGET_OS_IPHONE || __MAC_OS_X_VERSION_MIN_REQUIRED >= __MAC_10_8)
+#define weak_delegate weak
 #else
-#define ah_weak unsafe_unretained
-#define __ah_weak __unsafe_unretained
-#endif
+#define weak_delegate unsafe_unretained
 #endif
 
-//  ARC Helper ends
 
-
-#ifdef __IPHONE_OS_VERSION_MAX_ALLOWED
+#import <TargetConditionals.h>
+#if TARGET_OS_IPHONE
 #import <UIKit/UIKit.h>
+#define IRATE_EXTERN UIKIT_EXTERN
 #else
 #import <Cocoa/Cocoa.h>
+#define IRATE_EXTERN APPKIT_EXTERN
 #endif
 
 
-extern NSString *const iRateAppStoreGenreGame;
+IRATE_EXTERN NSUInteger const iRateAppStoreGameGenreID;
+IRATE_EXTERN NSString *const iRateErrorDomain;
+
+//localisation string keys
+IRATE_EXTERN NSString *const iRateMessageTitleKey; //iRateMessageTitle
+IRATE_EXTERN NSString *const iRateAppMessageKey; //iRateAppMessage
+IRATE_EXTERN NSString *const iRateGameMessageKey; //iRateGameMessage
+IRATE_EXTERN NSString *const iRateUpdateMessageKey; //iRateUpdateMessage
+IRATE_EXTERN NSString *const iRateCancelButtonKey; //iRateCancelButton
+IRATE_EXTERN NSString *const iRateRemindButtonKey; //iRateRemindButton
+IRATE_EXTERN NSString *const iRateRateButtonKey; //iRateRateButton
+
+//notification keys
+IRATE_EXTERN NSString *const iRateCouldNotConnectToAppStore;
+IRATE_EXTERN NSString *const iRateDidDetectAppUpdate;
+IRATE_EXTERN NSString *const iRateDidPromptForRating;
+IRATE_EXTERN NSString *const iRateUserDidAttemptToRateApp;
+IRATE_EXTERN NSString *const iRateUserDidDeclineToRateApp;
+IRATE_EXTERN NSString *const iRateUserDidRequestReminderToRateApp;
+IRATE_EXTERN NSString *const iRateDidOpenAppStore;
+
+
+typedef NS_ENUM(NSUInteger, iRateErrorCode)
+{
+    iRateErrorBundleIdDoesNotMatchAppStore = 1,
+    iRateErrorApplicationNotFoundOnAppStore,
+    iRateErrorApplicationIsNotLatestVersion,
+    iRateErrorCouldNotOpenRatingPageURL
+};
 
 
 @protocol iRateDelegate <NSObject>
@@ -94,47 +92,17 @@ extern NSString *const iRateAppStoreGenreGame;
 - (void)iRateCouldNotConnectToAppStore:(NSError *)error;
 - (void)iRateDidDetectAppUpdate;
 - (BOOL)iRateShouldPromptForRating;
+- (void)iRateDidPromptForRating;
 - (void)iRateUserDidAttemptToRateApp;
 - (void)iRateUserDidDeclineToRateApp;
 - (void)iRateUserDidRequestReminderToRateApp;
+- (BOOL)iRateShouldOpenAppStore;
+- (void)iRateDidOpenAppStore;
 
 @end
 
 
 @interface iRate : NSObject
-
-//required for 32-bit Macs
-#ifdef __i386
-{
-@private
-    
-    NSUInteger _appStoreID;
-    NSString *_appStoreGenre;
-    NSString *_appStoreCountry;
-    NSString *_applicationName;
-    NSString *_applicationVersion;
-    NSString *_applicationBundleID;
-    NSUInteger _usesUntilPrompt;
-    NSUInteger _eventsUntilPrompt;
-    float _daysUntilPrompt;
-    float _remindPeriod;
-    NSString *_messageTitle;
-    NSString *_message;
-    NSString *_cancelButtonLabel;
-    NSString *_remindButtonLabel;
-    NSString *_rateButtonLabel;
-    NSURL *_ratingsURL;
-    BOOL _disableAlertViewResizing;
-    BOOL _onlyPromptIfLatestVersion;
-    BOOL _onlyPromptIfMainWindowIsAvailable;
-    BOOL _promptAtLaunch;
-    BOOL _debug;
-    id<iRateDelegate> __ah_weak _delegate;
-    id _visibleAlert;
-    int _previousOrientation;
-    BOOL _currentlyChecking;
-}
-#endif
 
 + (iRate *)sharedInstance;
 
@@ -143,7 +111,7 @@ extern NSString *const iRateAppStoreGenreGame;
 @property (nonatomic, assign) NSUInteger appStoreID;
 
 //application details - these are set automatically
-@property (nonatomic, copy) NSString *appStoreGenre;
+@property (nonatomic, assign) NSUInteger appStoreGenreID;
 @property (nonatomic, copy) NSString *appStoreCountry;
 @property (nonatomic, copy) NSString *applicationName;
 @property (nonatomic, copy) NSString *applicationVersion;
@@ -153,21 +121,26 @@ extern NSString *const iRateAppStoreGenreGame;
 @property (nonatomic, assign) NSUInteger usesUntilPrompt;
 @property (nonatomic, assign) NSUInteger eventsUntilPrompt;
 @property (nonatomic, assign) float daysUntilPrompt;
+@property (nonatomic, assign) float usesPerWeekForPrompt;
 @property (nonatomic, assign) float remindPeriod;
 
-//message text, you may wish to customise these, e.g. for localisation
+//message text, you may wish to customise these
 @property (nonatomic, copy) NSString *messageTitle;
 @property (nonatomic, copy) NSString *message;
+@property (nonatomic, copy) NSString *updateMessage;
 @property (nonatomic, copy) NSString *cancelButtonLabel;
 @property (nonatomic, copy) NSString *remindButtonLabel;
 @property (nonatomic, copy) NSString *rateButtonLabel;
 
 //debugging and prompt overrides
-@property (nonatomic, assign) BOOL disableAlertViewResizing;
+@property (nonatomic, assign) BOOL useUIAlertControllerIfAvailable;
+@property (nonatomic, assign) BOOL useAllAvailableLanguages;
+@property (nonatomic, assign) BOOL promptForNewVersionIfUserRated;
 @property (nonatomic, assign) BOOL onlyPromptIfLatestVersion;
 @property (nonatomic, assign) BOOL onlyPromptIfMainWindowIsAvailable;
 @property (nonatomic, assign) BOOL promptAtLaunch;
-@property (nonatomic, assign) BOOL debug;
+@property (nonatomic, assign) BOOL verboseLogging;
+@property (nonatomic, assign) BOOL previewMode;
 
 //advanced properties for implementing custom behaviour
 @property (nonatomic, strong) NSURL *ratingsURL;
@@ -175,15 +148,22 @@ extern NSString *const iRateAppStoreGenreGame;
 @property (nonatomic, strong) NSDate *lastReminded;
 @property (nonatomic, assign) NSUInteger usesCount;
 @property (nonatomic, assign) NSUInteger eventCount;
+@property (nonatomic, readonly) float usesPerWeek;
 @property (nonatomic, assign) BOOL declinedThisVersion;
+@property (nonatomic, readonly) BOOL declinedAnyVersion;
 @property (nonatomic, assign) BOOL ratedThisVersion;
-@property (nonatomic, ah_weak) id<iRateDelegate> delegate;
+@property (nonatomic, readonly) BOOL ratedAnyVersion;
+@property (nonatomic, weak_delegate) id<iRateDelegate> delegate;
 
 //manually control behaviour
 - (BOOL)shouldPromptForRating;
 - (void)promptForRating;
 - (void)promptIfNetworkAvailable;
+- (void)promptIfAllCriteriaMet;
 - (void)openRatingsPageInAppStore;
 - (void)logEvent:(BOOL)deferPrompt;
 
 @end
+
+
+#pragma clang diagnostic pop

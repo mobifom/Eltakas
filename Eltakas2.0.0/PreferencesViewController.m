@@ -19,6 +19,20 @@
 #pragma mark View lifecycle
 
 
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    if(IS_IPHONE5)
+    {
+        self = [super initWithNibName:@"PreferencesViewController_I5" bundle:nibBundleOrNil];
+    }
+    else
+        self = [super initWithNibName:@"PreferencesViewController" bundle:nibBundleOrNil];
+
+    return self;
+}
+
+
+
 - (void)viewDidLoad {
     [super viewDidLoad];
     
@@ -30,7 +44,9 @@
 
 	//init ads
 	NSError *error;
-	
+   
+    self.tableView.tag = tableTagId;
+    
     if (![[self fetchedResultsController] performFetch:&error]) {
 		
         // Update to handle the error appropriately.
@@ -44,7 +60,21 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    if(isOnline&&[self isOfflineSupportEnabled])
+    
+    if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 7) {
+        if(IS_IPHONE5)
+        {
+            self.view.frame = CGRectMake(0,0,320,500);
+        }
+        else
+        {
+           self.view.frame = CGRectMake(0,0,320,412);
+        }
+        
+    }
+
+    
+    if(isOnline||[self isOfflineSupportEnabled])
         [self.tableView reloadData];
 }
 
@@ -243,7 +273,7 @@
 	    return fetchedResultsController;
 	}
 	
-	self.fetchedResultsController = [iphoneContainerController.dbManager preparePreferencesFetchedResultsController];
+	self.fetchedResultsController = [[DBManager sharedDBManager] preparePreferencesFetchedResultsController];
     fetchedResultsController.delegate = self;
 
 //    self.tableView.editing = YES;
@@ -286,6 +316,12 @@
 
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
 {
+//    if([indexPath row]==1 &&[super isCurrentLocationInFavourite])
+  //  {
+            //
+    //}
+//    else
+    {
 	NSManagedObject *managedObject = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	
 	City *city = (City*)[managedObject valueForKey:@"city"] ;
@@ -317,10 +353,9 @@
 		cell.backgroundView =  [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"odd.png"]];
 	}
 	
-	
+	}
     //	NSLog(@"%@",cell.textLabel.text);
     
 }
-
 
 @end

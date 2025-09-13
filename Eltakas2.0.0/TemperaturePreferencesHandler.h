@@ -33,4 +33,8 @@
 -(void)loadCitiesTemperature:(NSArray*)citiesArray;
 -(int)getWeekDay:(NSString*) day  nextIndex:(int) requiredIndex;
 
+-(BOOL)isCurrentLocationInFavourite;
+-(NSString*) getUserCurrentLocationDetails;
+
+
 @end

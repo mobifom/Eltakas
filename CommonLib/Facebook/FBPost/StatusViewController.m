@@ -86,8 +86,8 @@
 	backAppButton=nil;
 
 	
-	self.title = @"الطقس";
-    //    self.txtView.text=sharingText;
+	self.title = @"الطقس العربى";
+    self.txtView.text=sharingText;
 
 	UIBarButtonItem *btnPost = [[UIBarButtonItem alloc] initWithTitle:@"Post" style:UIBarButtonItemStyleBordered 
 															   target:self action:@selector(btnPostPress:)];

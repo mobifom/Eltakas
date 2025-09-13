@@ -15,10 +15,8 @@
 {
     CustomUITabBarController *tabBarController;
     TemperatureController *temperatureController;
-    DBManager *dbManager;
 }
 @property(nonatomic,retain) IBOutlet   CustomUITabBarController *tabBarController;
 @property(nonatomic,retain)    TemperatureController *temperatureController;
-@property(nonatomic,retain)     DBManager *dbManager;
 -(void)loadCityTemperature:(City*)city;
 @end

@@ -12,7 +12,7 @@
 #import "AboutViewController.h"
 
 @implementation IphoneContainerController
-@synthesize tabBarController,temperatureController,dbManager;
+@synthesize tabBarController,temperatureController;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -53,7 +53,6 @@
     
     
      temperatureController = [[TemperatureController alloc]init];
-    temperatureController.dbManager = self.dbManager;
   //  [mapViewController initTabBarItem:@"map" selectedImage:@"map-active"];
 
     SearchCityViewController *searchCityViewController = [[SearchCityViewController alloc]init];
@@ -92,12 +91,31 @@
 {
     if(!isOnline&&([self isOfflineSupportEnabled]==NO||city.temperature==nil))
     {
+        if ([[iosVersion objectAtIndex:0] intValue] >= 8)
+        {
+            // Alert style
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"لا يوجد اتصال بالانترنت"    message:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث" preferredStyle:UIAlertControllerStyleAlert];
+            
+            
+            UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"متابعة" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            }];
+            
+            // Add actions to the controller so they will appear
+            [alert addAction:doNothingAction];
+            
+            // Finally present the action
+            [self presentViewController:alert animated:YES completion:nil];
+        }
+        else
+        {
+            
         UIAlertView *myAlert = [[UIAlertView alloc]
 								initWithTitle:@"لا يوجد اتصال بالانترنت"  message:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث"
 								delegate:self
 								cancelButtonTitle:@"متابعة"
 								otherButtonTitles:nil];
 		[myAlert show];
+        }
     }
     else{
         

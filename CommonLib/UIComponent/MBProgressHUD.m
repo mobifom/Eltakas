@@ -641,7 +641,7 @@
 	NSInteger degrees = 0;
 	
 	// Stay in sync with the superview
-	if (self.superview) {
+	if (self.superview!=nil &&self.superview) {
 		self.bounds = self.superview.bounds;
 		[self setNeedsDisplay];
 	}

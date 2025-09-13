@@ -7,17 +7,27 @@
 //
 
 #import "AppDelegate.h"
-#import "IphoneContainerController.h"
 #import "MKStoreManager.h"
 #import "Flurry.h"
-
+#include <sqlite3.h>
+#import "iRate.h"
 
 @implementation AppDelegate
 
 @synthesize managedObjectContext = _managedObjectContext;
 @synthesize managedObjectModel = _managedObjectModel;
 @synthesize persistentStoreCoordinator = _persistentStoreCoordinator;
-@synthesize navigationController,ipadTemperatureViewController;
+@synthesize navigationController,ipadTemperatureViewController,iphoneContainerController,applicationRef;
+
++ (void)initialize
+{
+    //configure iRate
+    [iRate sharedInstance].daysUntilPrompt = 5;//5
+    [iRate sharedInstance].usesUntilPrompt = 10;//10
+    [iRate sharedInstance].previewMode = NO;
+    [iRate sharedInstance].useUIAlertControllerIfAvailable = YES;
+    
+}
 
 
 
@@ -25,25 +35,55 @@ void uncaughtExceptionHandler(NSException *exception) {
     [Flurry logError:@"Uncaught" message:@"Crash!" exception:exception];
 }
 
+
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     
      IS_IPHONE5 = ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON );
     
-    
+     iosVersion = [[UIDevice currentDevice].systemVersion componentsSeparatedByString:@"."];
+
     
     
     NSSetUncaughtExceptionHandler(&uncaughtExceptionHandler);
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone)
+    {
         [Flurry startSession:FLURRY_IPHONE_KEY];
+        imagesPostfix=@"";
+        if (IS_IPHONE5) {
+            deviceType = @"IPHONE5";
+        }
+        else
+            deviceType = @"IPHONE";
+
+    }
     else
+    {
         [Flurry startSession:FLURRY_IPAD_KEY];
+        imagesPostfix=@"_ipad";
+        deviceType = @"IPAD";
+    }
+    
+    //initialize user Defaults
+     userDefs = [NSUserDefaults standardUserDefaults];
+
 
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     // Override point for customization after application launch.
     self.window.backgroundColor = [UIColor whiteColor];
     [self.window makeKeyAndVisible];
 
+    
+    
+    NSDictionary *notificationOptions = [launchOptions objectForKey:UIApplicationLaunchOptionsRemoteNotificationKey];
+	if (notificationOptions) {
+		notificationUrl = [[notificationOptions objectForKey:@"url"] stringValue];
+
+        [self performSelector:@selector(goToNotificationDetails) withObject:nil afterDelay:1.1];
+	}
+
+
+    
     //define arabic is the default language
     [[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObjects:@"ar", @"en",@"fr", nil] forKey:@"AppleLanguages"];
     
@@ -71,24 +111,7 @@ void uncaughtExceptionHandler(NSException *exception) {
             break;
         }
     }
-
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
     
-    IphoneContainerController *iphoneContainerController = [[IphoneContainerController alloc]init];
-    
-    iphoneContainerController.dbManager =[[DBManager alloc]init];
-    iphoneContainerController.dbManager.managedObjectContext = self.managedObjectContext;
-        self.navigationController = [[UINavigationController alloc] initWithRootViewController:iphoneContainerController];
-
-    }else
-    {
-        ipadTemperatureViewController = [[IpadTemperatureViewController alloc ]init];
-        ipadTemperatureViewController.dbManager =[[DBManager alloc]init];
-        ipadTemperatureViewController.dbManager.managedObjectContext = self.managedObjectContext;
-        self.navigationController = [[UINavigationController alloc] initWithRootViewController:ipadTemperatureViewController];
-
-    }
-
     //setting in app purashe flags
     if([MKStoreManager isFeaturePurchased:REMOVE_ADS_KEY])
         isAdsDisabled = YES;
@@ -99,16 +122,117 @@ void uncaughtExceptionHandler(NSException *exception) {
         isOfflineSupport = YES;
     else
         isOfflineSupport = NO;
+
+
+    [DBManager sharedDBManager].managedObjectContext = self.managedObjectContext;
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
+    
+        self.iphoneContainerController = [[IphoneContainerController alloc]init];
+        self.navigationController = [[UINavigationController alloc] initWithRootViewController:iphoneContainerController];
+        self.ipadTemperatureViewController = nil;
+    }else
+    {
+        ipadTemperatureViewController = [[IpadTemperatureViewController alloc ]init];
+        self.navigationController = [[UINavigationController alloc] initWithRootViewController:ipadTemperatureViewController];
+        self.iphoneContainerController = nil;
+    }
+
     
     
     
     self.window.rootViewController = self.navigationController;
 
-    ////////////
+	applicationRef = application;
     
-       
+    //to display interstitial after 30 seconds
+    dispatch_time_t popTime = dispatch_time(DISPATCH_TIME_NOW, delayInSeconds * NSEC_PER_SEC);
+    dispatch_after(popTime, dispatch_get_main_queue(), ^(void){
+        if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
+            
+            [iphoneContainerController initializeInterstitial];
+            
+        }else
+        {
+            [ipadTemperatureViewController initializeInterstitial];
+        }
+
+    });
+
+    [self displayApplicationScreens];
+	////////////
+    
     return YES;
 }
+-(void)displayApplicationScreens
+{
+	
+    self.window.rootViewController = self.navigationController;
+	
+    // Let the device know we want to receive push notifications
+    [[UIApplication sharedApplication]	 registerForRemoteNotificationTypes:
+     (UIRemoteNotificationTypeAlert |	  UIRemoteNotificationTypeBadge |	  UIRemoteNotificationTypeSound)];
+
+    if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 7) {
+        
+		[applicationRef setStatusBarStyle:UIStatusBarStyleBlackOpaque];
+		[applicationRef setStatusBarHidden:NO];
+        self.window.clipsToBounds =YES;
+        
+        self.window.frame =  CGRectMake(0,20,self.window.frame.size.width,self.window.frame.size.height-20);
+    }
+	
+	
+	
+	
+}
+
+//Push Notification Handling
+
+- (void)application:(UIApplication*)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData*)deviceToken
+{
+	NSLog(@"My token is: %@", deviceToken);
+    //
+   NSString *pushNotificationToken = [[[NSString stringWithFormat:@"%@", deviceToken] stringByReplacingOccurrencesOfString:@"<" withString:@""]
+                              stringByReplacingOccurrencesOfString:@">" withString:@""];
+
+    [self.navigationController saveDeviceOnServer:pushNotificationToken];
+
+   //send push notiifcation to server
+}
+
+- (void)application:(UIApplication*)application didFailToRegisterForRemoteNotificationsWithError:(NSError*)error
+{
+	NSLog(@"Failed to get token, error: %@", error);
+}
+
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo {
+    
+    for (id key in userInfo) {
+        NSLog(@"key: %@, value: %@", key, [userInfo objectForKey:key]);
+    }
+    notificationUrl = [userInfo objectForKey:@"url"];
+
+    UIAlertView *alert = [[UIAlertView alloc] initWithTitle: [userInfo objectForKey:@"headline"]
+														message:[NSString stringWithFormat:@"%@", [[userInfo objectForKey:@"aps"] objectForKey:@"alert"]]
+													   delegate:self
+											  cancelButtonTitle:@"Close"
+											  otherButtonTitles:@"View", nil];
+		[alert show];
+	}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+	if (buttonIndex != alertView.cancelButtonIndex) {
+		[self goToNotificationDetails];
+	}
+}
+
+
+- (void) goToNotificationDetails {
+// handling open the app store
+    NSLog(@"Current Url is %@",notificationUrl);
+}
+
+
 //my new methods
 
 - (void) reachabilityChanged: (NSNotification* )note
@@ -232,12 +356,19 @@ void uncaughtExceptionHandler(NSException *exception) {
     
 	if (![fileManager fileExistsAtPath:storePath]) {
 		
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Eltakas3.1.0"];
+
+        
 		NSString *defaultStorePath = [[NSBundle mainBundle] pathForResource:@"NewEltakas" ofType:@"sqlite"];
 		
 		if (defaultStorePath) {
             [fileManager copyItemAtPath:defaultStorePath toPath:storePath error:NULL];
 		}
-	}
+	} else if(![[NSUserDefaults standardUserDefaults] boolForKey:@"Eltakas3.1.0"])
+    {
+        [self updateCityMaxPK:storePath];
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Eltakas3.1.0"];
+    }
     
     NSError *error = nil;
     _persistentStoreCoordinator = [[NSPersistentStoreCoordinator alloc] initWithManagedObjectModel:[self managedObjectModel]];
@@ -272,6 +403,39 @@ void uncaughtExceptionHandler(NSException *exception) {
     
     return _persistentStoreCoordinator;
 }
+
+
+#pragma mark GADRequest generation
+
+
+
+-(void)updateCityMaxPK: (NSString*)dbPath
+{
+    
+    // Setup the database object
+	sqlite3 *currentDatabase;
+    
+	// Open the database from the users filessytem
+        if(sqlite3_open([dbPath UTF8String], &currentDatabase) == SQLITE_OK)
+        {
+            // Setup the SQL Statement and compile it for faster access
+            sqlite3_stmt *updateCompiledStatement;
+                // Loop through the results and add them to the feeds array
+                    
+                    
+                    const char *update_stmt = "update  Z_PRIMARYKEY set Z_MAX =2200 where Z_ENT =1 ";
+                    
+                  int rs =   sqlite3_prepare_v2(currentDatabase, update_stmt, -1, &updateCompiledStatement, NULL);
+            
+            sqlite3_step(updateCompiledStatement);
+
+            NSLog(@"affected = %d",rs);
+                
+                sqlite3_finalize(updateCompiledStatement);
+                sqlite3_close(currentDatabase);
+        }
+    }
+
 
 #pragma mark - Application's Documents directory
 

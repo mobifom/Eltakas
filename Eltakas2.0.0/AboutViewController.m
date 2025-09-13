@@ -33,15 +33,6 @@
     self.navigationController.navigationBarHidden=YES;
 
 	// Load a previous session from disk if available.  Note this will call session:didLogin if a valid session exists.
-	
-    if(_engine) return;
-	_engine = [[SA_OAuthTwitterEngine alloc] initOAuthWithDelegate:self];
-	//_engine.consumerKey = @"gVRzQHM07n7Nlwq93028EA";
-	//_engine.consumerSecret = @"sR843MO9iinj8qIYaGSLYDB8THRmMTcc1vgKhKzdPyo";
-	
-	_engine.consumerKey = TWITTER_CONSUMER_KEY;
-	_engine.consumerSecret = TWITTER_CONSUMER_SECRET;
-	
 }
 
 
@@ -82,33 +73,20 @@
                 msg = @"Tweet composition completed.";
             
             // Show alert to see how things went...
+            /*
             UIAlertView* alertView = [[UIAlertView alloc] initWithTitle:title message:msg delegate:self cancelButtonTitle:@"Okay" otherButtonTitles:nil];
             [alertView show];
+            */
+            
+            [self displayInfoAlert:title alertBody:msg alertButton:@"Ok"];
             
             // Dismiss the controller
             [self dismissModalViewControllerAnimated:YES];
         };
     }
-    else
-    {
-        if([_engine isAuthorized])
-        {
-            [_engine sendUpdate:sharingText ];
-            
-        }else {
-            if(controller==nil)
-                controller = [SA_OAuthTwitterController controllerToEnterCredentialsWithTwitterEngine: _engine delegate: self];
-            [self presentModalViewController: controller animated: YES];
-        }
-    }
 }
 
 #pragma mark SA_OAuthTwitterController Delegate
-
-- (void) OAuthTwitterController: (SA_OAuthTwitterController *) controller authenticatedWithUsername: (NSString *) username {
-	[_engine sendUpdate:sharingText];
-	
-}
 
 
 #pragma mark SA_OAuthTwitterEngineDelegate
@@ -131,12 +109,15 @@
 
 - (void)requestSucceeded:(NSString *)connectionIdentifier {
 	
-	
+	/*
 	UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"تمت بنجاح"		message:@"شكرا٠على نشر البرنامج" 
 													   delegate:nil
 											  cancelButtonTitle:@"اغلاق"
 											  otherButtonTitles:nil];
 	[alertView show];
+    */
+    [self displayInfoAlert:@"تمت بنجاح"	 alertBody:@"شكرا٠على نشر البرنامج"  alertButton:@"اغلاق"];
+
 }
 
 - (IBAction)showEmailModalView:(id)sender
@@ -163,10 +144,16 @@
 
 	}
 	else {
+        /*
 		
 		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"خطأ" message:@"خدمة ارسال الايميل غير متاحة على جهازك"
 													   delegate:self cancelButtonTitle:@"اغلاق" otherButtonTitles: nil];
+        
 		[alert show];
+        */
+        
+    [self displayInfoAlert:@"خطأ"	 alertBody:@"خدمة ارسال الايميل غير متاحة على جهازك"  alertButton:@"اغلاق"];
+
 	}
 
 }
@@ -186,9 +173,13 @@
 			
 		default:
 		{
+            /*
 			UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Email" message:@"Sending Failed - Unknown Error :-("
 														   delegate:self cancelButtonTitle:@"OK" otherButtonTitles: nil];
 			[alert show];
+             */
+            [self displayInfoAlert:@"Email"	 alertBody:@"Sending Failed - Unknown Error :-("  alertButton:@"Ok"];
+
 		}
 			
 			break;
@@ -217,7 +208,10 @@
 
 - (IBAction)buyAdsDisable:(id)sender
 {
-    [[MKStoreManager sharedManager] buyFeature:REMOVE_ADS_KEY onComplete:^(NSString *  arg1)
+    [[MKStoreManager sharedManager] buyFeature:REMOVE_ADS_KEY
+                                    onComplete:^(NSString* purchasedFeature,
+                                                 NSData* purchasedReceipt,
+                                                 NSArray* availableDownloads)
      {
          isAdsDisabled=YES;
          UIView *adwhirlView = [self.view viewWithTag:100];
@@ -245,9 +239,15 @@
         }
 		case MessageComposeResultFailed:
 		{
-            
-			UIAlertView *smsAlert = [[UIAlertView alloc] initWithTitle:@"رسائل عيد الاضحى" message:@"unknown error"   delegate:self cancelButtonTitle:@"cancel" otherButtonTitles: nil];
+            /*
+			UIAlertView *smsAlert = [[UIAlertView alloc] initWithTitle:@"برنامج الطقس" message:@"unknown error"   delegate:self cancelButtonTitle:@"cancel" otherButtonTitles: nil];
 			[smsAlert show];
+             */
+            
+            
+            [self displayInfoAlert:@"برنامج الطقس"	 alertBody:@"unknown error"  alertButton:@"cancel"];
+
+            
 			break;
 		}
         default:

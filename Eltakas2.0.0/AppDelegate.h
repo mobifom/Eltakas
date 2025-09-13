@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "Reachability.h"
 #import"IpadTemperatureViewController.h"
+#import "IphoneContainerController.h"
 
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
@@ -16,7 +17,8 @@
 UINavigationController *navigationController;
 	Reachability* internetReach;
     IpadTemperatureViewController *ipadTemperatureViewController;
-
+    IphoneContainerController *iphoneContainerController;
+    NSString *notificationUrl;
 }
 
 @property (strong, nonatomic) UINavigationController *navigationController;
@@ -27,11 +29,18 @@ UINavigationController *navigationController;
 @property (readonly, strong, nonatomic) NSManagedObjectModel *managedObjectModel;
 @property (readonly, strong, nonatomic) NSPersistentStoreCoordinator *persistentStoreCoordinator;
 @property (strong, nonatomic) IpadTemperatureViewController *ipadTemperatureViewController;
+@property (strong, nonatomic) IphoneContainerController *iphoneContainerController;
+
+@property (strong, nonatomic)UIApplication *applicationRef;
+
+@property(nonatomic, readonly) NSString *interstitialAdUnitID;
 
 
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 - (void) reachabilityChanged: (NSNotification* )note;
+
+- (void) goToNotificationDetails ;
 
 void uncaughtExceptionHandler(NSException *exception);
 

@@ -7,6 +7,7 @@
 //
 
 #import "IpadTemperatureViewController.h"
+#import "IpadPreferencesViewController.h"
 #import "AboutViewController.h"
 #import <QuartzCore/QuartzCore.h>
 #import "StatusViewController.h"
@@ -17,9 +18,9 @@
 
 @implementation IpadTemperatureViewController
 
-@synthesize  infoBtn,searchBar,recentSearchesController,recentSearchesPopoverController,countryListBtn,facbookBarBtn,mailBarBtn,twitterBarBtn,restoreRemoveAdsBarBtn,removeAdsBarBtn,toolBar,faceBookPopover,twitterPopover,mailPopover,statusViewController,picker;
+@synthesize  searchBar,aboutAppBarBtn,recentSearchesController,recentSearchesPopoverController,preferenceBtn,offlneSupportBarBtn,removeAdsBarBtn,toolBar,faceBookPopover,twitterPopover,mailPopover,statusViewController,picker;
 
-@synthesize masterPopoverController = _masterPopoverController;
+@synthesize masterPopoverController = _masterPopoverController,masterAboutPopoverController;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -29,6 +30,7 @@
     if (self) {
         // Custom initialization
     }
+    [self initialize];
     return self;
 }
 
@@ -50,52 +52,28 @@
     self.navigationController.navigationBarHidden=YES;   
     
   //  self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithCustomView:rightItemView];
-	
-    
-    facbookBarBtn = [self createSquareBarButtonItemWithImage:@"facebook_ipad.png" action:@selector(faceBookTapped:)];
-    
-    mailBarBtn = [self createSquareBarButtonItemWithImage:@"mail_ipad.png" action:@selector(showEmailModalView:)];
-    
-    twitterBarBtn = [self createSquareBarButtonItemWithImage:@"twitter_ipad.png" action:@selector(twitterTapped:)];
-    
-    removeAdsBarBtn = [self createSquareBarButtonItemWithImage:@"Market.png" action:@selector(removeAds:)];
-    
-    restoreRemoveAdsBarBtn = [self createSquareBarButtonItemWithImage:@"restore_ipad.png" action:@selector(restorePurashedPressed:)];
-    
-    countryListBtn = [self createSquareBarButtonItemWithImage:@"cities-ipad.png" action:@selector(showCountryPopup:)];
-    
+	   /*
     
     NSMutableArray     *items = [toolBar.items mutableCopy];
-    [items insertObject:facbookBarBtn atIndex:1];
-    [items insertObject:mailBarBtn  atIndex:1];
-    [items insertObject:twitterBarBtn  atIndex:1];
-    [items insertObject:removeAdsBarBtn  atIndex:1];
-    [items insertObject:restoreRemoveAdsBarBtn  atIndex:1];
+    [items insertObject:removeAdsBarBtn atIndex:1];
+    [items insertObject:offlneSupportBarBtn  atIndex:1];
+    [items insertObject:preferenceBtn  atIndex:1];
+    [items insertObject:aboutAppBarBtn  atIndex:1];
+  //  [items insertObject:offlneSupportBarBtn  atIndex:1];
     
     
    
-    
-    if(_engine) return;
-	_engine = [[SA_OAuthTwitterEngine alloc] initOAuthWithDelegate:self];
-	//_engine.consumerKey = @"gVRzQHM07n7Nlwq93028EA";
-	//_engine.consumerSecret = @"sR843MO9iinj8qIYaGSLYDB8THRmMTcc1vgKhKzdPyo";
-	
-	_engine.consumerKey = TWITTER_CONSUMER_KEY;
-	_engine.consumerSecret = TWITTER_CONSUMER_SECRET;
-
-    [self setContentSizeForViewInPopover:CGSizeMake(320, 500)];
+    */
+     [self setContentSizeForViewInPopover:CGSizeMake(320, 500)];
 
     
-    //[self initSearchBar];
+   // [self initSearchBar];
     
-    recentSearchesController = [[IpadSearchCityViewController alloc] init];
-    recentSearchesController.delegate = self;
-
     //For adding maps button
         
-        [items insertObject:countryListBtn atIndex:0];
+       // [items insertObject:preferenceBtn atIndex:0];
 
-    toolBar.items = items;
+  //  toolBar.items = items;
     
     [self startLocationManager];
     
@@ -104,26 +82,13 @@
 }
 -(void)initSearchBar
 {
-    UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
-
-    if ( orientation == UIDeviceOrientationPortrait||orientation == UIDeviceOrientationPortraitUpsideDown)
-    {
-        searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(430, 20.0, 250.0, 0.0)];
-        infoBtn = [[UIButton alloc]initWithFrame:CGRectMake(700, 10.0, 60.0, 40.0)];
-    }
-    else
-    {
-        searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(370, 20.0, 220.0, 0.0)];
-        infoBtn = [[UIButton alloc]initWithFrame:CGRectMake(620, 20.0, 60.0, 20.0)];
-    }
+    searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(430, 20.0, 250.0, 0.0)];
 
     searchBar.delegate = self;
-    [infoBtn setImage:[UIImage imageNamed:@"about-prog.png"] forState:UIControlStateNormal];
     
     
     [self.navigationController.navigationBar addSubview:searchBar]; 
-    [self.navigationController.navigationBar addSubview:infoBtn]; 
-    [self.navigationController.navigationBar addSubview:searchBar]; 
+   // [self.navigationController.navigationBar addSubview:searchBar];
 
 }
 
@@ -185,60 +150,32 @@
 //    barButtonItem.title = NSLocalizedString(@"Master", @"Master");
 //    [self.navigationItem setLeftBarButtonItem:barButtonItem animated:YES];
     
-    NSMutableArray     *items = [toolBar.items mutableCopy];
-    [items insertObject:countryListBtn atIndex:0];
-    toolBar.items = items;
+  //  NSMutableArray     *items = [toolBar.items mutableCopy];
+    //[items insertObject:preferenceBtn atIndex:0];
+//    toolBar.items = items;
 
-    self.masterPopoverController = popoverController;
+  //  self.masterPopoverController = popoverController;
 }
 
 - (void)splitViewController:(UISplitViewController *)splitController willShowViewController:(UIViewController *)viewController invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem
 {
     // Called when the view is shown again in the split view, invalidating the button and popover controller.
 //    [self.navigationItem setLeftBarButtonItem:nil animated:YES];
-    self.navigationController.navigationBarHidden=YES;   
+  //  self.navigationController.navigationBarHidden=YES;
     
-    NSMutableArray     *items = [toolBar.items mutableCopy];
-    [items removeObject: countryListBtn];
-    toolBar.items = items;
+//    NSMutableArray     *items = [toolBar.items mutableCopy];
+//    [items removeObject: preferenceBtn];
+    //toolBar.items = items;
 
     
-    self.masterPopoverController = nil;
-}
-
-
-- (void)orientationChanged:(NSNotification *)notification {
-    UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
-    
-  //  NSLog(@"orientation change in details");
-    
-    UIView *adWhirlView = [self.view viewWithTag:admobTagId];
-   
-    if (orientation == UIDeviceOrientationLandscapeLeft||orientation == UIDeviceOrientationLandscapeRight)
-        {
-      //      searchBar.frame =CGRectMake(370, 20.0, 220.0, 0.0);
-       //     infoBtn.frame = CGRectMake(620, 20.0, 60.0, 40.0);           
-
-            if(adWhirlView!=nil)
-                adWhirlView.frame = CGRectMake(-5, 650, 728,90); 
-            
-        }
-        else  if (orientation == UIDeviceOrientationPortrait||orientation == UIDeviceOrientationPortraitUpsideDown)
-        {
-         //   searchBar.frame = CGRectMake(430, 20.0, 250.0, 0.0);
-         //   infoBtn.frame = CGRectMake(700, 10.0, 60.0, 40.0);
-            
-            if(adWhirlView!=nil)
-                adWhirlView.frame = CGRectMake( 10, 910, 728,90);
-        }
-    
+   // self.masterPopoverController = nil;
 }
 
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
     // Return YES for supported orientations
-    return YES;
+        return (interfaceOrientation == UIInterfaceOrientationPortrait);
 }
 
 //For search bar 
@@ -271,24 +208,33 @@
 
 - (void)searchBarTextDidBeginEditing:(UISearchBar *)aSearchBar {
     
-    if (recentSearchesPopoverController == nil) // create the popover if not already open
+    if (self.recentSearchesPopoverController == nil) // create the popover if not already open
     {
+        
         // Create a navigation controller to contain the recent searches controller,
         // and create the popover controller to contain the navigation controller.
+        
+        recentSearchesController = [[IpadSearchCityViewController alloc] init];
+        recentSearchesController.delegate = self;
+        
+
+        
         UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.recentSearchesController];
         
-        UIPopoverController *popover = [[UIPopoverController alloc] initWithContentViewController:navigationController];
-        self.recentSearchesPopoverController = popover;
-        recentSearchesPopoverController.delegate = self;
-        
+        self.recentSearchesPopoverController = [[UIPopoverController alloc] initWithContentViewController:navigationController];
+        self.recentSearchesPopoverController.delegate = self;
+        self.recentSearchesPopoverController.popoverContentSize=CGSizeMake(320,460);
+
         // Ensure the popover is not dismissed if the user taps in the search bar.
-        popover.passthroughViews = [NSArray arrayWithObject:searchBar];
+        self.recentSearchesPopoverController.passthroughViews = [NSArray arrayWithObject:searchBar];
         
         // Display the search results controller popover.
-        [recentSearchesPopoverController presentPopoverFromRect:[searchBar bounds]
-                                                         inView:searchBar
-                                       permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+        
     }
+    [self.recentSearchesPopoverController presentPopoverFromRect:aSearchBar.bounds
+                                                          inView:aSearchBar
+                                        permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+
 }
 
 
@@ -305,9 +251,9 @@
     //
     if (recentSearchesPopoverController != nil)
     {
-        UINavigationController *navController = (UINavigationController *)recentSearchesPopoverController.contentViewController;
+/*        UINavigationController *navController = (UINavigationController *)recentSearchesPopoverController.contentViewController;
         IpadSearchCityViewController *searchesController = (IpadSearchCityViewController *)navController.topViewController;
-
+*/
         [recentSearchesPopoverController dismissPopoverAnimated:YES];
             self.recentSearchesPopoverController = nil;
     }    
@@ -335,18 +281,29 @@
 - (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController {
     
     // Remove focus from the search bar without committing the search.
+    searchBar.text= @"";
     [searchBar resignFirstResponder];
 }
 
 
--(IBAction) showCountryPopup:(id) sender
+-(IBAction) showPreferencePopup:(id) sender
 {
-    [self.masterPopoverController presentPopoverFromRect:countryListBtn.customView.frame
-                                                     inView:countryListBtn.customView
+    if(self.masterPopoverController==nil)
+    {
+        IpadPreferencesViewController *preferenceController = [[IpadPreferencesViewController alloc]init];
+        UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:preferenceController];
+    
+    
+        self.masterPopoverController  = [[UIPopoverController alloc] initWithContentViewController:navigationController];
+        self.masterPopoverController.delegate = self;
+        self.masterPopoverController.popoverContentSize=CGSizeMake(320,460);
+    }
+    [self.masterPopoverController presentPopoverFromRect:preferenceBtn.bounds
+                                                     inView:preferenceBtn
                                    permittedArrowDirections:UIPopoverArrowDirectionUp animated:YES];
 }
 
-- (IBAction)removeAds:(id)sender
+- (IBAction)showRemoveAds:(id)sender
 {
     if([self isAdsDisabled]==NO)
     {
@@ -371,7 +328,7 @@
     
         statusViewController.statusText = sharingText;
 
-        faceBookPopover.popoverContentSize=CGSizeMake(300,500);
+        faceBookPopover.popoverContentSize=CGSizeMake(300,460);
 
     }
     
@@ -382,7 +339,25 @@
     
     
 }
+-(IBAction) showAboutAppPopup:(id) sender
+{
+    
+    if(self.masterAboutPopoverController==nil)
+    {
+        AboutViewController *aboutAppController = [[AboutViewController alloc]init];
+        UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:aboutAppController];
+        
+        //aboutAppController.view.bounds=CGRectMake(0,0, 320, 480);
+        
+        self.masterAboutPopoverController  = [[UIPopoverController alloc] initWithContentViewController:navigationController];
+        self.masterAboutPopoverController.delegate = self;
+        self.masterAboutPopoverController.popoverContentSize=CGSizeMake(320,460);
+    }
+    [self.masterAboutPopoverController presentPopoverFromRect:aboutAppBarBtn.bounds
+                                                  inView:aboutAppBarBtn
+                                permittedArrowDirections:UIPopoverArrowDirectionUp animated:YES];
 
+}
 
 - (IBAction)twitterTapped:(id)sender
 {
@@ -396,7 +371,7 @@
             [twitter setInitialText:sharingText];
             
             // Show the controller
-            UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:twitter];
+      //      UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:twitter];
             
             [self presentModalViewController:twitter animated:YES];
             
@@ -412,43 +387,21 @@
                     msg = @"Tweet composition completed.";
                 
                 // Show alert to see how things went...
+              /*
                 UIAlertView* alertView = [[UIAlertView alloc] initWithTitle:title message:msg delegate:self cancelButtonTitle:@"Okay" otherButtonTitles:nil];
                 [alertView show];
+                */
+                
+                [self displayInfoAlert:title alertBody:msg alertButton:@"Ok"];
+
+                
                 
                 // Dismiss the controller
                 [self dismissModalViewControllerAnimated:YES];
             };
        
     }
-    else
-    {
-        if([_engine isAuthorized])
-        {
-            [_engine sendUpdate:sharingText ];
-            
-        }else {
-            if(controller==nil)
-                controller = [SA_OAuthTwitterController controllerToEnterCredentialsWithTwitterEngine: _engine delegate: self];
-            
-            
-            if(twitterPopover ==nil)
-            {
-                UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:controller];
-
-                
-                twitterPopover  = [[UIPopoverController alloc] initWithContentViewController:navigationController];
-                twitterPopover.delegate = self;
-                twitterPopover.popoverContentSize=CGSizeMake(300,500);
-            }
-            
-
-            // Display the search results controller popover.
-            [twitterPopover presentPopoverFromRect:CGRectMake(400,10, 30, 30)
-                                            inView:self.toolBar
-                          permittedArrowDirections:UIPopoverArrowDirectionUp animated:YES];
-            
-        }
-    }
+    
     
 }
 
@@ -479,7 +432,7 @@
         
             mailPopover.delegate = self;
             
-            mailPopover.popoverContentSize=CGSizeMake(300,500);
+            mailPopover.popoverContentSize=CGSizeMake(320,460);
         }
         // Display the search results controller popover.
 
@@ -488,11 +441,14 @@
                                  inView:self.toolBar
                permittedArrowDirections:UIPopoverArrowDirectionUp animated:YES];	}
 	else {
-		
+		/*
 		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"خطأ" message:@"خدمة ارسال البريد الالكترونى غير متوفرة على جهازك"
 													   delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles: nil];
 		[alert show];
-	}    
+         */
+        [self displayInfoAlert:@"خطأ"	 alertBody:@"خدمة ارسال الايميل غير متاحة على جهازك"  alertButton:@"اغلاق"];
+
+	}
 }
 
 - (void)mailComposeController:(MFMailComposeViewController*)controller didFinishWithResult:(MFMailComposeResult)result error:(NSError*)error
@@ -510,9 +466,14 @@
             
         default:
         {
+            /*
             UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Email" message:@"Sending Failed - Unknown Error :-("
                                                            delegate:self cancelButtonTitle:@"OK" otherButtonTitles: nil];
             [alert show];
+             */
+            
+            [self displayInfoAlert:@"Email"	 alertBody:@"Sending Failed - Unknown Error :-("  alertButton:@"Ok"];
+
         }
             
             break;
@@ -531,9 +492,13 @@
         }
 		case MessageComposeResultFailed:
 		{
-            
+            /*
 			UIAlertView *smsAlert = [[UIAlertView alloc] initWithTitle:@"رسائل عيد الاضحى" message:@"unknown error"   delegate:self cancelButtonTitle:@"cancel" otherButtonTitles: nil];
 			[smsAlert show];			
+             */
+            
+            [self displayInfoAlert:@"برنامج الطقس"	 alertBody:@"unknown error"  alertButton:@"cancel"];
+
 			break;
 		}
         default:
@@ -544,14 +509,6 @@
 	
 	[self dismissModalViewControllerAnimated:YES];
 }
-
-#pragma mark SA_OAuthTwitterController Delegate
-
-- (void) OAuthTwitterController: (SA_OAuthTwitterController *) controller authenticatedWithUsername: (NSString *) username {
-    [_engine sendUpdate:sharingText];
-    
-}
-
 
 #pragma mark SA_OAuthTwitterEngineDelegate
 
@@ -573,31 +530,55 @@
 
 - (void)requestSucceeded:(NSString *)connectionIdentifier {
     
-    
+/*
     UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"تمت بنجاح"	message:@"تم ارسال الرسالة" 
                                                        delegate:nil
                                               cancelButtonTitle:@"الغاء"
                                               otherButtonTitles:nil];
     [alertView show];
+  */
+    
+    [self displayInfoAlert:@"تمت بنجاح"	 alertBody:@"تم ارسال الرسالة"  alertButton:@"اغلاق"];
+
 }
--(void)loadCityTemperature:(City*)city;
+-(void)loadCityTemperature:(City*)city isSourceSearch:(BOOL)isSearch
 {
     if(!isOnline&&([self isOfflineSupportEnabled]==NO||city.temperature==nil))
     {
+        /*
         UIAlertView *myAlert = [[UIAlertView alloc]
 								initWithTitle:@"لا يوجد اتصال بالانترنت"  message:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث"
 								delegate:self
 								cancelButtonTitle:@"متابعة"
 								otherButtonTitles:nil];
 		[myAlert show];
+        */
+        
+        [self displayInfoAlert:@"لا يوجد اتصال بالانترنت"	 alertBody:@"يجب ان تكون متصلا بالانترنت لكى يتم التحديث"  alertButton:@"متابعة"];
+
     }
     else{
-        
-        
+        if (self.masterPopoverController!= nil) {
+            [self.masterPopoverController dismissPopoverAnimated:YES];
+     //       self.masterPopoverController = nil;
+        }
+
+        if(isSearch == YES){
+            [self.searchBar resignFirstResponder];
+            self.searchBar.text = @"";
+        }
+
         [self loadCityWeatherData:city];
         
     }
 }
+
+
+- (IBAction)showBuyOfflineSupport:(id)sender
+{
+    [self buyOfflineSupport:self];
+}
+
 
 
 

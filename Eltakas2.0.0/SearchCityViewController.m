@@ -13,7 +13,7 @@
 
 @synthesize fetchedResultsController;
 @synthesize  iphoneContainerController;
-@synthesize srchbar;
+@synthesize srchbar,_alertView;
 @synthesize tableView,pageBackgroundView;
 
 
@@ -22,10 +22,13 @@
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
+    if(IS_IPHONE5)
+    {
+        self = [super initWithNibName:@"SearchCityViewController_I5" bundle:nibBundleOrNil];
     }
+    else
+        self = [super initWithNibName:@"SearchCityViewController" bundle:nibBundleOrNil];
+    
     return self;
 }
 
@@ -53,6 +56,7 @@
         NSLog(@"Unresolved error %@, %@", error, [error userInfo]); exit(-1); // Fail
     }
 	
+    
     [self.tableView reloadData];
 	
 	return;
@@ -64,18 +68,31 @@
     self.tableView.hidden=NO;
     [self.srchbar resignFirstResponder];
     srchbar.text=@"";
+    if ([[[UIDevice currentDevice] systemVersion] floatValue] >= 7) {
+        if(IS_IPHONE5)
+        {
+            self.tableView.frame = CGRectMake(0,95,320,405);
+        }
+        else
+        {
+            self.tableView.frame = CGRectMake(0,95,320,317);
+        }
+        
+    }
+
     [self.tableView reloadData];
 
 }
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    self.tableView.tag = tableTagId;
     [self initAdsView];
     
 }
 
 -(void)searchDisplayController:(UISearchDisplayController *)controller didShowSearchResultsTableView:(UITableView *)tableView {
-   
+   /*
     tableView.frame = self.tableView.frame;
 	tableView.backgroundColor =  self.tableView.backgroundColor;
 	tableView.alpha=self.tableView.alpha;
@@ -83,6 +100,7 @@
 
     //	tableView.backgroundView = pageBackgroundView;
 	self.tableView.hidden=YES;
+    */
     
 }
 
@@ -123,7 +141,7 @@
     UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     if (cell == nil) {
 		
-		NSInteger row = [indexPath row];
+	//	NSInteger row = [indexPath row];
         
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
 		
@@ -182,15 +200,9 @@
     
     //  [self showRecipe:recipe animated:YES];
      
-    if([iphoneContainerController.dbManager isCityInPreferences:latestSelectedCity]==NO)
+    if([[DBManager sharedDBManager]isCityInPreferences:latestSelectedCity]==NO)
     {
-        UIAlertView *alert = [[UIAlertView alloc] init];
-        [alert setTitle:@"تاكيد"];
-        [alert setMessage:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name]];
-        [alert setDelegate:self];
-        [alert addButtonWithTitle:@"لا"];
-        [alert addButtonWithTitle:@"نعم"];
-        [alert show];
+        [self displayAlert:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name]];
     }
     else
         [iphoneContainerController loadCityTemperature:latestSelectedCity];
@@ -198,17 +210,65 @@
 }
 
 
+
+
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
-	if (buttonIndex == 1)
-	{
-        [iphoneContainerController.dbManager addCityToPreferences:latestSelectedCity];
-  //      NSLog(@"Add city to preferences %@",latestSelectedCity.weoid);
-
-	}
-    [iphoneContainerController loadCityTemperature:latestSelectedCity];
+    if ([alertView tag] == 701) {
+        if (buttonIndex == 1)
+        {
+            [[DBManager sharedDBManager] addCityToPreferences:latestSelectedCity];
+            //      NSLog(@"Add city to preferences %@",latestSelectedCity.weoid);
+            
+        }
+        [iphoneContainerController loadCityTemperature:latestSelectedCity];
+    }
+	
+}
+-(void)displayAlert:(NSString*)alertMsg{
+ 
+     if ([[iosVersion objectAtIndex:0] intValue] < 8) {
+         
+         _alertView = [[UIAlertView alloc] init];
+         [_alertView setMessage:alertMsg];
+         [_alertView setTitle:@"تاكيد"];
+         [_alertView setMessage:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name]];
+         [_alertView setDelegate:self];
+         [_alertView addButtonWithTitle:@"لا"];
+         [_alertView addButtonWithTitle:@"نعم"];
+         [_alertView setTag:701];
+         [_alertView show];
+    }
+    else{
+        
+        // Alert style
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"تاكيد" message:[NSString stringWithFormat: @"هل ترغب في اضافة مدينة  %@ للمفضلة ؟",latestSelectedCity.name] preferredStyle:UIAlertControllerStyleAlert];
+      
+        UIAlertAction *doAction = [UIAlertAction actionWithTitle:@"نعم" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [[DBManager sharedDBManager] addCityToPreferences:latestSelectedCity];
+            [iphoneContainerController loadCityTemperature:latestSelectedCity];
+        }];
+        
+        
+        UIAlertAction *doNothingAction = [UIAlertAction actionWithTitle:@"لا" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [iphoneContainerController loadCityTemperature:latestSelectedCity];
+        }];
+        
+        // Add actions to the controller so they will appear
+        [alert addAction:doNothingAction];
+        [alert addAction:doAction];
+        
+        // Finally present the action
+        [self presentViewController:alert animated:YES completion:nil];
+    
+    }
 }
 
+- (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex {
+    _alertView.delegate = nil;
+    _alertView = nil;
+    
+}
 #pragma mark -
 
 #pragma mark Fetched results controller
@@ -221,7 +281,7 @@
 	if (fetchedResultsController == nil) {
 	    // Create the fetch request for the entity.
 		
-		fetchedResultsController = [iphoneContainerController.dbManager prepareSearchFetchedResultsController:srchbar.text];
+		fetchedResultsController = [[DBManager sharedDBManager] prepareSearchFetchedResultsController:srchbar.text];
         
 	    fetchedResultsController.delegate = self;
     }
@@ -361,6 +421,5 @@
     // Relinquish ownership of anything that can be recreated in viewDidLoad or on demand.
     // For example: self.myOutlet = nil;
 }
-
 
 @end

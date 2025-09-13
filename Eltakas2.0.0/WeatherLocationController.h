@@ -24,8 +24,6 @@ CLLocationManager *locationManager;
 
     NSMutableData* responseData;
     
-    DBManager *dbManager;
-    
     Temperature *currentTemperature;
     
     City *currentCity;
@@ -53,13 +51,13 @@ CLLocationManager *locationManager;
     NSOperationQueue *queue;
     
     NSArray *isoCodeArr;
+    NSString *countyIsoCode ;
 }
 
 + (id)shared;
 
 @property(retain,nonatomic)     CLLocation *lastKnownLocation;
 @property (retain, nonatomic) NSMutableData* responseData;
-@property (retain, nonatomic)     DBManager *dbManager;
 
 @property (retain, nonatomic) IBOutlet UIImageView  *currentIconImg,*day1IconImg,*day2IconImg,
                                                     *day3IconImg,*day4IconImg,*day5IconImg
@@ -95,6 +93,7 @@ CLLocationManager *locationManager;
 
 - (IBAction) refreshWeatherBtnPressed:(id)sender ;
 
+-(void)stopUpdatingLocation: (NSNotification* )note;
 
 -(int) getNextDay:(int)day;
 

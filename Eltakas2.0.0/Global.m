@@ -15,8 +15,23 @@
     BOOL isOfflineSupport=NO;
     BOOL IS_IPHONE5;
 
-    int admobTagId=100;
+    NSString  *deviceType;
+
+    NSString *imagesPostfix;
+
+    NSUserDefaults *userDefs ;
+
+    NSArray *iosVersion ;
+
+
+    int adsTagId=100;
     int progressHudTagId=200;
-    NSString *sharingText = @"أنا أستخدم برنامج  الطقس  للأيفون و الأبود. حمله من متجر أبل الآن http://bit.ly/eltakas";
+    int interstitialTagId=500;
+
+    int tableTagId=115;
+
+    double delayInSeconds = 22;
+
+    NSString *sharingText = @"أنا أستخدم برنامج  الطقس  للأيفون و الاباد. حمله من متجر أبل الآن http://bit.ly/eltakas";
 
 @end
